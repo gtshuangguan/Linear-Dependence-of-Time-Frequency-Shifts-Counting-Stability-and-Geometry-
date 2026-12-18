@@ -114,8 +114,8 @@ def dependentTuples (f : L2 d) (N : ℕ) : Set (Fin N → Phase d) :=
   {zs | ¬ LinearIndependent ℂ (fun i => tfShift (zs i) f)}
 
 /-- Proposition 3.1. -/
-theorem projTF_linearIndependent (f : L2 d) (hf : ‖f‖ = 1) {N : ℕ} (z : Fin N → Phase d)
-    (hz : Function.Injective z) :
+theorem projTF_linearIndependent (hd : 1 ≤ d) (f : L2 d) (hf : ‖f‖ = 1) {N : ℕ}
+    (z : Fin N → Phase d) (hz : Function.Injective z) :
     LinearIndependent ℂ (fun i => projTF f (z i)) := by
   sorry
 
@@ -126,20 +126,21 @@ theorem exceptionalSet_encard_le (hd : 1 ≤ d) (f : L2 d) (hf : f ≠ 0)
   sorry
 
 /-- Corollary 3.6. -/
-theorem dependentTuples_isClosed_measure_zero (f : L2 d) (hf : f ≠ 0) {N : ℕ} (hN : 1 ≤ N) :
+theorem dependentTuples_isClosed_measure_zero (hd : 1 ≤ d) (f : L2 d) (hf : f ≠ 0) {N : ℕ}
+    (hN : 1 ≤ N) :
     IsClosed (dependentTuples f N) ∧ volume (dependentTuples f N) = 0 ∧
       ∀ᵐ zs ∂(volume : Measure (Fin N → Phase d)),
         LinearIndependent ℂ (fun i => tfShift (zs i) f) := by
   sorry
 
 /-- Corollary 3.8. -/
-theorem ceil_sqrt_le_finrank_gaborSpan (f : L2 d) (hf : f ≠ 0) (Λ : Finset (Phase d))
-    (hΛ : 2 ≤ Λ.card) :
+theorem ceil_sqrt_le_finrank_gaborSpan (hd : 1 ≤ d) (f : L2 d) (hf : f ≠ 0)
+    (Λ : Finset (Phase d)) (hΛ : 2 ≤ Λ.card) :
     ⌈Real.sqrt ((Λ.card : ℝ) + 1)⌉₊ ≤ Module.finrank ℂ (gaborSpan f Λ) := by
   sorry
 
 /-- Proposition 3.9. -/
-theorem countingFn_superadditive (f : L2 d) (hf : f ≠ 0) :
+theorem countingFn_superadditive (hd : 1 ≤ d) (f : L2 d) (hf : f ≠ 0) :
     (∀ m n : ℕ, 1 ≤ m → 1 ≤ n → countingFn f m + countingFn f n ≤ countingFn f (m + n)) ∧
       ∀ m : ℕ, 1 ≤ m → countingFn f m + 1 ≤ countingFn f (m + 1) := by
   sorry
