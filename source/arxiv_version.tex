@@ -1,0 +1,1521 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage[section]{placeins}
+\graphicspath{{figs/}}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\numberwithin{equation}{section}
+\emergencystretch=3em
+\allowdisplaybreaks
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{conjecture}{Conjecture}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\G}{\mathcal{G}}
+\newcommand{\E}{\mathcal{E}}
+\newcommand{\B}{\mathcal{B}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\End}{\operatorname{End}}
+
+
+\begin{document}
+\title{Linear Dependence of Time-Frequency Shifts: Counting, Stability, and
+Geometry}
+
+
+\author{Shuang Guan}
+\address{School of Mathematics, Georgia Institute of Technology, Atlanta, GA 30332, USA.}
+\email{\textcolor[rgb]{0.00,0.00,0.84}{sguan7@gatech.edu}}
+\author{Kasso A. Okoudjou}
+\address{Department of Mathematics, Tufts University, Medford, MA 02155, USA.}
+\email{\textcolor[rgb]{0.00,0.00,0.84}{kasso.okoudjou@tufts.edu}}
+\author{Feibai Ren}
+\address{Department of Mathematics, University of Notre Dame, Notre Dame, IN 46556, USA.}
+\email{\textcolor[rgb]{0.00,0.00,0.84}{fren@nd.edu}}
+\date{\today}
+\subjclass[2020]{Primary 42C15; Secondary 42C40, 47B10, 30H20, 81R30}
+\keywords{HRT conjecture, time-frequency shifts, short-time Fourier transform, Gabor systems, rank-one operators, Gram matrices, volume estimate, Hausdorff distance}
+
+\begin{abstract}
+Motivated by the recent counterexamples to the Heil--Ramanathan--Topiwala (HRT) conjecture, we investigate the intersection of  the time-frequency orbit of a nonzero square-integrable function on $\R^d$ with finite-dimensional subspaces. We prove that any $m$-dimensional subspace of $L^2(\R^d)$ with $m\geq 2$ contains at most $m^2-1$ distinct time-frequency shifts of any fixed nonzero function. We also establish uniform covering and volume estimates for the set of  points in $\R^{2d}$ corresponding to time-frequency shifts lying within distance $\epsilon$ of such a subspace.  For normalized windows, we show that the volume of this set is bounded by $C\epsilon^{2d/m^2}$ and, when the exact exceptional set is nonempty, its Hausdorff distance to the exact exceptional set is bounded by $C\epsilon^{1/m^2}$.
+ For the Gaussian window, the volume bound with exponent $2/m$ in dimension one follows from known results. We extend it to every dimension with exponent $2d/m$, and we show that the Hausdorff exponent improves to $1/m$, which is sharp in every dimension. We also describe the local geometry of the effective exceptional set near nondegenerate exceptional points and obtain precise volume asymptotics.
+Our approach combines quantitative linear independence of rank-one projections, estimates of eigenvalues of Gram matrices, and real-analytic techniques. We illustrate these results numerically on two recent counterexamples to the HRT conjecture.
+
+\end{abstract}
+
+
+\maketitle
+
+\section{Introduction}\label{sec:1}
+\subsection{Background and motivations}\label{sec:1.1}
+
+
+For $z=(a,b)\in\R^d\times\R^d$, the \emph{time-frequency shift operator} $\pi(z)$ acts on $f\in L^2(\R^d)$ by
+$$
+\pi(z)f(t)=e^{2\pi ib\cdot t}f(t-a).
+$$
+Let 
+$$
+\mathcal O_f=\{\pi(z)f:z\in\R^{2d}\}
+$$
+denote the time-frequency orbit of $f$. 
+ Given a nonzero function $f\in L^2(\R^d)$, in this paper we investigate the intersection of $\mathcal O_f$ with finite-dimensional subspaces of $L^2(\R^d)$. More specifically, given a subspace $V\subset L^2(\R^d)$ of dimension $m$, we are interested in the size and geometry of the set
+$$
+\E(f,V)=\{z\in\R^{2d}:\pi(z)f\in V\}.
+$$
+Since distinct time-frequency shifts of a nonzero function are never proportional (Lemma~\ref{lem:chi}), the map $z\mapsto\pi(z)f$ defines a bijection between $\E(f,V)$ and $\mathcal O_f\cap V$.
+Therefore, 
+$$
+\#\E(f,V)=\#(\mathcal O_f\cap V).
+$$
+
+Our interest in this problem stems from the HRT conjecture, posed in 1996 by Heil, Ramanathan, and Topiwala \cite{HRT96}, which asserts that 
+
+\begin{conjecture}[HRT Conjecture~\cite{HRT96}]
+If $f\in L^2(\R)$ is nonzero and $\Lambda=\{z_k\}_{k=1}^N\subset\R^2$ is a set of $N$ distinct points, then the finite Gabor system $\G(f,\Lambda)=\{\pi(z_k)f:k=1,\dots,N\}\subset L^2(\R)$ is linearly independent.
+\end{conjecture}
+
+ We use the same notation $\G(f,\Lambda)$ for finite Gabor systems in $L^2(\R^d)$, with $\Lambda\subset\R^{2d}$.
+
+The conjecture was established in many special cases under restrictions on the window or on the point configuration, most notably for finite subsets of lattices \cite{Li99}; see \cite{Ba08,BS13,DZ12,HRT96,Liu19,Ou26d} for further partial results and \cite{He06,HS15} for surveys. A breakthrough came in 2026, when Faulhuber, Petersen, van Velthoven, and Voigtlaender \cite{FPVV26} showed that the conjecture is false in general by exhibiting twelve linearly dependent time-frequency shifts of a Schwartz function. Soon thereafter, four-point counterexamples were constructed by Oussa \cite{Ou26a} and independently in \cite{WDDSY26}. Since any three distinct time-frequency shifts of a nonzero function in $L^2(\R)$ are linearly independent \cite{HRT96}, four is the smallest possible size for a counterexample. Subsequently, Jasper and Mixon \cite{JM26} gave counterexamples with exponentially decaying windows, and Oussa \cite{Ou26b} constructed one with a window in the Gelfand--Shilov class $\mathcal S_1^1$.
+
+Although Heil, Ramanathan, and Topiwala stated the conjecture only in dimension $d=1$, they noted that its higher-dimensional analogue was also open. For positive results in higher dimensions, we refer to \cite{BS16,DemZub13,EnvV25,HRT96,Kre17,Li99,LiPuRo17,Ou23,Ou26c}. 
+
+
+For a fixed nonzero function $f\in L^2(\R^d)$, the assertion that every finite Gabor system generated by $f$ is linearly independent is equivalent to the following assertion: for every $m$-dimensional subspace $V\subset L^2(\R^d)$, one has
+\begin{equation}\label{eq:linearboundEg}
+\#\E(f,V)\leq\dim V=m.
+\end{equation}
+
+ Indeed, if the HRT conjecture holds for $f$, then an $m$-dimensional subspace $V$ cannot contain more than $m$ distinct time-frequency shifts of $f$, since any $m+1$ vectors in $V$ are linearly dependent. Conversely, suppose that the inequality in~(\ref{eq:linearboundEg}) holds for every finite-dimensional subspace $V$. Let $\Lambda=\{z_k\}_{k=1}^N\subset\R^{2d}$ be a set of $N$ distinct points, and let $V=\spn\G(f,\Lambda)$. Since $\Lambda\subseteq\E(f,V)$, we have
+$$
+N\leq\#\E(f,V)\leq\dim V\leq N.
+$$
+It follows that $\dim V=N$ and hence $\G(f,\Lambda)$ is linearly independent.
+
+In light of the recent counterexamples in dimension one, it is natural to ask whether the cardinality of $\E(f,V)$ can still be bounded in terms of $m$. A related question is to understand the size and geometry of the set of points $z$ for which $\pi(z)f$ lies within a prescribed distance of $V$. These are the main questions addressed in this paper.
+
+ More specifically, the configurations in the twelve-point and four-point counterexamples of \cite{FPVV26,Ou26a,WDDSY26} can be written in the form $\Lambda'=\Lambda\cup\{\eta_0\}\subset\R^2$, where $\Lambda$ consists of $11$ or $3$ points, respectively, with $\G(f,\Lambda)$ linearly independent and $\G(f,\Lambda')$ linearly dependent.
+A question that naturally arises is whether, in any such counterexample, one can find additional points $\eta\in\R^2\setminus(\Lambda\cup\{\eta_0\})$ such that $\G(f,\Lambda\cup\{\eta\})$ is also linearly dependent. If so, can one characterize the set of all such points?
+
+In \cite{Ok19}, one of us introduced the following approach to the HRT conjecture in dimension $d=1$. Let $f\in L^2(\R)$ satisfy $\|f\|=1$, let $\Lambda\subset\R^2$ be a set of $N$ distinct points, and suppose that $\G(f,\Lambda)$ is linearly independent. Consider the problem of characterizing all points $z=(a,b)\in\R^2\setminus\Lambda$ such that $\G(f,\Lambda')$ remains linearly independent, where $\Lambda'=\Lambda\cup\{z\}$. To this end, an extension function $F_\Lambda:\R^2\to[0,1]$ was introduced, and it was proved in \cite[Corollary~2]{Ok19} that $\G(f,\Lambda')$ is linearly independent if and only if $F_\Lambda(z)<1$. In \cite{GO26}, two of us proposed a variation of this framework when $\Lambda=\{\lambda_1,\lambda_2,\lambda_3\}$ consists of $3$ distinct points with $\G(f,\Lambda)$ linearly independent. Letting $V$ be the three-dimensional subspace of $L^2(\R)$ spanned by $\{\pi(\lambda_k)f:k=1,2,3\}$, 
+ we referred to $\E(f,V)$ as the extension-failure set of $f$ and $V$.
+In this setting, it was shown in \cite[Theorem~C]{GO26} that $\E(f,V)$ is compact, has Lebesgue measure zero, has Hausdorff dimension at most $1$, and is totally disconnected.
+
+ In this paper, we develop these ideas in the higher-dimensional setting and for arbitrary finite-dimensional subspaces. We refer to $\E(f,V)$ as the \emph{exceptional set} of $f$ and $V$. When $V=\spn\G(f,\Lambda)$ for a finite set $\Lambda\subset\R^{2d}$, we refer to $\E(f,V)$ as the \emph{HRT exceptional set} of $\G(f,\Lambda)$. Clearly, $\Lambda\subseteq\E(f,V)$. If $\G(f,\Lambda)$ is linearly independent, then $\E(f,V)\setminus\Lambda$ consists precisely of the points $z\in\R^{2d}\setminus\Lambda$ for which $\G(f,\Lambda\cup\{z\})$ is linearly dependent.
+
+ The HRT conjecture in dimension $d$ is equivalent to the statement that $\E(f,V)=\Lambda$ for every nonzero $f$ and every finite set $\Lambda$ with $V=\spn\G(f,\Lambda)$. One of the main results of this paper (Theorem~\ref{thm:A}) is that $\E(f,V)$ is always finite. However, estimating the cardinality of $\E(f,V)$ is in general quite difficult. 
+
+
+ To gain quantitative control, we also consider the set of time-frequency points whose corresponding shifts lie within distance $\epsilon$ of $V$.
+More specifically, let $f\in L^2(\R^d)$ satisfy $\|f\|=1$, let $V\subset L^2(\R^d)$ be a finite-dimensional subspace, and let $\epsilon>0$.
+To measure how close a time-frequency shift is to $V$, we define the \emph{effective exceptional set} by
+$$
+\E_\epsilon(f,V)=\{z\in\R^{2d}:\dist(\pi(z)f,V)\leq\epsilon\}.
+$$
+ When $V=\spn\G(f,\Lambda)$, we refer to this set as the \emph{effective HRT exceptional set} of $\G(f,\Lambda)$.
+
+Clearly, $\E(f,V)\subseteq\E_\epsilon(f,V)$. The set $\E(f,V)$ consists of the points where $\dist(\pi(z)f,V)$ vanishes, and $\E_\epsilon(f,V)$ is a thickening of it. When $\pi(z)f\notin V$, the quantity $\dist(\pi(z)f,V)$ measures the smallest error in approximating $\pi(z)f$ by elements of $V$. Whereas $\E(f,V)$ is finite, $\E_\epsilon(f,V)$ has positive volume  whenever $\E(f,V)\neq\emptyset$, and this volume tends to $0$ as $\epsilon\to0$. 
+
+We quantify the size of $\E_\epsilon(f,V)$ in three ways. First, when $V=\spn\G(f,\Lambda)$ and $\G(f,\Lambda)$ is linearly independent, we seek to localize $\E_\epsilon(f,V)$ by covering it with balls centered at the points of $\Lambda$. This gives, in particular, some information on the location of the points of $\E(f,V)$ outside the initial configuration $\Lambda$. Second, for arbitrary finite-dimensional subspaces $V$, we seek coverings of $\E_\epsilon(f,V)$ by a controlled number of balls whose radii tend to zero as $\epsilon\to0$. Finally, we investigate the volume and the covering number $N(\epsilon)$ of $\E_\epsilon(f,V)$, where $N(\epsilon)$ denotes the smallest number of balls of radius $\epsilon$ needed to cover this set.
+
+
+In addition to these estimates, for a fixed subspace $V$ with $\E(f,V)\neq\emptyset$, we investigate the rate at which $\E_\epsilon(f,V)$ converges to $\E(f,V)$ in Hausdorff distance, as well as the local geometry of $\E_\epsilon(f,V)$ near the points of $\E(f,V)$.
+
+\subsection{Contributions and outline}\label{sec:1.2}
+
+The remainder of the paper is organized as follows.
+
+In Section~\ref{sec:counting}, we prove that the exceptional set associated with any finite-dimensional subspace of $L^2(\R^d)$ is always finite, obtaining the following result.
+
+\begin{mainthm}\label{thm:A}
+Fix $d\geq1$ and $0\neq f\in L^2(\R^d)$. 
+ Let $V\subset L^2(\R^d)$ be a subspace of dimension $m\geq2$.
+Then $\#\E(f,V)\leq m^2-1$.
+\end{mainthm}
+
+
+
+In other words, any $N\geq2$ distinct time-frequency shifts of $f$ span a subspace of dimension at least $\lceil\sqrt{N+1}\,\rceil$ (Corollary~\ref{cor:rank}), while the HRT conjecture predicts dimension $N$. The upper bound rests on Proposition~\ref{prop:indep}, which states that the rank-one projections onto distinct time-frequency shifts are linearly independent, even when the shifts themselves are linearly dependent. This is a special case of a theorem of Mishra on quantum translates \cite{Mishra2025LinearIO}. Dimension counting yields the bound $m^2$, and we rule out equality using the decay of $V_ff$ at infinity, where $V_ff$ denotes the short-time Fourier transform of $f$ with respect to itself (see Section~\ref{sec:prelim}). We also deduce that, for any fixed nonzero window, almost every finite configuration generates a linearly independent Gabor system (Corollary~\ref{cor:ae}). 
+
+We also introduce a counting function $N_{d,f}(m)$,which measures the largest possible cardinality of $\E(f,V)$ over all $m$-dimensional subspaces $V$ generated by time-frequency shifts of $f$. We show that this function is superadditive (Proposition~\ref{prop:superadd}), and use this property to obtain lower bounds from the known counterexamples to the HRT conjecture. Furthermore, we characterize the windows for which every finite Gabor system is linearly independent in terms of the asymptotic behavior of $N_{d,f}(m)$. Finally, by considering tensor products, we obtain a superlinear lower bound along a sequence in which both the dimension and the window vary (Remark~\ref{rem:tensor-counting}). We emphasize that the counting function $N_{d,f}(m)$ measures the largest possible cardinality of an exact exceptional set, whereas the covering number $N(\epsilon)$ introduced above measures the size of an effective exceptional set at scale $\epsilon$.
+
+In Section~\ref{sec:stability}, we begin with a localization bound around the generating shifts (Proposition~\ref{prop:localization}), then derive uniform stability estimates in terms of Gram eigenvalues and use them to  obtain covering and volume estimates for $\E_\epsilon(f,V)$ (Theorem~\ref{cor:measure} and Remark~\ref{rem:covering}).
+These estimates quantify how far a collection of time-frequency shifts must remain from any $m$-dimensional subspace. 
+
+ We also establish a connection between the linear independence of time-frequency shifts and the covering properties of the effective exceptional sets. More precisely, for a fixed normalized window $f$, any $m+1$ distinct time-frequency shifts of $f$ are linearly independent if and only if, for every $\delta>0$, there exists $\epsilon>0$ such that $\E_\epsilon(f,V)$ can be covered by at most $m$ balls of radius $\delta$, uniformly over all subspaces $V$ of dimension at most $m$ (Proposition~\ref{prop:hrt-equiv}).
+
+
+ More generally, we show that the counting function 
+$N_{d,f}(m)$ admits a geometric characterization in 
+terms of coverings of the effective exceptional sets 
+(Proposition~\ref{prop:counting-covering}). In particular, 
+$N_{d,f}(m)$ is precisely the smallest number of balls 
+of arbitrarily small radius needed to cover these sets 
+uniformly over all subspaces of dimension at most $m$, 
+provided that $\epsilon$ is sufficiently small.
+
+In particular, we prove the following result.
+
+\begin{mainthm}\label{thm:B}
+Fix $d\geq1$ and let $f\in L^2(\R^d)$ with $\|f\|_{L^2}=1$. Let $r>0$ be such that $|V_ff(w)|\geq1/2$ for all $|w|\leq r$. Let $m\geq2$ and let $V\subset L^2(\R^d)$ be a subspace of dimension at most $m$. There exist $\epsilon_0=\epsilon_0(d,m,r)>0$ and $C=C(d,m,r)>0$ such that for $0<\epsilon\leq\epsilon_0$, the set $\E_\epsilon(f,V)$ is covered by at most $m^2$ balls of radius $(\epsilon/\epsilon_0)^{1/m^2}$. In particular,
+$$
+|\E_\epsilon(f,V)|\leq C\epsilon^{2d/m^2}.
+$$
+\end{mainthm}
+
+The proof relies on bounding Gram eigenvalues from below. If $N$ (with $N\geq m+1$) shifts lie within distance $\epsilon$ of an $m$-dimensional subspace $V$, then the $(m+1)$-st eigenvalue of their Gram matrix is at most $N\epsilon^2$. We apply the same idea to the rank-one projections onto $m^2+1$ separated shifts. Their Hilbert--Schmidt Gram matrix admits an explicit lower bound, polynomial in the separation with  a power that is optimal over the class of square-integrable windows and depending on $f$ only through $r$ (Theorem~\ref{thm:gram-projections} and Remark~\ref{rem:riesz}), and this bound gives the exponent (Corollary~\ref{cor:quant}).
+
+When the window function is the multidimensional Gaussian $g_d(x)=2^{d/4}e^{-\pi|x|^2}$, Theorem~\ref{thm:B} can be refined as follows.
+
+\begin{mainthm}\label{thm:C}
+Fix $d\geq1$. Let $m\geq2$ and let $V\subset L^2(\R^d)$ be a subspace of dimension at most $m$. There exist constants $\epsilon_0=\epsilon_0(m)>0$ and $C=C(d,m)>0$ such that for $0<\epsilon\leq\epsilon_0$, 
+ the set $\E_\epsilon(g_d,V)$ is covered by at most $m$ balls of radius $(\epsilon/\epsilon_0)^{1/m}$. In particular,
+$$
+|\E_\epsilon(g_d,V)|\leq C\epsilon^{2d/m}.
+$$
+\end{mainthm}
+
+Theorem~\ref{thm:C} follows from Theorem~\ref{cor:gauss-measure}, whose proof uses the Hermite expansion of time-frequency shifts. In dimension one, the volume bound in Theorem~\ref{thm:C} also follows from a theorem of De Palma on the majorization of Husimi functions \cite[Theorem~5]{DePalma2017TheWE}, and the exponent $2/m$ can be deduced from a recent result of Abreu on finite-rank projections \cite{Abreu2026TheII}. In higher dimensions, we follow the strategy of Theorem~\ref{thm:B}, where the gain comes from an explicit lower bound for every Gram eigenvalue. The exponent $2d/m$ is sharp for $d=1$. Its optimal value in higher dimensions remains to be determined. Thus, for the Gaussian window, the new results of this paper are the eigenvalue bounds of Proposition~\ref{prop:gauss-eig}, the case $d\geq2$ of Theorem~\ref{thm:C}, the Hausdorff rate in Theorem~\ref{thm:D}(1), and Proposition~\ref{prop:gauss-nondeg}.
+
+In Section~\ref{sec:locgeo}, we study the local geometry of a fixed effective exceptional set (Theorem~\ref{thm:global}, Proposition~\ref{prop:gauss-hausdorff}, Proposition~\ref{prop:ellipsoid} and Corollary~\ref{cor:total-volume}). 
+
+ Unlike the estimates in Theorems~\ref{thm:B} and~\ref{thm:C}, the following Hausdorff convergence estimates are for a fixed subspace $V$, with a threshold $\epsilon_0$ that may depend on $V$.
+
+Let $d_{\mathrm H}$ denote the Hausdorff distance, and let $H^1(\R^d)$ denote the Sobolev space of functions in $L^2(\R^d)$ whose first-order weak derivatives also belong to $L^2(\R^d)$.
+
+\begin{mainthm}\label{thm:D}
+Fix $d\geq1$ and $m\geq2$. Let $f\in L^2(\R^d)$ with $\|f\|_{L^2}=1$, and let $V\subset L^2(\R^d)$ be a subspace of dimension $m$ with $\E(f,V)\neq\emptyset$.
+
+\begin{enumerate}
+\item Let $r$ be as in Theorem~\ref{thm:B}. There exist $C=C(d,m,r)>0$ and $\epsilon_0=\epsilon_0(f,V)>0$ such that 
+$$
+d_{\mathrm H}(\E(f,V),\E_\epsilon(f,V))\leq C\epsilon^{1/m^2}
+$$
+for $0<\epsilon<\epsilon_0$.  For the Gaussian window, the exponent improves to $1/m$,
+which is sharp in every dimension $d\geq1$ over the class
+of $m$-dimensional subspaces.
+
+\item Suppose in addition that $f\in H^1(\R^d)$ and $|x|f\in L^2(\R^d)$. Let $z_0\in\E(f,V)$, and let $M_{z_0}$ be the real part of the $2d\times2d$ Gram matrix of the   first-order partial derivatives of $z\mapsto\pi(z_0+z)f$ at $z=0$, projected onto $V^\perp$. If $M_{z_0}$ is positive definite, then for every sufficiently small neighborhood $U$ of $0$, the rescaled sets
+$$
+\epsilon^{-1}\bigl((\E_\epsilon(f,V)\cap(z_0+U))-z_0\bigr)
+$$
+converge in Hausdorff distance to the ellipsoid $\{y\in\R^{2d}:y^tM_{z_0}y\leq1\}$ as $\epsilon\to0$.
+
+\item  Under the assumptions on $f$ in (2), if $M_{z_0}$ is positive definite at every $z_0\in\E(f,V)$, then
+$$
+|\E_\epsilon(f,V)|\sim\omega_{2d}\,\epsilon^{2d}\sum_{z_0\in\E(f,V)}(\det M_{z_0})^{-1/2}
+\qquad\text{as }\epsilon\to0.
+$$
+\end{enumerate}
+\end{mainthm}
+
+For (1), we construct a real-analytic auxiliary function bounded above by a constant times $\dist(\pi(z)f,V)^2$. Combining the \L ojasiewicz gradient inequality with a packing estimate for the sublevel sets of this function, we obtain an explicit polynomial rate of convergence in Hausdorff distance. It is worth noting that this rate is obtained without imposing any additional regularity or decay assumptions on the window $f$. Moreover, while the threshold $\epsilon_0$ may depend on $V$, the exponent $1/m^2$ and the constant $C$ are independent of $V$. For (2), we expand $z\mapsto\pi(z_0+z)f$ to first order at $z=0$. Part (3) follows by summing the local volume asymptotics over the points of $\E(f,V)$.
+
+For $f=g_d$, the nondegeneracy condition holds whenever $V$ is spanned by distinct time-frequency shifts of $g_d$ (Proposition~\ref{prop:gauss-nondeg}). In particular, for such subspaces, the Hausdorff distance between $\E(g_d,V)$ and $\E_\epsilon(g_d,V)$ is of order $\epsilon$, and the volume of $\E_\epsilon(g_d,V)$ is of order $\epsilon^{2d}$. Our numerical computations also suggest that the nondegeneracy condition holds at every known exceptional point of the two counterexamples of \cite{FPVV26,Ou26a}.
+
+In Section~\ref{sec:app}, we illustrate these results numerically on the counterexamples of \cite{FPVV26,Ou26a}, compare their effective exceptional sets with those of the Gaussian window on the same configurations, and test the localization bound of Proposition~\ref{prop:localization}.
+
+Interestingly, although every finite Gabor system generated by the Gaussian window is linearly independent, in these examples its effective exceptional sets can have substantially larger volume than those of the windows for which the HRT conjecture fails.
+
+
+
+\subsection{Notation}
+
+We use $\dist$ to denote the distance between two points or between a point and a set, either in Euclidean space or in $L^2(\R^d)$, as appropriate.
+Given $\delta>0$, we say that two points $x,y\in\R^d$ are $\delta$-separated if $\dist(x,y)\geq\delta$. We denote by $B(z,r)$ the closed Euclidean ball
+with center $z$ and radius $r$.
+For a Lebesgue measurable set $E\subseteq\R^d$, we denote its Lebesgue measure by $|E|$. We write $\omega_d$ for the volume of the unit ball in $\R^d$.
+
+For a linear operator between complex  Hilbert spaces, we denote its operator norm, Hilbert--Schmidt norm, and trace by $\|\cdot\|_{\mathrm{op}}$, $\|\cdot\|_{\mathrm{HS}}$, and $\operatorname{tr}(\cdot)$, respectively, whenever these quantities are well defined. We also assume that the inner product on a complex Hilbert space is linear in the first variable and conjugate-linear in the second. 
+
+Given a nonzero window $f\in L^2(\R^d)$ and $z\in\R^{2d}$, let $P_z$ denote the orthogonal projection onto the one-dimensional subspace spanned by $\pi(z)f$. More generally, for any closed subspace $W\subseteq L^2(\R^d)$, let $P_W$ denote the orthogonal projection onto $W$.
+
+We adopt the following convention for the Fourier transform:
+$$
+\widehat{f}(\xi)=\int_{\R^d}f(x)e^{-2\pi i\xi\cdot x}\,dx,\qquad\xi\in\R^d.
+$$
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Time-frequency shifts and Weyl shifts}
+
+For a point $(a,b)\in\mathbb{R}^d\times\mathbb{R}^d$, the \emph{Weyl shift} $\rho(a,b)$ is the unitary operator on $L^2(\mathbb{R}^d)$ given by
+\[
+\rho(a,b)f(x)=e^{2\pi ib \cdot (x-a/2)}f(x-a).
+\]
+The Weyl shift and the time-frequency shift differ only by a phase factor; that is,
+\[
+\rho(a,b)=e^{-\pi i a\cdot b}\pi(a,b).
+\]
+
+For $z=(x,y)$ and $w=(u,v)$ in $\R^{2d}$, define the symplectic form
+\[
+\omega(z,w)=x\cdot v-y\cdot u.
+\]
+The composition of two Weyl shifts satisfies the relation
+\[
+\rho(z)\rho(w)=e^{-\pi i\omega(z,w)}\rho(z+w).
+\]
+Since the Weyl shift is unitary, we have
+\[
+\rho(z)^*\rho(w)=e^{\pi i\omega(z,w)}\rho(w-z).
+\]
+
+For $f,g\in L^2(\R^d)$, recall the short-time Fourier transform $V_gf(w)=\ip{f}{\pi(w)g}$, $w\in\R^{2d}$. In particular,
+\begin{equation}\label{equi:chi}
+	V_ff(w)=\ip{f}{\pi(w)f},\qquad\text{so that}\qquad\ip{\pi(w)f}{f}=\overline{V_ff(w)},\qquad w\in\R^{2d}.
+\end{equation}
+One can readily verify that for all $z,w\in\R^{2d}$,
+\begin{equation}\label{eq:modulus}
+|\ip{\pi(z)f}{\pi(w)f}|=|V_ff(w-z)|.
+\end{equation}
+The following standard properties of the short-time Fourier transform are recorded in \cite[Chapter~3]{Gr01} and \cite[Chapter~1]{BAKO20}.
+
+\begin{lemma}\label{lem:chi}
+Let $f\in L^2(\R^d)$ with $\|f\|_{L^2}=1$. Then the following properties hold:
+\begin{enumerate}
+	\item $V_ff(0)=1$;
+	\item $|V_ff(w)|\le1$ for all $w\in \R^{2d}$, with equality if and only if $w=0$;
+	\item $|V_ff(-w)|=|V_ff(w)|$ for all $w\in \R^{2d}$;
+	\item $V_gf\in C_0(\mathbb{R}^{2d})$ for every $g\in L^2(\R^d)$; in particular, $V_ff\in C_0(\R^{2d})$.
+\end{enumerate}
+\end{lemma}
+For the equality case in (2), note that $|V_ff(w)|=1$ forces equality in the Cauchy--Schwarz inequality, so $\pi(w)f=cf$ with $|c|=1$. Since $\pi(nw)$ is a unimodular multiple of $\pi(w)^n$, we get $|V_ff(nw)|=1$ for all $n\in\Z$, which contradicts (4) unless $w=0$.
+
+
+\subsection{Fourier--Wigner transform}
+For a trace-class operator $X$ on $L^2(\R^d)$, define its \emph{Fourier--Wigner transform} by
+\[
+\mathcal SX(w)=\tr\bigl(X\pi(w)\bigr),\qquad w\in\R^{2d}.
+\]
+For rank-one operators $X_1h=\ip{h}{g_1}f_1$ and $X_2h=\ip{h}{g_2}f_2$, we have $\mathcal SX_i(w)=\ip{\pi(w)f_i}{g_i}=\overline{V_{f_i}g_i(w)}$, and Moyal's identity \cite[Theorem~3.2.1]{Gr01} gives
+\[
+\ip{\mathcal SX_1}{\mathcal SX_2}_{L^2(\R^{2d})}=\ip{f_1}{f_2}\,\overline{\ip{g_1}{g_2}}=\ip{X_1}{X_2}_{\HS}.
+\]
+By sesquilinearity and the density of finite-rank operators, $\mathcal S$ extends to an isometry from the Hilbert--Schmidt class into $L^2(\R^{2d})$, still denoted by $\mathcal S$. In particular, for every Hilbert--Schmidt operator $X$,
+\begin{equation}\label{eq:fwp}
+\int_{\R^{2d}}|\mathcal SX(w)|^2\,dw=\|X\|_{\HS}^2,
+\end{equation}
+and $\mathcal SX(w)=\tr(X\pi(w))$ for every $w$ when $X$ is trace class.
+
+
+\subsection{Gram matrices and distance estimates}
+Let $H$ be a complex Hilbert space. For vectors $v_1,\dots,v_N\in H$, the corresponding \emph{Gram matrix} is $G=(\ip{v_j}{v_i})_{i,j=1}^N$. It is Hermitian and positive semidefinite; we arrange its eigenvalues in nonincreasing order $\lambda_1\ge\dots\ge\lambda_N\ge0$.
+
+\begin{lemma}\label{lem:kyfan}
+Let $v_1,\dots,v_N\in H$, let $0\le m\le N-1$, and let $V\subset H$ be a subspace of dimension at most $m$. Then
+\[
+\lambda_{m+1}(G)\le\sum_{i=m+1}^N\lambda_i(G)\le\sum_{j=1}^N\dist(v_j,V)^2.
+\]
+\end{lemma}
+
+\begin{proof}
+Define $T:\C^N\to H$ by $Tc=\sum_jc_jv_j$, so that $T^*T=G$. The nonzero eigenvalues of $TT^*$ and $G$ coincide, and
+\[
+\sum_{j=1}^N\|(I-P_V)v_j\|^2=\tr\bigl(T^*(I-P_V)T\bigr)=\tr(TT^*)-\tr(P_VTT^*P_V).
+\]
+By Ky Fan's maximum principle \cite{Fan49},
+\[
+\tr(P_VTT^*P_V)\le\sum_{i=1}^m\lambda_i(G),
+\]
+since $\rank P_V\le m$.
+\end{proof}
+
+
+\section{Counting HRT exceptional sets}\label{sec:counting}
+Throughout this section, we assume $f\in L^2(\R^d)$ with $\|f\|_{L^2}=1$. Given a finite configuration of points $\Lambda\subseteq \mathbb{R}^{2d}$, let $V$ be the subspace of $L^2(\mathbb{R}^d)$ spanned by $\mathcal{G}(f,\Lambda)$, and assume that $\dim V=m\geq 2$. We study the HRT exceptional set $\mathcal{E}(f,V)$.
+
+
+\begin{proposition}\label{prop:indep}
+Let $f\in L^2(\R^d)$ with $\|f\|_{L^2}=1$. For distinct points $z_1,\dots,z_N$ in $\R^{2d}$, the orthogonal projections $P_{z_1},\dots,P_{z_N}$ are linearly independent, where $P_{z_k}$ denotes the orthogonal projection onto $\pi(z_k)f$.
+\end{proposition}
+
+\begin{proof}
+Let $c_1, \dots, c_N$ be scalars such that
+\[
+\sum_{i=1}^Nc_iP_{z_i}=0.
+\]
+For $w\in \R^{2d}$, $\pi(w)$ is a bounded operator, and hence
+\[
+\pi(w) \sum_{i=1}^Nc_iP_{z_i}= \sum_{i=1}^Nc_i\pi(w) P_{z_i}=0.
+\]
+Note that for each $P_{z_i}$,
+\[
+\operatorname{tr}(P_{z_i} \pi(w))=\langle\pi(w)\pi(z_i)f,\pi(z_i)f \rangle=\langle\pi(z_i)^*\pi(w)\pi(z_i)f,f\rangle=e^{2\pi i\omega(z_i,w)}\overline{V_ff(w)}.
+\]
+Consequently,
+\[
+\overline{V_ff(w)}\sum_{i=1}^Nc_ie^{2\pi i\omega(z_i,w)}=0,\qquad w\in\R^{2d}.
+\]
+Since $V_ff(0)=1$ and $V_ff$ is continuous, $V_ff$ is nonzero near $0$. Choose $p\in\mathbb{R}^{2d}$ outside the hyperplanes
+\[
+\{z\in\mathbb{R}^{2d}:\omega(z_j-z_k,z)=0\},\qquad j\neq k.
+\]
+Then the numbers $\alpha_i=\omega(z_i,p)$ are distinct. Setting $w=tp$, we obtain for all sufficiently small $t$,
+\[
+\sum_{i=1}^Nc_ie^{2\pi it\alpha_i}=0.
+\]
+Differentiating $k$ times at $t=0$ for $k=0,\dots,N-1$ gives
+\[
+\sum_{i=1}^N c_i\alpha_i^k=0,\qquad k=0,\dots,N-1.
+\]
+Since the $\alpha_i$ are distinct, the Vandermonde matrix $(\alpha_i^k)$ is invertible, so $c_i=0$ for all $i$.
+\end{proof}
+
+\begin{remark}\label{rem:mishra}
+Proposition~\ref{prop:indep} is the rank-one case of a theorem of Mishra \cite[Theorem~1.1]{Mishra2025LinearIO}: for every nonzero operator $S$ in the Schatten class $\mathcal{S}^p$ on $L^2(\R^d)$ with $1\le p\le4d/(2d-1)$, the quantum translates $\pi(z)S\pi(z)^*$ at distinct points are linearly independent, and this range of $p$ is sharp.
+\end{remark}
+
+Proposition~\ref{prop:indep} is equivalent to the statement that the Gram matrix
+\[
+A=\bigl(\ip{P_{z_j}}{P_{z_i}}_{\HS}\bigr)_{i,j=1}^N=\bigl(|\ip{\pi(z_i)f}{\pi(z_j)f}|^2\bigr)_{i,j=1}^N
+\]
+of the rank-one projections $P_{z_1},\dots,P_{z_N}$ with respect to the Hilbert--Schmidt inner product is positive definite. In fact, we can bound its smallest eigenvalue from below.
+
+\begin{theorem}\label{thm:gram-projections}
+Let $f\in L^2(\R^d)$ with $\|f\|_{L^2}=1$. For $0<\kappa<1$, choose $r>0$ such that
+\begin{equation}\label{eq:radius}
+|V_ff(w)|\ge\kappa\qquad\text{for }|w|\leq r.
+\end{equation}
+For $N\ge2$ and $\delta>0$, there exists a constant $\beta=\beta(d,N,r,\kappa,\delta)>0$ such that the following holds. For every $\delta$-separated configuration $Z=\{z_1,\dots,z_N\}\subset \R^{2d}$, the matrix
+\[
+A=(a_{ij})_{i,j=1}^N=\bigl(|\ip{\pi(z_i)f}{\pi(z_j)f}|^2\bigr)_{i,j=1}^N
+\]
+satisfies $A\ge\beta I_N$.
+\end{theorem}
+
+
+The proof proceeds via a cutoff-function construction and shows that one may take
+\begin{equation}\label{eq:beta}
+	\beta=\frac{\kappa^2}{N}\Bigl(\frac{2r}{\sqrt{2d}(N+1)^2}\Bigr)^{2d}\Bigl(1+\frac{dN}{2r\delta}\Bigr)^{-2(N-1)}.
+\end{equation}
+For $0<\delta\le1$, we have $1+\frac{dN}{2r\delta}\le\frac1\delta\bigl(1+\frac{dN}{2r}\bigr)$, so $\beta\ge c\,\delta^{2(N-1)}$ with $c=c(d,N,r,\kappa)>0$.
+
+\begin{proof}
+We first derive an integral representation for $A$. Let $c\in\C^N$ and $T=\sum_jc_jP_{z_j}$. Note that $a_{ij}=\ip{P_{z_j}}{P_{z_i}}_\HS$, so $\ip{Ac}{c}=\|T\|_\HS^2$. Recall from the proof of Proposition~\ref{prop:indep} that $\tr(P_z\pi(w))=e^{2\pi i\omega(z,w)}\overline{V_ff(w)}$. Together with the Plancherel identity \eqref{eq:fwp}, this gives
+\begin{equation}\label{eq:cAc}
+\ip{Ac}{c}=\int_{\mathbb{R}^{2d}}|V_ff(w)|^2\Bigl|\sum_{j}c_je^{2\pi i \omega(z_j,w)}\Bigr|^2\,dw.
+\end{equation}
+For each $z_j$, there is a unique $\nu_j\in\R^{2d}$ such that $\omega(z_j,w)=\nu_j\cdot w$. Since the map $z_j\mapsto \nu_j$ is orthogonal, the set $\{\nu_1,\dots,\nu_N\}$ remains $\delta$-separated. Let $s=r/\sqrt{2d}$ and $Q=[-s,s]^{2d}\subseteq B(0,r)$, and define a function $F$ on $Q$ by
+\[
+F(w)=\sum_jc_je^{2\pi i\nu_j\cdot w},\qquad w\in Q.
+\]
+By \eqref{eq:radius} and \eqref{eq:cAc},
+\begin{equation}\label{eq:cube}
+\ip{Ac}{c}\ge\kappa^2\|F\|_{L^2(Q)}^2.
+\end{equation}
+It therefore suffices to bound $\|F\|_{L^2(Q)}$ from below.
+
+Next, we construct test functions that isolate the coefficients $c_i$. Define the cutoff function
+\[
+\phi(w)=\begin{cases}\displaystyle\prod_{\ell=1}^{2d}\cos^N\Bigl(\frac{\pi}{2s}w_\ell\Bigr),&w\in Q,\\[2mm]0,&\text{otherwise}.\end{cases}
+\]
+Then $\phi\in C^{N-1}(\R^{2d})$, and all partial derivatives of $\phi$ of order at most $N-1$ vanish on $\partial Q$. Moreover,
+\begin{equation}\label{eq:intphi}
+\int_{\R^{2d}}\phi(w)\,dw\ge\Bigl(\frac{2s}{N+1}\Bigr)^{2d}.
+\end{equation}
+This estimate follows from the concavity of the cosine function on $[-\pi/2,\pi/2]$. Indeed, since
+$$
+\cos\left(\frac{\pi t}{2s}\right)\geq 1-\frac{|t|}{s},\qquad |t|\leq s,
+$$
+we have
+$$
+\int_{-s}^s\cos^N\left(\frac{\pi t}{2s}\right)\,dt
+\geq\int_{-s}^s\left(1-\frac{|t|}{s}\right)^N\,dt
+=\frac{2s}{N+1}.
+$$
+Taking the product over the $2d$ coordinates yields~\eqref{eq:intphi}.
+
+
+
+For a unit vector $e\in S^{2d-1}$, let $D_e=(2\pi i)^{-1}e\cdot\nabla$ denote the normalized directional derivative. For $i\neq j$, set $e_{ij}=(\nu_i-\nu_j)/|\nu_i-\nu_j|$ and define
+\[
+\psi_i(w)=e^{2\pi i\nu_i\cdot w}\prod_{j\neq i}\Bigl(I+\frac{D_{e_{ij}}}{|\nu_i-\nu_j|}\Bigr)\phi(w).
+\]
+This differential operator has order $N-1$. Because the derivatives of $\phi$ vanish on $\partial Q$ up to order $N-1$, no boundary terms arise, and $\psi_i$ is supported in $Q$. At $\xi=\nu_k$, the Fourier transform of $\psi_i$ satisfies
+\[
+\widehat{\psi_i}(\nu_k)=\widehat{\phi}(\nu_k-\nu_i)\prod_{j\neq i}\Bigl(1+\frac{(\nu_k-\nu_i)\cdot e_{ij}}{|\nu_i-\nu_j|}\Bigr)=\delta_{ik}\int_{\mathbb{R}^{2d}}\phi(w)\,dw.
+\]
+Therefore,
+\begin{equation}\label{eq:dual}
+|c_i|\int_{\R^{2d}}\phi(w)\,dw=\Bigl|\int_{Q}F(w)\overline{\psi_i(w)}\,dw\Bigr|\le\|F\|_{L^2(Q)}\|\psi_i\|_{L^2}.
+\end{equation}
+
+In view of \eqref{eq:cube} and \eqref{eq:dual}, we require an upper bound on $\|\psi_i\|_{L^2}$. Expanding the cosines on $Q$ and multiplying out, we obtain
+\begin{align*}
+	\phi(w)&=\prod_{\ell=1}^{2d}\left[2^{-N}\sum_{q_\ell=0}^N\binom{N}{q_{\ell}}\exp\left(\frac{2\pi i(N-2q_\ell)w_\ell}{4s}\right)\right]\\
+    &=\sum_{q_1=0}^N\cdots\sum_{q_{2d}=0}^N\left[2^{-2dN}\prod_{\ell=1}^{2d}\binom{N}{q_\ell}\right]\exp\left(\frac{2\pi i\sum_{\ell=1}^{2d}(N-2q_{\ell})w_{\ell}}{4s}\right)
+\end{align*}
+for $w\in Q$. Denote the coefficients by
+\[
+a_q=2^{-2dN}\prod_{\ell=1}^{2d}\binom{N}{q_\ell}
+\]
+and the corresponding frequencies by
+\[
+\xi_q=\frac{1}{4s}(N-2q_1,\dots,N-2q_{2d}).
+\]
+Observe that the coefficients $a_q$ are nonnegative and sum to $1$, and that
+\[
+|\xi_q|^2=\sum_{\ell=1}^{2d}\frac{(N-2q_\ell)^2}{16s^2}\leq \frac{2dN^2}{16s^2}=\Bigl(\frac{dN}{2r}\Bigr)^2.
+\]
+Since
+\[
+\Bigl(I+\frac{D_{e_{ij}}}{|\nu_i-\nu_j|}\Bigr)e^{2\pi i\xi_q\cdot w}=\Bigl(1+\frac{e_{ij}\cdot\xi_q}{|\nu_i-\nu_j|}\Bigr)e^{2\pi i\xi_q\cdot w},
+\]
+we obtain, in the interior of $Q$,
+\[
+	|\psi_i(w)|\leq \sum_{q}\left[2^{-2dN}\prod_{\ell=1}^{2d}\binom{N}{q_\ell}\right]\prod_{j\neq i}\left|1+\frac{e_{ij}\cdot\xi_q}{|\nu_i-\nu_j|}\right|\leq \Bigl(1+\frac{dN}{2r\delta}\Bigr)^{N-1}.
+\]
+Because $\psi_i$ is supported in $Q$, it follows that
+\begin{equation}\label{eq:psinorm}
+\|\psi_i\|_{L^2}^2\le(2s)^{2d}\Bigl(1+\frac{dN}{2r\delta}\Bigr)^{2(N-1)}.
+\end{equation}
+
+We now establish the lower bound for $A$. Choose an index $i$ with $|c_i|^2\ge\|c\|_2^2/N$. Combining \eqref{eq:intphi}--\eqref{eq:psinorm}, we find
+\[
+\|F\|_{L^2(Q)}^2\ge\frac1N\Bigl(\frac{2s}{(N+1)^2}\Bigr)^{2d}\Bigl(1+\frac{dN}{2r\delta}\Bigr)^{-2(N-1)}\|c\|_2^2.
+\]
+Together with \eqref{eq:cube}, the choice of $\beta$ in \eqref{eq:beta} proves the theorem.
+\end{proof}
+
+
+\begin{remark}\label{rem:riesz}
+By \eqref{eq:cAc}, Theorem~\ref{thm:gram-projections} is a uniform lower Riesz bound for quantum translates. For every $\delta$-separated configuration $\{z_1,\dots,z_N\}$ and every $c\in\C^N$,
+\[
+\Bigl\|\sum_{k=1}^Nc_kP_{z_k}\Bigr\|_\HS^2\ge\beta\sum_{k=1}^N|c_k|^2.
+\]
+The window enters only through \eqref{eq:radius}. The power of $\delta$ is optimal. Take a unit vector $e\in\R^{2d}$, $z_k=(k-1)\delta e$ and $c_k=(-1)^{k-1}\binom{N-1}{k-1}$ for $1\le k\le N$. Then $\bigl|\sum_kc_ke^{2\pi i\omega(z_k,w)}\bigr|=|1-e^{2\pi i\delta\omega(e,w)}|^{N-1}\le(2\pi\delta|\omega(e,w)|)^{N-1}$, and \eqref{eq:cAc} gives
+\[
+\ip{Ac}{c}\le(2\pi\delta)^{2(N-1)}\int_{\R^{2d}}|V_ff(w)|^2|\omega(e,w)|^{2(N-1)}\,dw.
+\]
+If the last integral is finite, for example if $f$ is a Schwartz function such as $g_d$, then $\lambda_{\min}(A)\le C\delta^{2(N-1)}$, since $\|c\|_2\ge|c_1|=1$. The same proof applies to $\pi(z)S\pi(z)^*$ for any nonzero trace-class operator $S$. Indeed, $\mathcal S(\pi(z)S\pi(z)^*)(w)=e^{2\pi i\omega(z,w)}\mathcal SS(w)$, and $\mathcal SS$ is continuous and nonzero, hence bounded below on some ball. Centering $Q$ in that ball only changes the phases of the coefficients. The key step of the proof is a lower bound for the $L^2(Q)$ norm of an exponential sum with $\delta$-separated frequencies. Bounds of this type are known for Fourier and Vandermonde matrices with clustered nodes. In one variable, the power of the separation is determined by the size of the largest cluster \cite{BDGY20,LL21}. In several variables, it also depends on the geometry within the clusters \cite{KN20}.
+\end{remark}
+
+\begin{theorem}\label{thm:count}
+
+Let $0\neq f\in L^2(\R^d)$, and let
+$V\subset L^2(\R^d)$ be a subspace of dimension
+$m\geq2$. Then the set $\E(f,V)$ is finite.
+More precisely,
+$$
+\#\E(f,V)\leq m^2-1.
+$$
+\end{theorem}
+
+\begin{proof}
+By rescaling, we may assume that $\|f\|_{L^2}=1$.
+For brevity, write $\mathcal{E}:=\mathcal{E}(f,V)$. We first show that $\#\mathcal{E}\leq m^2$. Let $z\in \mathcal{E}$. Then $\pi(z)f\in V$, so the range of $P_z$ lies in $V$, and $P_z$ vanishes on $V^\perp$. Consequently, $P_z$ may be identified with a bounded linear operator from $V$ into itself. The space of all such operators is $\operatorname{End}(V)$, whose dimension is $m^2$. By Proposition~\ref{prop:indep}, it follows that $\#\mathcal{E}\leq m^2$.
+
+Next, we prove the sharper bound $\#\mathcal{E}\leq m^2-1$ by contradiction. Suppose that $\#\mathcal{E}= m^2$. For any $z\in\R^{2d}$, the composition law of
+time-frequency shifts gives
+$$
+\E(f,\pi(z)V)=z+\E(f,V).
+$$
+Thus, after replacing $V$ by $\pi(-z_0)V$ for some
+$z_0\in\E(f,V)$, we may assume that $0\in\E(f,V)$. By Proposition~\ref{prop:indep} and the first part of the proof, $\{P_z:z\in \mathcal{E}\}$ is a basis of $\operatorname{End}(V)$, the space of endomorphisms of $V$.
+
+Fix $z'=(x',y')\in \mathcal{E}\setminus\{0\}$, and define the operator $R$ on $L^2(\mathbb{R}^d)$ by
+\[
+Rh=\ip{h}{f}\pi(z')f,\qquad h\in L^2(\R^d).
+\]
+Since $f,\pi(z')f\in V$, we have $R,R^*\in \operatorname{End}(V)$, and hence they can be expanded in the basis $\{P_z: z\in \mathcal{E}\}$ as
+\[
+R=\sum_{z\in \E}c_zP_z\qquad\text{and}\qquad R^*=\sum_{z\in \E}\overline{c_z}P_z
+\]
+for complex scalars $c_z$. For $w=(u,v)\in \mathbb{R}^{2d}$, we have
+\begin{equation}\label{eq:trRRs1}
+\begin{cases}
+\tr(R\pi(w))=\ip{\pi(w)\pi(z')f}{f}=e^{-2\pi iu\cdot y'}\,\overline{V_ff(w+z')},\\
+\tr(R^*\pi(w))=\ip{\pi(z')^*\pi(w)f}{f}=e^{2\pi ix'\cdot(v-y')}\,\overline{V_ff(w-z')}.
+\end{cases}
+\end{equation}
+Combining \eqref{eq:trRRs1} with the trace formula from the proof of Proposition~\ref{prop:indep} yields
+\begin{equation}\label{eq:trRRs2}
+\begin{cases}
+ \tr(R\pi(w))=e^{-2\pi iu\cdot y'}\,\overline{V_ff(w+z')}= \sum_{z\in \E}c_ze^{2\pi i \omega(z,w)}\overline{V_ff(w)},\\
+ \tr(R^*\pi(w))=e^{2\pi ix'\cdot(v-y')}\,\overline{V_ff(w-z')}= \sum_{z\in \E}\overline{c_z}e^{2\pi i\omega(z,w)}\overline{V_ff(w)}.
+\end{cases}
+\end{equation}
+Taking complex conjugates in~\eqref{eq:trRRs2}, we obtain
+\begin{equation}\label{eq:pq}
+\begin{cases}
+   V_ff(w+z')=p(w)V_ff(w),\\
+   V_ff(w-z')=q(w)V_ff(w),
+\end{cases}
+\end{equation}
+where $p$ and $q$ are the exponential polynomials
+\[
+\begin{cases}
+    p(w)=\sum_{z\in \E}\overline{c_z}\,e^{-2\pi i\omega(z-(0,y'),w)},\\
+    q(w)=e^{-2\pi ix'\cdot y'}\sum_{z\in \E}c_z\,e^{-2\pi i\omega(z-(x',0),w)}.
+\end{cases}
+\]
+The two relations in \eqref{eq:pq} give
+\[
+V_ff(w)=q(w+z')V_ff(w+z')=q(w+z')p(w)V_ff(w).
+\]
+Since $V_ff$ is nonzero near $0$, we obtain
+\begin{equation}\label{eq:recip}
+	p(w)q(w+z')=1
+\end{equation}
+for all $w$ near $0$. Both sides of \eqref{eq:recip} are exponential polynomials in $w$, hence real analytic, so \eqref{eq:recip} holds for all $w\in\R^{2d}$. We now invoke the standard fact that if two finite exponential polynomials with real frequencies are reciprocals of one another, then each consists of a single exponential term; see \cite[p.~302]{FornasieroTerzo2025}. Indeed, choose $u\in\R^{2d}$ such that $\nu\mapsto\nu\cdot u$ is injective on the set of frequencies of each factor. The largest and the smallest values of $\nu\cdot u$ over the frequencies of the product are the sums of the corresponding values for the two factors, and the coefficients of these two terms are nonzero. Since the product has only the frequency $0$, each factor has a single frequency. Hence
+\[
+p(w)=ce^{2\pi i\alpha\cdot w}
+\]
+with $c\neq 0$. Then \eqref{eq:pq} implies
+\begin{equation}\label{eq:abs}
+	|V_ff(w+z')|=|c|\,|V_ff(w)|,\qquad w\in\R^{2d}.
+\end{equation}
+Iterating \eqref{eq:abs} gives $|V_ff(kz')|=|c|^k$ for all $k\in\Z$, so $|c|=1$ and $|V_ff(kz')|=1$ for all $k\in\Z$. This contradicts the vanishing of $V_ff$ at infinity.
+\end{proof}
+
+
+A direct consequence of Theorem~\ref{thm:count} is the following.
+
+\begin{corollary}\label{cor:ae}
+Let $0\neq f\in L^2(\R^d)$ and $N\ge1$. The set
+\[
+D_N(f):=\bigl\{(z_1,\dots,z_N)\in(\R^{2d})^N:\ \pi(z_1)f,\dots,\pi(z_N)f\text{ are linearly dependent}\bigr\}
+\]
+is closed and has Lebesgue measure zero in $(\R^{2d})^N$. In particular, for almost every $N$-point configuration $\Lambda\subseteq\R^{2d}$, the Gabor system $\G(f,\Lambda)$ is linearly independent.
+\end{corollary}
+
+\begin{proof}
+By rescaling, we may assume that $\|f\|_{L^2}=1$. Notice that a tuple $(z_1,\dots,z_N)$ lies in $D_N(f)$ if and only if the Gram determinant $\det\bigl(\ip{\pi(z_j)f}{\pi(z_i)f}\bigr)_{i,j}$ vanishes, and by the strong continuity of $z\mapsto\pi(z)$, this determinant is a continuous function of the tuple. Hence $D_N(f)$ is closed.
+
+We prove $|D_N(f)|=0$ by induction on $N$.
+
+For $N=1$, $D_1(f)=\emptyset$.
+
+For $N=2$, let $(z_1, z_2) \in D_2(f)$. Since $\det\bigl(\ip{\pi(z_j)f}{\pi(z_i)f}\bigr)_{i,j=1}^2=0$, we conclude that $|\ip{\pi(z_1)f}{\pi(z_2)f}|=|V_ff(z_2-z_1)|=1=\|\pi(z_1)f\|\|\pi(z_2)f\|$. By Lemma~\ref{lem:chi}, $z_1-z_2=0$. It follows that $D_2(f)=\{(z_1, z_2) \in (\R^{2d})^2: z_1=z_2\}$, which has Lebesgue measure zero.
+
+Let $N\ge3$ and suppose $|D_{N-1}(f)|=0$. If $(z_1,\dots,z_{N-1})\notin D_{N-1}(f)$, then $\Lambda=\{z_1,\dots,z_{N-1}\}$ consists of $N-1$ distinct points, $V=\spn\G(f,\Lambda)$ has dimension $N-1\ge2$, and $(z_1,\dots,z_N)\in D_N(f)$ if and only if $z_N\in\E(f,V)$, which is finite by Theorem~\ref{thm:count}. By Tonelli's theorem,
+\[
+|D_N(f)|=\int_{(\R^{2d})^{N-1}}\bigl|\{z_N:(z_1,\dots,z_N)\in D_N(f)\}\bigr|\,dz_1\cdots dz_{N-1},
+\]
+and the integrand vanishes outside the null set $D_{N-1}(f)$. Hence $|D_N(f)|=0$.
+\end{proof}
+
+The proof gives more than measure zero. For $N\ge3$ and $(z_1,\dots,z_{N-1})\notin D_{N-1}(f)$, at most $(N-1)^2-1$ points $z_N$ satisfy $(z_1,\dots,z_N)\in D_N(f)$. The null set $D_N(f)$ can contain tuples of distinct points; see the counterexamples in \cite{FPVV26,Ou26a}.
+
+We also record a reduction of Theorem~\ref{thm:count} to the case where $V$ is spanned by time-frequency shifts of $f$.
+
+\begin{corollary}\label{cor:subspace}
+Let $0\neq f\in L^2(\R^d)$ and let $V\subset L^2(\R^d)$ be a subspace of dimension $m\ge2$. Then $\E(f,V):=\{z\in\R^{2d}:\pi(z)f\in V\}$ contains at most $m^2-1$ points.
+\end{corollary}
+
+\begin{proof}
+If $z\in\E(f,V)$, then $P_z\in \operatorname{End}(V)$, so $\E(f,V)$ is finite by Proposition~\ref{prop:indep}. Put $\Lambda:=\E(f,V)$, which we may assume is nonempty, and set $W:=\spn\G(f,\Lambda)$ and $m':=\dim W\le m$. Then $W\subseteq V$ gives $\E(f,W)\subseteq\E(f,V)=\Lambda\subseteq\E(f,W)$, so $\E(f,W)=\E(f,V)$. If $m'\ge2$, Theorem~\ref{thm:count} applied to $\Lambda$ and $W$ gives $\#\E(f,V)\le m'^2-1\le m^2-1$. If $m'=1$, then $\#\Lambda=1$, since distinct time-frequency shifts are never proportional (see the case $N=2$ in the proof of Corollary~\ref{cor:ae}).
+\end{proof}
+
+Theorem~\ref{thm:count} can also be read as a lower bound on the rank of a Gabor system.
+
+\begin{corollary}\label{cor:rank}
+Let $0\neq f\in L^2(\R^d)$ and let $\Lambda\subseteq\R^{2d}$ consist of $N\ge2$ distinct points. Then $\dim\spn\G(f,\Lambda)\ge\lceil\sqrt{N+1}\,\rceil$.
+\end{corollary}
+
+\begin{proof}
+Let $V=\spn\G(f,\Lambda)$ and $m=\dim V$. Distinct time-frequency shifts are never proportional by Lemma~\ref{lem:chi}, so $m\ge2$. Since $\Lambda\subseteq\E(f,V)$, Theorem~\ref{thm:count} gives $N\le m^2-1$.
+\end{proof}
+
+Theorem~\ref{thm:count} provides an upper bound on the cardinality of $\E(f,V)$ in terms of the dimension of $V$. To investigate how this cardinality depends on the dimension, we introduce the following counting function. For a nonzero function $f\in L^2(\R^d)$ and an integer $m\geq1$, define
+$$
+N_{d,f}(m)=\sup\Bigl\{\#\E(f,V):\ \Lambda\subseteq\R^{2d}\text{ finite},\ V=\spn\G(f,\Lambda),\ \dim V=m\Bigr\}.
+$$
+
+
+
+
+By the case $N=2$ in the proof of Corollary~\ref{cor:ae}, $N_{d,f}(1)=1$, and by Theorem~\ref{thm:count}, $N_{d,f}(m)\leq m^2-1$ for $m\geq2$. These bounds hold for every nonzero square-integrable function $f$. On the other hand, by Corollary~\ref{cor:ae},for every $m\geq1$ there exists a set$\Lambda\subset\R^{2d}$ of cardinality $m$ such that$\G(f,\Lambda)$ is linearly independent.Since $\Lambda\subseteq\E(f,V)$, where$V=\spn\G(f,\Lambda)$, we have $N_{d,f}(m)\geq m$.
+
+
+We next show that the counting function $N_{d,f}(m)$ is superadditive. This property will allow us to improve the lower bound for $N_{d,f}(m)$ when $f$ is the window of a counterexample to the HRT conjecture, as well as to study the asymptotic behavior of $N_{d,f}(m)$ as $m\to\infty$.
+
+\begin{proposition}\label{prop:superadd}
+Let $0\neq f\in L^2(\R^d)$. Then for any two positive integers $m$ and $n$, 
+$$
+N_{d,f}(m+n)\geq N_{d,f}(m)+N_{d,f}(n).
+$$
+In particular, $N_{d,f}(m+1)\geq N_{d,f}(m)+1$.
+\end{proposition}
+
+\begin{proof}
+By Theorem~\ref{thm:count}, $N_{d,f}(m)$ and $N_{d,f}(n)$ are finite. Since they are defined as the supremum of sets of integers, there exist two finite sets $\Lambda_1,\Lambda_2\subset\R^{2d}$ such that, with $V_1=\spn\G(f,\Lambda_1)$ and $V_2=\spn\G(f,\Lambda_2)$, we have
+$$
+\dim V_1=m,\qquad \dim V_2=n,
+$$
+and
+$$
+\#\E(f,V_1)=N_{d,f}(m),\qquad
+\#\E(f,V_2)=N_{d,f}(n).
+$$
+
+For $z\in\R^{2d}$, let $V=\spn\G(f,\Lambda)$, where
+$$
+\Lambda=\Lambda_1\cup(z+\Lambda_2).
+$$
+By the composition law of time-frequency shifts, we have $V=V_1+\pi(z)V_2$. 
+
+Let $\{u_j\}_{j=1}^m$ and $\{v_k\}_{k=1}^n$ be orthonormal bases of $V_1$ and $V_2$, respectively. Since
+$$
+|\langle u_j,\pi(z)v_k\rangle|\to 0
+\qquad\text{as }|z|\to\infty,
+$$
+the Gram matrix of the collection
+$$
+\{u_j\}_{j=1}^m\cup\{\pi(z)v_k\}_{k=1}^n
+$$
+converges to the identity matrix of size $m+n$ as $|z|\to\infty$. Consequently, for $|z|$ sufficiently large, this collection is linearly independent, and hence $\dim V=m+n$.
+
+Furthermore, by the composition law of time-frequency shifts,
+$$
+\E(f,\pi(z)V_2)=z+\E(f,V_2).
+$$
+Since $V_1\subseteq V$ and $\pi(z)V_2\subseteq V$, it follows that
+$$
+\E(f,V_1)\cup(z+\E(f,V_2))\subseteq\E(f,V).
+$$
+Since $\E(f,V_1)$ and $\E(f,V_2)$ are finite, for $|z|$ sufficiently large, $\E(f,V_1)$ and $z+\E(f,V_2)$ are disjoint. Thus,
+$$
+N_{d,f}(m+n)\geq\#\E(f,V)
+\geq N_{d,f}(m)+N_{d,f}(n),
+$$
+which proves the first assertion. The second assertion follows from the fact that $N_{d,f}(1)=1$.
+\end{proof}
+
+Combining Proposition~\ref{prop:superadd} with 
+Theorem~\ref{thm:count}, we have
+$$
+m\leq N_{d,f}(m)\leq m^2-1
+$$
+for every $m\geq2$. 
+
+There are many known windows for which every finite Gabor system is linearly independent, and hence $N_{d,f}(m)=m$ for every $m\geq1$. For example, in dimension one this holds for nonzero compactly supported functions and, more generally, for nonzero functions supported in a half-line \cite{HRT96}.
+
+For $d=1$, any three distinct time-frequency shifts of a nonzero function are linearly independent \cite{HRT96}. Consequently, $N_{1,f}(2)=2$ for every nonzero $f\in L^2(\R)$. Moreover, for the window $f$ of a four-point counterexample to the HRT conjecture \cite{Ou26a,WDDSY26}, 
+we have
+$$
+4\leq N_{1,f}(3)\leq8.
+$$
+Writing $m=3k+r$, where $r\in\{0,1,2\}$, and applying Proposition~\ref{prop:superadd} repeatedly, we obtain
+$$
+N_{1,f}(m)\geq4k+r
+=m+\left\lfloor\frac{m}{3}\right\rfloor.
+$$
+Thus, for any such window $f$, we have
+$$
+m+\left\lfloor\frac{m}{3}\right\rfloor
+\leq N_{1,f}(m)\leq m^2-1,\qquad m\geq2.
+$$
+
+Since the sequence $\{N_{d,f}(m)\}_{m\geq1}$ is superadditive, it follows from Fekete's lemma that the following limit exists in $[1,\infty]$:
+$$
+\lim_{m\to\infty}\frac{N_{d,f}(m)}{m}
+=\sup_{m\geq1}\frac{N_{d,f}(m)}{m}.
+$$
+In particular, for a fixed nonzero window $f\in L^2(\R^d)$, every finite Gabor system generated by $f$ is linearly independent if and only if
+$$
+\lim_{m\to\infty}\frac{N_{d,f}(m)}{m}=1.
+$$
+Indeed, if every finite Gabor system generated by $f$ is linearly independent, then $N_{d,f}(m)=m$ for every $m\geq1$. Conversely, if the above limit equals $1$, then $N_{d,f}(m)\leq m$ for every $m\geq1$. Together with the lower bound $N_{d,f}(m)\geq m$, this yields $N_{d,f}(m)=m$ for every $m\geq1$. Now, given any nonempty finite set $\Lambda\subset\R^{2d}$, let $V=\spn\G(f,\Lambda)$ and $m=\dim V$. Since $\Lambda\subseteq\E(f,V)$, we have
+$$
+\#\Lambda\leq\#\E(f,V)\leq N_{d,f}(m)=m
+\leq\#\Lambda.
+$$
+Thus, $\dim V=\#\Lambda$, and hence $\G(f,\Lambda)$ is linearly independent.
+
+Consequently, if there exists a finite set $\Lambda\subset\R^{2d}$ such that $\G(f,\Lambda)$ is linearly dependent, then, with $m_0=\dim\spn\G(f,\Lambda)$, we have
+$$
+\lim_{m\to\infty}\frac{N_{d,f}(m)}{m}
+\geq\frac{N_{d,f}(m_0)}{m_0}
+\geq\frac{\#\Lambda}{m_0}>1.
+$$
+In particular, for the window $f$ of a four-point counterexample to the HRT conjecture, we have
+$$
+\lim_{m\to\infty}\frac{N_{1,f}(m)}{m}
+\geq\frac{4}{3}.
+$$
+
+\begin{remark}\label{rem:tensor-counting}
+Another property of the counting function follows from considering tensor products. Let $0\neq f_1\in L^2(\R^{d_1})$ and $0\neq f_2\in L^2(\R^{d_2})$. Then for any two positive integers $m$ and $n$, we have
+$$
+N_{d_1+d_2,f_1\otimes f_2}(mn)
+\geq N_{d_1,f_1}(m)N_{d_2,f_2}(n).
+$$
+
+Indeed, let $\Lambda_1\subset\R^{2d_1}$ and $\Lambda_2\subset\R^{2d_2}$ be finite sets such that, with $V_1=\spn\G(f_1,\Lambda_1)$ and $V_2=\spn\G(f_2,\Lambda_2)$, we have $\dim V_1=m$, $\dim V_2=n$, and
+$$
+\#\E(f_1,V_1)=N_{d_1,f_1}(m),\qquad
+\#\E(f_2,V_2)=N_{d_2,f_2}(n).
+$$
+Let $f=f_1\otimes f_2$ and $V=V_1\otimes V_2$. Under the natural identification of $\R^{2d_1}\times\R^{2d_2}$ with $\R^{2(d_1+d_2)}$, we have
+$$
+V=\spn\G(f,\Lambda_1\times\Lambda_2),
+$$
+and hence $\dim V=mn$. Furthermore, since a nonzero elementary tensor belongs to $V_1\otimes V_2$ if and only if its respective factors belong to $V_1$ and $V_2$, we have
+$$
+\E(f,V)=\E(f_1,V_1)\times\E(f_2,V_2).
+$$
+Consequently,
+$$
+N_{d_1+d_2,f}(mn)\geq\#\E(f,V)
+=N_{d_1,f_1}(m)N_{d_2,f_2}(n).
+$$
+
+In particular, if $f\in L^2(\R)$ is the window of a four-point counterexample to the HRT conjecture, then
+$$
+N_{d,f^{\otimes d}}(3^d)\geq4^d
+$$
+for every $d\geq1$. Thus, setting $m=3^d$, we obtain
+$$
+N_{d,f^{\otimes d}}(m)\geq 
+m^{\frac{\log 4}{\log 3}}.
+$$
+This gives a superlinear lower bound along a sequence in which both the dimension $d$ and the window vary. In particular, there is no constant $C>0$, independent of both $d$ and $f$, such that
+$$
+N_{d,f}(m)\leq Cm
+$$
+for every $d\geq1$, every nonzero window 
+$f\in L^2(\R^d)$, and every $m\geq1$.
+\end{remark}
+
+The above results raise a number of questions concerning the growth of the counting function $N_{d,f}(m)$. In particular, for a fixed dimension $d$ and a fixed nonzero window $f\in L^2(\R^d)$, is
+$$
+\lim_{m\to\infty}\frac{N_{d,f}(m)}{m}<\infty?
+$$
+If so, for a fixed $d$, can one find a constant $C_d>0$ such that $N_{d,f}(m)\leq C_dm$ for every nonzero $f\in L^2(\R^d)$ and every $m\geq1$? Another question is to determine the sharp upper bound on $N_{d,f}(m)$ for fixed values of $d$ and $m$, uniformly over all nonzero windows $f$. In dimension one, it would be of particular interest to determine
+$$
+\sup_{0\neq f\in L^2(\R)}N_{1,f}(3).
+$$
+
+\section{Uniform stability}\label{sec:stability}
+Throughout this section, let $f\in L^2(\R^d)$ with $\|f\|_{L^2}=1$. For a finite configuration $Z=\{z_1,\dots,z_N\}\subset\R^{2d}$, we write
+\[
+G_f(Z)=\bigl(\ip{\pi(z_j)f}{\pi(z_i)f}\bigr)_{i,j=1}^N
+\]
+for the Gram matrix of $\{\pi(z_1)f,\dots,\pi(z_N)f\}$. Recall that for a subspace $V\subset L^2(\R^d)$ and $\epsilon>0$, the \emph{effective exceptional set} is
+\[
+\E_\epsilon(f,V)=\{z\in\R^{2d}:\dist(\pi(z)f,V)\le\epsilon\}.
+\]
+This set is closed, as a sublevel set of the continuous map $z\mapsto\dist(\pi(z)f,V)$, and in particular it is Lebesgue measurable.
+
+Let $\Lambda \subset \R^{2d}$ be a set of cardinality $m\geq 2$ such that $\G(f, \Lambda)$ is linearly independent, and let $V=\spn\G(f,\Lambda)$. For any $z\in \R^{2d}\setminus\Lambda$, the augmented system $\G(f, \Lambda\cup\{z\})$ remains linearly independent if and only if $z \notin\E(f, V)$. In Section~\ref{sec:counting}, we showed that $\#\E(f,V)$ lies between $m$ and $m^2-1$, which in particular gives another proof of \cite[Theorem~C]{GO26} establishing that $\E(f, V)$ has Lebesgue measure zero. Nonetheless, estimating the exact cardinality of $\E(f,V)$ is difficult in general. Instead, we may thicken $\E(f, V)$ to the effective HRT exceptional set $\E_\epsilon(f, V)$, which has positive measure, and ask how many balls of a given radius are required to cover it—that is, estimate its covering number $N(\epsilon)$. This yields coarse control over $\E(f, V)$ and quantifies the rate at which $\E_\epsilon(f, V)$ shrinks to $\E(f, V)$ as $\epsilon \to 0^+$. Ideally, such estimates should help determine when linear independence for an $m$-point configuration extends to $(m+1)$-point configurations.
+
+
+We begin by covering the effective HRT exceptional set $\E_\epsilon(f, V)$ by balls centered at the points of $\Lambda$. To this end, for $0 < t \le 1$, define the decay radius
+\[
+  R_f(t) := \sup \{ |w| : |V_f f(w)| \ge t \}.
+\]
+Since $V_f f(0) = 1$ and $V_f f \in C_0(\mathbb{R}^{2d})$, the set $\{w\in\R^{2d} : |V_f f(w)| \ge t\}$ is nonempty and compact, so $R_f(t) < \infty$.
+
+\begin{proposition}\label{prop:localization}
+Let $\Lambda = \{z_1, \dots, z_m\} \subset \mathbb{R}^{2d}$ be such that $\mathcal{G}(f, \Lambda)$ is linearly independent, let $V = \operatorname{span}\mathcal{G}(f, \Lambda)$, and set $G = G_f(\Lambda)$. Then for every $0 \le \epsilon < 1$,
+\begin{equation}\label{eq:localization-eps}
+  \mathcal{E}_\epsilon(f, V) \subseteq
+  \bigcup_{k=1}^m \overline{B}\!\left(z_k,\, R_f\!\left(\sqrt{\frac{(1 - \epsilon^2)\,\lambda_{\min}(G)}{m}}\right)\right).
+\end{equation}
+In particular,
+\begin{equation}\label{eq:localization-exact}
+  \operatorname{dist}(z_0, \Lambda) \le R_f\!\left(\sqrt{\frac{\lambda_{\min}(G)}{m}}\right)
+  \qquad \text{for every } z_0 \in \mathcal{E}(f, V).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Define $T:\C^m\to L^2(\R^d)$ by $Tc=\sum_{j=1}^m c_j\pi(z_j)f$, so that $T^*T=G$ and $P_V=TG^{-1}T^*$. For any $z\in\R^{2d}$, letting $b=T^*\pi(z)f\in\C^m$ with entries $b_k=\ip{\pi(z)f}{\pi(z_k)f}$, we obtain by \eqref{eq:modulus} and Lemma~\ref{lem:chi}(3) that
+\[
+  1 - \operatorname{dist}(\pi(z)f, V)^2
+  = \|P_V \pi(z)f\|_{L^2}^2
+  =\ip{G^{-1}b}{b} 
+  \le \frac{\|b\|_2^2}{\lambda_{\min}(G)}
+  = \frac{1}{\lambda_{\min}(G)} \sum_{k=1}^m |V_f f(z - z_k)|^2.
+\]
+If $z \in \mathcal{E}_\epsilon(f, V)$, then $1 - \epsilon^2 \le 1 - \operatorname{dist}(\pi(z)f, V)^2$, so there exists $k \in \{1, \dots, m\}$ such that
+\[
+  |V_f f(z - z_k)| \ge \sqrt{\frac{(1 - \epsilon^2)\,\lambda_{\min}(G)}{m}}.
+\]
+By the definition of $R_f$, this implies $|z - z_k| \le R_f\bigl(\sqrt{(1-\epsilon^2)\lambda_{\min}(G)/m}\bigr)$, proving \eqref{eq:localization-eps}. Setting $\epsilon=0$ yields \eqref{eq:localization-exact}.
+\end{proof}
+
+Proposition~\ref{prop:localization} shows that $\mathcal{E}_\epsilon(f, V)$ can be covered by $m$ balls centered at the points of $\Lambda$. The proof gives the sharper inclusion
+\[
+\E_\epsilon(f,V)\subseteq\bigcup_{k=1}^m\bigl(z_k+\{w\in\R^{2d}:|V_ff(w)|\ge t_\epsilon\}\bigr),\qquad t_\epsilon=\sqrt{(1-\epsilon^2)\lambda_{\min}(G)/m},
+\]
+and each of these superlevel sets lies in the ball of radius $R_f(t_\epsilon)$. However, the radii in \eqref{eq:localization-eps} do not tend to $0$ as $\epsilon\to0^+$. So this estimate localizes $\E_\epsilon(f,V)$, but it does not show that $\E_\epsilon(f,V)$ converges to $\E(f,V)$.
+
+
+The rest of this section is organized as follows. We first examine the multidimensional Gaussian, for which the HRT conjecture holds, and connect the shrinkage rate of its effective exceptional sets to the behavior of the smallest Gram eigenvalue of separated shifts. We then turn to general square-integrable windows.
+
+
+
+\subsection{Eigenvalue and volume estimates for Gaussian windows}\label{sec:gauss}
+For $d\ge1$, let
+\[
+g_d(x)=2^{d/4}e^{-\pi|x|^2},\qquad x\in\R^d,
+\]
+so that $\|g_d\|_{L^2}=1$. Every finite Gabor system generated by $g_d$ is linearly independent \cite{HRT96}, although the Gram matrices of Gaussian shifts can be severely ill-conditioned \cite{Gr15}. We bound every eigenvalue of such a Gram matrix from below in terms of the separation of the points and deduce a volume estimate for $\E_\epsilon(g_d,V)$.
+
+For $k\ge0$ and $\delta>0$, define
+\[
+\Theta_k(\delta)=\sum_{\ell=0}^k\binom{k}{\ell}^2\frac{\ell!}{\pi^\ell\delta^{2\ell}},
+\]
+so that $\Theta_0(\delta)=1$ and $\Theta_k(\delta)\le\delta^{-2k}\Theta_k(1)$ for $0<\delta\le1$. Note that $\Theta_k(\delta)=k!\,(\pi\delta^2)^{-k}L_k(-\pi\delta^2)$, where $L_k$ is the $k$-th Laguerre polynomial.
+
+\begin{proposition}\label{prop:gauss-eig}
+Let $N\ge1$, $\delta>0$, and let $Z=\{z_1,\dots,z_N\}\subset\R^{2d}$ be $\delta$-separated. Then for every $1\le k\le N$,
+\begin{equation}\label{eq:gauss-k}
+\lambda_k\bigl(G_{g_d}(Z)\bigr)\ge\frac{1}{k\,\Theta_{k-1}(\delta)}.
+\end{equation}
+In particular, $\lambda_k(G_{g_d}(Z))\ge c(k)\,\delta^{2k-2}$ for $0<\delta\le1$, with $c(k)=(k\,\Theta_{k-1}(1))^{-1}$. The exponent of $\delta$ is optimal: for $2\le k\le N$, there exists $C=C(N,k)>0$ such that
+\begin{equation}\label{eq:gauss-order}
+\inf_Z\lambda_k\bigl(G_{g_d}(Z)\bigr)\le C\,\delta^{2k-2},\qquad0<\delta\le1,
+\end{equation}
+where the infimum is taken over all $\delta$-separated configurations $Z$ of $N$ points.
+\end{proposition}
+The proof uses the Hermite functions. Let $\{h_\alpha\}_{\alpha\in\N_0^d}$ be the orthonormal basis of $L^2(\R^d)$ given by $h_\alpha(x)=\prod_{j=1}^dh_{\alpha_j}(x_j)$, where
+\[
+h_n(x)=\frac{2^{1/4}}{\sqrt{2^n\,n!}}\,H_n\bigl(\sqrt{2\pi}\,x\bigr)\,e^{-\pi x^2},\qquad n\in\N_0,
+\]
+and $H_n(y)=(-1)^ne^{y^2}\frac{d^n}{dy^n}e^{-y^2}$ is the $n$-th Hermite polynomial. In particular, $h_{\mathbf 0}=g_d$. We use two standard facts; see \cite[Chapter~1]{Fo89} and \cite[Chapter~3]{Gr01}. For $z=(a,b)\in\R^{2d}$ and $\zeta=\sqrt\pi\,(a+ib)\in\C^d$,
+\begin{equation}\label{eq:hermite-coef}
+\ip{\rho(z)g_d}{h_\alpha}=e^{-|\zeta|^2/2}\frac{\zeta^\alpha}{\sqrt{\alpha!}},\qquad\alpha\in\N_0^d,
+\end{equation}
+and the monomials are orthogonal in $L^2(\C^d, \mu_d)$, where $d\mu_d(\eta)=\pi^{-d}e^{-|\eta|^2}\,d\eta$:
+\begin{equation}\label{eq:fock-orth}
+\int_{\C^d}\eta^\alpha\,\overline{\eta^{\alpha'}}\,d\mu_d(\eta)=\alpha!\,\delta_{\alpha\alpha'},\qquad\alpha,\alpha'\in\N_0^d.
+\end{equation}
+
+
+
+\begin{proof}[Proof of Proposition~\ref{prop:gauss-eig}]
+Write $G=G_{g_d}(Z)$, $z_j=(a_j,b_j)$, and $\zeta_{ij}=\sqrt\pi\bigl((a_j-a_i)+i(b_j-b_i)\bigr)$, so that $|\zeta_{ij}|\ge\sqrt\pi\,\delta$ for $i\neq j$. For each $i$, define
+\[
+p_i(\eta)=\prod_{j\neq i}\Bigl(1-\frac{\eta\cdot\overline{\zeta_{ij}}}{|\zeta_{ij}|^2}\Bigr)=\sum_{|\alpha|\le N-1}A_{i\alpha}\eta^\alpha,\qquad u_i=\sum_{|\alpha|\le N-1}\overline{A_{i\alpha}}\sqrt{\alpha!}\,h_\alpha.
+\]
+Here $\eta\cdot\overline{\zeta}=\sum_{\ell=1}^d\eta_\ell\overline{\zeta_\ell}$ for $\eta,\zeta\in\C^d$, so that $p_i$ is a polynomial in $\eta$, and inner products are linear in the first variable. Then $p_i(\zeta_{ij})=\delta_{ij}$, and \eqref{eq:hermite-coef} gives $\ip{\rho(z_j-z_i)g_d}{u_i}=e^{-|\zeta_{ij}|^2/2}p_i(\zeta_{ij})=\delta_{ij}$. Since $\pi(z_i)^*\pi(z_j)g_d$ is a unimodular multiple of $\rho(z_j-z_i)g_d$ by the relations between Weyl shifts and time-frequency shifts in Section~\ref{sec:prelim}, and equals $g_d$ when $i=j$, we obtain
+\begin{equation}\label{eq:recover-for}
+\ip{\pi(z_j)g_d}{\pi(z_i)u_i}=\delta_{ij}.
+\end{equation}
+
+Next, we show that $\|u_i\|_{L^2}^2\le\Theta_{N-1}(\delta)$. This is clear for $N=1$, so assume $N\ge2$. By \eqref{eq:fock-orth}, $\|u_i\|_{L^2}^2=\sum_\alpha\alpha!\,|A_{i\alpha}|^2=\int_{\C^d}|p_i|^2\,d\mu_d$. Each factor of $p_i$ has the form $1-a\,\eta\cdot\overline e$ with a unit vector $e\in\C^d$ and $0\le a\le(\sqrt\pi\,\delta)^{-1}$. After a unitary change of variables, \eqref{eq:fock-orth} shows that the powers of $\eta\cdot\overline e$ are orthogonal in $L^2(\mu_d)$ with $\|(\eta\cdot\overline e)^\ell\|^2=\ell!$, so
+\[
+\int_{\C^d}|1-a\,\eta\cdot\overline e|^{2(N-1)}\,d\mu_d(\eta)=\sum_{\ell=0}^{N-1}\binom{N-1}{\ell}^2a^{2\ell}\,\ell!\le\Theta_{N-1}(\delta).
+\]
+H\"older's inequality with $N-1$ factors then gives $\int_{\C^d}|p_i|^2\,d\mu_d\le\Theta_{N-1}(\delta)$.
+
+Let $c\in\C^N$ and $F=\sum_jc_j\pi(z_j)g_d$, so that $\|F\|_{L^2}^2=\ip{Gc}{c}$. By \eqref{eq:recover-for}, $c_i=\ip{F}{\pi(z_i)u_i}$, whence $|c_i|^2\le\Theta_{N-1}(\delta)\,\ip{Gc}{c}$. Summing over $i$ gives $\lambda_N(G)\ge(N\Theta_{N-1}(\delta))^{-1}$. For $1\le k\le N$, every $k\times k$ principal submatrix of $G$ is the Gram matrix of a $\delta$-separated configuration of $k$ points, so its smallest eigenvalue is at least $(k\Theta_{k-1}(\delta))^{-1}$, and the Poincar\'e separation theorem yields \eqref{eq:gauss-k}. The bound $\lambda_k(G)\ge c(k)\,\delta^{2k-2}$ follows from $\Theta_{k-1}(\delta)\le\delta^{-2(k-1)}\Theta_{k-1}(1)$.
+
+For \eqref{eq:gauss-order}, let $e_1$ be the first standard basis vector of $\R^d$, let $Z=\{(j\delta e_1,0):j=0,\dots,N-1\}$, and let $V_{k-1}$ be the span of the Hermite functions $h_{(\ell,0,\dots,0)}$ with $0\le\ell\le k-2$. By \eqref{eq:hermite-coef} with $\zeta=\sqrt\pi\,te_1$,
+\[
+\dist\bigl(\pi(te_1,0)g_d,V_{k-1}\bigr)^2=1-e^{-\pi t^2}\sum_{\ell=0}^{k-2}\frac{(\pi t^2)^\ell}{\ell!}=R_{k-1}(\pi t^2),
+\]
+where, for $n\ge1$,
+\begin{equation}\label{eq:Rk}
+R_n(s):=1-e^{-s}\sum_{\ell=0}^{n-1}\frac{s^\ell}{\ell!}=\frac{1}{(n-1)!}\int_0^se^{-\tau}\tau^{n-1}\,d\tau\le\frac{s^n}{n!}.
+\end{equation}
+Applying Lemma~\ref{lem:kyfan} with $m=k-1$ gives
+\[
+\lambda_k\bigl(G_{g_d}(Z)\bigr)\le\sum_{j=0}^{N-1}R_{k-1}(\pi j^2\delta^2)\le\frac{\pi^{k-1}}{(k-1)!}\Bigl(\sum_{j=0}^{N-1}j^{2k-2}\Bigr)\delta^{2k-2}.\qedhere
+\]
+\end{proof}
+
+We now use \eqref{eq:gauss-k} to deduce a volume estimate for $\E_\epsilon(g_d,V)$.
+
+\begin{theorem}\label{cor:gauss-measure}
+Let $m\ge2$, and let $V\subset L^2(\R^d)$ be a subspace of dimension at most $m$. There exist $\epsilon_0=\epsilon_0(m)>0$ and $C=C(d,m)>0$ such that for $0<\epsilon\le\epsilon_0$, the set $\E_\epsilon(g_d,V)$ is covered by at most $m$ balls of radius $(\epsilon/\epsilon_0)^{1/m}$. In particular,
+\[
+|\E_\epsilon(g_d,V)|\le C\epsilon^{2d/m}.
+\]
+For $d=1$, the exponent $2/m$ is sharp.
+\end{theorem}
+
+\begin{proof}
+Let $\epsilon_0=(2(m+1)^2\Theta_m(1))^{-1/2}$ and $\delta=(\epsilon/\epsilon_0)^{1/m}\in(0,1]$. If $\E_\epsilon(g_d,V)$ contained $\delta$-separated points $z_1,\dots,z_{m+1}$, then \eqref{eq:gauss-k} with $k=m+1$ and Lemma~\ref{lem:kyfan} would give
+\[
+2(m+1)\epsilon^2=\frac{\delta^{2m}}{(m+1)\Theta_m(1)}\le\lambda_{m+1}\bigl(G_{g_d}(Z)\bigr)\le\sum_{j=1}^{m+1}\dist(\pi(z_j)g_d,V)^2\le(m+1)\epsilon^2,
+\]
+a contradiction. Hence a maximal $\delta$-separated subset of $\E_\epsilon(g_d,V)$ contains at most $m$ points, and the balls of radius $\delta$ centered at these points cover $\E_\epsilon(g_d,V)$. Therefore, $|\E_\epsilon(g_d,V)|\le m\,\omega_{2d}\epsilon_0^{-2d/m}\epsilon^{2d/m}$. Sharpness for $d=1$ is established in Remark~\ref{rem:sharp}.
+\end{proof}
+
+\begin{remark}\label{rem:sharp}
+For $d=1$, the exponent $2/m$ in Theorem~\ref{cor:gauss-measure} is sharp. Let $V_m=\spn\{h_0,\dots,h_{m-1}\}$. By \eqref{eq:hermite-coef},
+\[
+\dist(\pi(z)g_1,V_m)^2=1-e^{-\pi|z|^2}\sum_{\ell=0}^{m-1}\frac{(\pi|z|^2)^\ell}{\ell!}=R_m(\pi|z|^2),
+\]
+with $R_m$ as in \eqref{eq:Rk}. The function $R_m$ is strictly increasing on $[0,\infty)$, satisfies $R_m(0)=0$, and obeys $R_m(s)/s^m\to1/m!$ as $s\to0$. For $0<\epsilon<1$, let $t_\epsilon>0$ be the unique solution of $R_m(t_\epsilon)=\epsilon^2$. Then
+\[
+|\E_\epsilon(g_1,V_m)|=\bigl|\{z\in\R^2:\pi|z|^2\le t_\epsilon\}\bigr|=t_\epsilon\sim(m!)^{1/m}\epsilon^{2/m}.
+\]
+Note that $V_m$ is spanned by Hermite functions, not by time-frequency shifts of $g_1$. If $V$ is spanned by $m$ distinct Gaussian shifts, then $|\E_\epsilon(g_d,V)|$ is of order $\epsilon^{2d}$ by Proposition~\ref{prop:gauss-nondeg}.
+\end{remark}
+
+\subsection{A linear independence criterion based on the effective exceptional set}\label{subsec:hrt-windows}
+We first record a compactness lemma for Gram matrices of separated configurations.
+
+\begin{lemma}\label{lem:blocks}
+Let $n\ge1$ and $\delta>0$, and let $Z^{(k)}=\{z_1^{(k)},\dots,z_n^{(k)}\}$, $k\ge1$, be $\delta$-separated configurations in $\R^{2d}$. After passing to a subsequence, there exist a partition of $\{1,\dots,n\}$ into classes $I_1,\dots,I_h$ and $\delta$-separated sets $U_\ell\subset\R^{2d}$ with $\#U_\ell=\#I_\ell$ such that, up to a permutation of the indices, $D_k^*G_f(Z^{(k)})D_k$ converges to the block-diagonal matrix
+\[
+G_\infty=\operatorname{diag}(G_1,\dots,G_h),\qquad G_\ell=G_f(U_\ell),
+\]
+for some diagonal unitary matrices $D_k$, which depend on $k$. In particular, $\lambda_j(G_f(Z^{(k)}))\to\lambda_j(G_\infty)$ for every $1\le j\le n$.
+\end{lemma}
+
+\begin{proof}
+Since there are finitely many pairs of indices, after passing to a subsequence we may assume that for every pair $(i,j)$, either $z_i^{(k)}-z_j^{(k)}$ converges in $\R^{2d}$ or $|z_i^{(k)}-z_j^{(k)}|\to\infty$. Define an equivalence relation on $\{1,\dots,n\}$ by
+\[
+i\sim j\qquad\Leftrightarrow\qquad z_i^{(k)}-z_j^{(k)}\text{ converges.}
+\]
+Let $I_1,\dots,I_h$ be the resulting equivalence classes. In each class $I_\ell$, fix an index $i_\ell$, and for $i\in I_\ell$ write
+\[
+u_i^{(k)}=z_i^{(k)}-z_{i_\ell}^{(k)}\longrightarrow u_i\qquad\text{as }k\to\infty.
+\]
+Each set $U_\ell=\{u_i:i\in I_\ell\}$ is $\delta$-separated. Let $G(I_{\ell})$ denote the restriction of $G_f(Z^{(k)})$ to $I_{\ell}$. Since $\pi(z_{i_\ell}^{(k)})^*\pi(z_i^{(k)})$ is a unimodular multiple of $\pi(u_i^{(k)})$, after translating by the anchor point $z_{i_\ell}^{(k)}$ and multiplying each vector by a scalar of modulus $1$ depending on $k$, $G(I_{\ell})$ becomes the Gram matrix of $\{\pi(u_i^{(k)})f:i\in I_\ell\}$, which converges to $G_f(U_\ell)$ by the strong continuity of $\pi$. For $i$ and $j$ in different classes, \eqref{eq:modulus} and Lemma~\ref{lem:chi} give
+\[
+\bigl|\ip{\pi(z_j^{(k)})f}{\pi(z_i^{(k)})f}\bigr|=\bigl|V_ff(z_j^{(k)}-z_i^{(k)})\bigr|\longrightarrow0.
+\]
+Let $D_k$ be the diagonal matrix of these scalars. Then, after a permutation of the indices, $D_k^*G_f(Z^{(k)})D_k$ converges to $G_\infty$. Since these transformations preserve eigenvalues and eigenvalues depend continuously on the matrix entries, the final assertion follows.
+\end{proof}
+
+For $m\ge1$ and $\delta>0$, define
+\[
+\sigma_f(m,\delta):=\inf\Bigl\{\lambda_{m+1}\bigl(G_f(Z)\bigr):Z\subset\R^{2d}\text{ is $\delta$-separated and }\#Z=m+1\Bigr\}.
+\]
+
+\begin{proposition}\label{prop:hrt-equiv}
+Let $m\ge1$ and let $f \in L^2(\R^d)$ with $\|f\|_{L^2}=1$. The following statements are equivalent:
+\begin{enumerate}
+\item Any $m+1$ distinct time-frequency shifts of $f$ are linearly independent.
+\item $\sigma_f(m,\delta)>0$ for every $\delta>0$.
+\item For every $\delta>0$, there exists $\epsilon>0$ such that for every subspace $V\subset L^2(\R^d)$ of dimension at most $m$, the set $\E_\epsilon(f,V)$ is covered by at most $m$ balls of radius $\delta$.
+\end{enumerate}
+\end{proposition}
+
+
+\begin{proof}
+(1)$\Rightarrow$(2). Suppose that $\sigma_f(m,\delta)=0$ for some $\delta>0$. Then there exist $\delta$-separated configurations $Z^{(k)}$ of $m+1$ points with $\lambda_{m+1}(G_f(Z^{(k)}))\to0$. By Lemma~\ref{lem:blocks}, after passing to a subsequence, we obtain a block-diagonal matrix $G_\infty=\operatorname{diag}(G_1,\dots,G_h)$ of size $m+1$ with $\lambda_{m+1}(G_\infty)=0$, where each $G_\ell$ is the Gram matrix of the time-frequency shifts of $f$ at a $\delta$-separated set $U_\ell$. Hence some $G_\ell$ is singular, so the shifts of $f$ at the points of $U_\ell$ are linearly dependent. Since $\#U_\ell\le m+1$, this contradicts (1).
+
+(2)$\Rightarrow$(3). Let $\delta>0$ and choose $\epsilon>0$ with $(m+1)\epsilon^2<\sigma_f(m,\delta)$. If $\E_\epsilon(f,V)$ contained $m+1$ $\delta$-separated points $z_1,\dots,z_{m+1}$, then Lemma~\ref{lem:kyfan} would yield
+\[
+\sigma_f(m,\delta)\le\lambda_{m+1}\bigl(G_f(Z)\bigr)\le\sum_{j=1}^{m+1}\dist(\pi(z_j)f,V)^2\le(m+1)\epsilon^2,
+\]
+a contradiction. Hence a maximal $\delta$-separated subset of $\E_\epsilon(f,V)$ has at most $m$ points, and the balls of radius $\delta$ centered at these points cover $\E_\epsilon(f,V)$.
+
+(3)$\Rightarrow$(1). Suppose that $z_1,\dots,z_{m+1}$ are distinct and that the shifts $\pi(z_j)f$ are linearly dependent. Then their span $V$ has dimension at most $m$, and $z_1,\dots,z_{m+1}\in\E_\epsilon(f,V)$ for every $\epsilon>0$. Choose $\delta>0$ with $2\delta<\min_{i\neq j}|z_i-z_j|$. Any ball of radius $\delta$ contains at most one of the points $z_j$, so $\E_\epsilon(f,V)$ cannot be covered by $m$ balls of radius $\delta$, contradicting (3).
+\end{proof}
+
+Thus, if any $m+1$ distinct time-frequency shifts of $f$ are linearly independent, then for each $\delta>0$ one can cover $\E_\epsilon(f,V)$ by at most $m$ balls of radius $\delta$ for all sufficiently small $\epsilon$. The radius of these balls is governed by the rate at which $\sigma_f(m,\delta)$ vanishes as $\delta\to0$.
+
+\begin{theorem}\label{thm:hrt-volume}
+Let $m\ge1$, and suppose that there exist $c>0$ and $q>0$ such that
+\begin{equation}\label{eq:sigma-rate}
+\sigma_f(m,\delta)\ge c\,\delta^{2q},\qquad0<\delta\le1.
+\end{equation}
+Let $V\subset L^2(\R^d)$ be a subspace of dimension at most $m$. Then there exist $\epsilon_0=\epsilon_0(m,c)>0$ and $C=C(d,m,c,q)>0$ such that for $0<\epsilon\le\epsilon_0$, the set $\E_\epsilon(f,V)$ is covered by at most $m$ balls of radius $(\epsilon/\epsilon_0)^{1/q}$. In particular,
+\[
+|\E_\epsilon(f,V)|\le C\epsilon^{2d/q}.
+\]
+\end{theorem}
+
+\begin{proof}
+The proof of Theorem~\ref{cor:gauss-measure} applies verbatim, with \eqref{eq:sigma-rate} in place of \eqref{eq:gauss-k}, $\epsilon_0=\bigl(c/(2(m+1))\bigr)^{1/2}$, and $\delta=(\epsilon/\epsilon_0)^{1/q}$. This yields $|\E_\epsilon(f,V)|\le m\,\omega_{2d}\epsilon_0^{-2d/q}\epsilon^{2d/q}$.
+\end{proof}
+By \eqref{eq:gauss-k} with $k=m+1$, the Gaussian $g_d$ satisfies \eqref{eq:sigma-rate} with $q=m$ and $c=((m+1)\Theta_m(1))^{-1}$, in which case Theorem~\ref{thm:hrt-volume} reduces to Theorem~\ref{cor:gauss-measure}.
+
+
+We conclude this subsection by establishing a connection between the counting function introduced in Section~\ref{sec:counting} and the covering estimates for the effective exceptional sets. More precisely, the following result gives a geometric characterization of $N_{d,f}(m)$.
+
+\begin{proposition}\label{prop:counting-covering}
+Let $f\in L^2(\R^d)$ with $\|f\|_{L^2}=1$, and let $m\geq1$. Then $N_{d,f}(m)$ is the smallest positive integer $K$ such that for every $\delta>0$, there exists $\epsilon>0$ such that for every subspace $V\subset L^2(\R^d)$ of dimension at most $m$, the set $\E_\epsilon(f,V)$ can be covered by at most $K$ balls of radius $\delta$.
+\end{proposition}
+
+\begin{proof}
+Let $K=N_{d,f}(m)$. Suppose that there exists $\delta>0$ such that for every $\epsilon>0$, there is a subspace $V\subset L^2(\R^d)$ of dimension at most $m$ for which $\E_\epsilon(f,V)$ cannot be covered by $K$ balls of radius $\delta$. Consequently, there exist a sequence $\{\epsilon_k\}_{k\geq1}$ converging to zero, a sequence of subspaces $\{V_k\}_{k\geq1}$ of dimension at most $m$, and $\delta$-separated configurations 
+$$
+Z^{(k)}=\{z_1^{(k)},\ldots,z_{K+1}^{(k)}\}
+\subseteq\E_{\epsilon_k}(f,V_k).
+$$
+By Lemma~\ref{lem:kyfan}, we have
+$$
+\lambda_{m+1}(G_f(Z^{(k)}))
+\leq\sum_{j=m+1}^{K+1}\lambda_j(G_f(Z^{(k)}))
+\leq\sum_{j=1}^{K+1}
+\dist(\pi(z_j^{(k)})f,V_k)^2
+\leq(K+1)\epsilon_k^2.
+$$
+Thus, $\lambda_{m+1}(G_f(Z^{(k)}))\to0$ as $k\to\infty$.
+
+By Lemma~\ref{lem:blocks}, after passing to a subsequence and conjugating by diagonal unitary matrices, the Gram matrices $G_f(Z^{(k)})$ converge to a block-diagonal matrix
+$$
+G_\infty=\operatorname{diag}(G_f(U_1),\ldots,G_f(U_h)),
+$$
+where the $U_\ell$ are $\delta$-separated configurations satisfying
+$$
+\sum_{\ell=1}^h\#U_\ell=K+1.
+$$
+Since $\lambda_{m+1}(G_\infty)=0$, we have $\operatorname{rank}(G_\infty)\leq m$. For $1\leq\ell\leq h$, let
+$$
+W_\ell=\spn\G(f,U_\ell),\qquad
+r_\ell=\dim W_\ell=\operatorname{rank}(G_f(U_\ell)).
+$$
+Then
+$$
+\sum_{\ell=1}^h r_\ell
+=\operatorname{rank}(G_\infty)\leq m.
+$$
+Moreover, since $U_\ell\subseteq\E(f,W_\ell)$, we have
+$$
+\#U_\ell\leq N_{d,f}(r_\ell).
+$$
+Using the superadditivity of $N_{d,f}$ established in Proposition~\ref{prop:superadd}, as well as its monotonicity, we obtain
+$$
+K+1=\sum_{\ell=1}^h\#U_\ell
+\leq\sum_{\ell=1}^h N_{d,f}(r_\ell)
+\leq N_{d,f}\left(\sum_{\ell=1}^h r_\ell\right)
+\leq N_{d,f}(m)=K,
+$$
+which is a contradiction.
+
+It remains to show that $K$ is the smallest integer with the stated property. By the definition of $N_{d,f}(m)$, there exists an $m$-dimensional subspace $V$ generated by time-frequency shifts of $f$ such that
+$$
+\#\E(f,V)=N_{d,f}(m)=K.
+$$
+If $K\geq2$, choose $\delta>0$ sufficiently small so that any ball of radius $\delta$ contains at most one point of $\E(f,V)$. Since $\E(f,V)\subseteq\E_\epsilon(f,V)$ for every $\epsilon>0$, at least $K$ balls of radius $\delta$ are needed to cover $\E_\epsilon(f,V)$. The case $K=1$ is immediate.
+\end{proof}
+
+In particular, Proposition~\ref{prop:counting-covering} shows that the covering property in Proposition~\ref{prop:hrt-equiv} holds if and only if $N_{d,f}(m)=m$. Furthermore, since $N_{d,f}(m)\leq m^2-1$ for $m\geq2$, for every $\delta>0$ there exists $\epsilon>0$, independent of $V$, such that $\E_\epsilon(f,V)$ can be covered by at most $m^2-1$ balls of radius $\delta$. In the next subsection, we obtain a quantitative covering estimate for general windows, at the expense of using at most $m^2$ balls.
+
+\subsection{Quantitative stability and volume estimates for general windows}\label{subsec:quant}
+The following is a consequence of Theorem~\ref{thm:gram-projections}.
+
+\begin{corollary}\label{cor:quant}
+Let $f$, $\kappa$ and $r$ be as in Theorem~\ref{thm:gram-projections}. Let $N\ge2$ and $\delta>0$, let $\beta=\beta(d,N,r,\kappa,\delta)$ be the constant in \eqref{eq:beta}, and let $Z=\{z_1,\dots,z_N\}\subset\R^{2d}$ be $\delta$-separated. Then for every subspace $V\subset L^2(\R^d)$ of dimension at most $m$ with $m^2<N$,
+\begin{equation}\label{eq:dist-sum}
+\sum_{i=1}^N\dist(\pi(z_i)f,V)^2\ge\frac{N-m^2}{2}\,\beta.
+\end{equation}
+In particular, for $N=m^2+1$, there exists $\epsilon=\epsilon(d,N,r,\kappa,\delta)>0$ such that every $\delta$-separated subset of $\{z\in\R^{2d}:\dist(\pi(z)f,V)\le\epsilon\}$ contains at most $m^2$ points.
+\end{corollary}
+
+\begin{proof}
+Let $A$ be the matrix of Theorem~\ref{thm:gram-projections}, so that $A\ge\beta I_N$. Fix $j$, and write $u=\pi(z_j)f$ and $v=P_Vu$. Then $P_{z_j}h=\ip{h}{u}u$, and $P_VP_{z_j}P_Vh=\ip{h}{v}v$ belongs to $\operatorname{End}(V)$, where, as in the proof of Theorem~\ref{thm:count}, we identify $\operatorname{End}(V)$ with the space of operators $T$ on $L^2(\R^d)$ satisfying $T=P_VTP_V$. Since $\ip{u}{v}=\|v\|^2$ and $\|u\|=1$,
+\[
+\|P_{z_j}-P_VP_{z_j}P_V\|_{\HS}^2=\|u\|^4-2|\ip{u}{v}|^2+\|v\|^4=1-\|v\|^4=(1-\|v\|^2)(1+\|v\|^2)\le2\dist(\pi(z_j)f,V)^2.
+\]
+Hence $\dist_{\HS}(P_{z_j},\operatorname{End}(V))^2\le2\dist(\pi(z_j)f,V)^2$. Applying Lemma~\ref{lem:kyfan} to the operators $P_{z_j}$ in the Hilbert--Schmidt class with the subspace $\operatorname{End}(V)$ of dimension at most $m^2$, and using $A\ge\beta I_N$, we obtain
+\[
+(N-m^2)\beta\le\sum_{i=m^2+1}^N\lambda_i(A)\le\sum_{j=1}^N\dist_{\HS}(P_{z_j},\operatorname{End}(V))^2\le2\sum_{j=1}^N\dist(\pi(z_j)f,V)^2,
+\]
+which yields \eqref{eq:dist-sum}.
+
+For $N=m^2+1$, take $\epsilon=\sqrt{\beta/(4N)}$. If $z_1,\dots,z_N$ all satisfied $\dist(\pi(z_i)f,V)\le\epsilon$, the left side of \eqref{eq:dist-sum} would be at most $N\epsilon^2=\beta/4$, which contradicts \eqref{eq:dist-sum}.
+\end{proof}
+
+An important consequence of uniform stability is the following volume estimate.
+
+\begin{theorem}\label{cor:measure}
+Let $\kappa$ and $r$ satisfy \eqref{eq:radius}, and let $V\subset L^2(\R^d)$ be a subspace of dimension at most $m$, where $m\ge2$. There exist $\epsilon_0=\epsilon_0(d,m,r,\kappa)>0$ and $C=C(d,m,r,\kappa)>0$ such that for $0<\epsilon\le\epsilon_0$, the set $\E_\epsilon(f,V)$ is covered by at most $m^2$ balls of radius $(\epsilon/\epsilon_0)^{1/m^2}$. In particular,
+\[
+|\E_\epsilon(f,V)|\le C\epsilon^{2d/m^2}.
+\]
+\end{theorem}
+
+\begin{proof}
+Let $N=m^2+1$ and regard $\beta(\delta)=\beta(d,N,r,\kappa,\delta)$ in \eqref{eq:beta} as a function of $\delta$. With $a=dN/(2r)$ and $b=\beta(1)$, we have
+\[
+\beta(\delta)=b\Bigl(\frac{1+a}{1+a/\delta}\Bigr)^{2m^2}=b\,\delta^{2m^2}\Bigl(\frac{1+a}{\delta+a}\Bigr)^{2m^2}\ge b\,\delta^{2m^2},\qquad0<\delta\le1.
+\]
+Set $\epsilon_0=\bigl(b/(4N)\bigr)^{1/2}$, fix $0<\epsilon\le\epsilon_0$, and choose $\delta=(\epsilon/\epsilon_0)^{1/m^2}\in(0,1]$. Then
+\[
+\beta(\delta)\ge b(\epsilon/\epsilon_0)^2=4N\epsilon^2.
+\]
+
+We claim that every $\delta$-separated subset of $\E_\epsilon(f,V)$ contains at most $m^2$ points. Otherwise, there exist $\delta$-separated points $z_1,\dots,z_N\in\E_\epsilon(f,V)$. By the definition of $\E_\epsilon(f,V)$,
+\[
+\sum_j\dist(\pi(z_j)f,V)^2\le N\epsilon^2,
+\]
+whereas \eqref{eq:dist-sum} gives
+\[
+\sum_j\dist(\pi(z_j)f,V)^2\ge\beta(\delta)/2\ge2N\epsilon^2,
+\]
+a contradiction.
+
+Covering $\E_\epsilon(f,V)$ by the balls of radius $\delta$ centered at a maximal $\delta$-separated subset yields
+\[
+|\E_\epsilon(f,V)|\le m^2\omega_{2d}\delta^{2d}=m^2\omega_{2d}\epsilon_0^{-2d/m^2}\epsilon^{2d/m^2}.\qedhere
+\]
+\end{proof}
+
+\begin{remark}\label{rem:covering}
+Let $N(\epsilon)$ denote the smallest number of balls of radius $\epsilon$ needed to cover $\E_\epsilon(f,V)$. By a volume comparison \cite[Corollary~4.2.13]{Ver18}, a ball of radius $\delta\ge\epsilon$ in $\R^{2d}$ can be covered by at most $(3\delta/\epsilon)^{2d}$ balls of radius $\epsilon$. Let $0<\epsilon\le\epsilon_0$ and $\delta=(\epsilon/\epsilon_0)^{1/m^2}$ as in Theorem~\ref{cor:measure}. Since $\epsilon_0\le1$, we have $\delta\ge\epsilon$, and Theorem~\ref{cor:measure} implies $N(\epsilon)\le m^2(3\delta/\epsilon)^{2d}$. Consequently,
+\[
+\epsilon^{2d}N(\epsilon)\le3^{2d}m^2\epsilon_0^{-2d/m^2}\epsilon^{2d/m^2},\qquad0<\epsilon\le\epsilon_0,
+\]
+so that $\epsilon^{2d}N(\epsilon)\to0$ as $\epsilon\to0$. For the Gaussian window, Theorem~\ref{cor:gauss-measure} similarly yields $\epsilon^{2d}N(\epsilon)\le C\epsilon^{2d/m}$.
+\end{remark}
+
+
+\section{Local geometry of effective exceptional sets}\label{sec:locgeo}
+In the previous section, we bounded the size of $\E_\epsilon$ uniformly in $V$. Here, we fix $V$ and examine $\E_\epsilon$ in a neighborhood of $\E$. When $V$ is spanned by time-frequency shifts of $f$, a point of $\E$ corresponds to an exact linear dependence among shifts, whereas a point of $\E_\epsilon$ corresponds to an approximate one. A numerical computation alone cannot distinguish the two, since both appear as a small but nonzero distance to $V$. We therefore study how $\E_\epsilon$ is structured around $\E$. We show that once $\epsilon$ falls below a threshold depending on $f$ and $V$, every shift within distance $\epsilon$ of $V$ is close to a shift lying in $V$, with an explicit polynomial rate (Theorem~\ref{thm:global}). Example~\ref{ex:fpvv} illustrates why this threshold is needed. We then describe how the distance to $V$ grows as the shift moves away from a point of exact dependence. In the nondegenerate case, the squared distance to $V$ is a positive definite quadratic form in the displacement to leading order, so $\E_\epsilon$ is asymptotically an ellipsoid of scale $\epsilon$ around the point (Proposition~\ref{prop:ellipsoid}). The local shape depends on the orbit and its position relative to $V$. Whereas most results on the HRT conjecture rely on the decay of $f$ at infinity, that behavior plays no role here. In Section~\ref{sec:app}, we apply these results to the two counterexamples in \cite{FPVV26, Ou26a}. Figure~\ref{fig:concentration} illustrates the simplest case.
+
+Throughout this section, let $d\ge1$, $f\in L^2(\R^d)$ with $\|f\|_{L^2}=1$, $m\ge2$, and let $V\subset L^2(\R^d)$ be a subspace of dimension $m$. We recall that 
+\[
+\E:=\E(f,V)=\{z\in\R^{2d}:\pi(z)f\in V\}\qquad\text{and}\qquad\E_\epsilon:=\E_\epsilon(f,V)=\{z\in\R^{2d}:\dist(\pi(z)f,V)\le\epsilon\}.
+\]
+By Corollary~\ref{cor:subspace}, $\E$ is finite with $\#\E\le m^2-1$. For an orthonormal basis $\{v_1,\dots,v_m\}$ of $V$,
+\[
+\dist(\pi(z)f,V)^2=1-\|P_V\pi(z)f\|^2=1-\sum_{j=1}^{m}|V_fv_j(z)|^2,
+\]
+and $V_fv_j\in C_0(\R^{2d})$ by Lemma~\ref{lem:chi}. Hence $z\mapsto\dist(\pi(z)f,V)$ is continuous and tends to $1$ as $|z|\to\infty$, the sets $\E_\epsilon$ are compact for $\epsilon<1$, and they decrease to $\E$ as $\epsilon\downarrow0$. We assume throughout that $\E\neq\emptyset$.
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.5\textwidth]{fig_concentration}
+\caption{The sets $\E_\epsilon(g_1,V)$ for $V=\spn\{\pi(\lambda_j)g_1:j=1,2,3\}$ and $\epsilon=0.7,0.5,0.3,0.15$ (from the outside in). As $\epsilon\to0$, the sets shrink to $\E=\{\lambda_1,\lambda_2,\lambda_3\}$ (Theorem~\ref{thm:global}), and near each $\lambda_j$ they are ellipses at scale $\epsilon$ (Proposition~\ref{prop:ellipsoid} and Proposition~\ref{prop:gauss-nondeg}).}
+\label{fig:concentration}
+\end{figure}
+
+\subsection{Hausdorff convergence}
+Recall that $d_{\mathrm H}$ denotes the Hausdorff distance between nonempty compact subsets of $\R^{2d}$. Since $\E\subseteq\E_\epsilon$, we have $d_{\mathrm H}(\E,\E_\epsilon)=\sup_{z\in\E_\epsilon}\dist(z,\E)$, and $d_{\mathrm H}(\E,\E_\epsilon)\to0$ as $\epsilon\to0$. The following theorem bounds the rate of convergence.
+
+\begin{theorem}\label{thm:global}
+Let $\kappa$ and $r$ satisfy \eqref{eq:radius}. There exist $C=C(d,m,r,\kappa)>0$ and $\epsilon_0=\epsilon_0(f,V)>0$ such that
+\[
+d_{\mathrm H}(\E,\E_\epsilon)\le C\epsilon^{1/m^2},\qquad0<\epsilon<\epsilon_0.
+\]
+\end{theorem}
+
+\begin{proof} With $r, \kappa$ as in Theorem~\ref{thm:gram-projections}, let $s=r/\sqrt{2d}$ and $Q=[-s,s]^{2d}\subseteq B(0,r)$. Recall that  $\{v_1,\dots,v_m\}$ is an orthonormal basis of $V$ fixed above, and let $\{w_1,\dots,w_k\}$ be an orthonormal basis for the finite dimensional subspace of $L^2(Q)$
+ spanned by the restriction to $Q$ of  the short-time Fourier transforms $\{V_{v_i}v_j\}_{j=1}^m$, $1\le i,j\le m$. Then $k\le m^2$. For $z\in\R^{2d}$ write $u_z:=\pi(z)f$, and define
+\[
+h(z):=\int_Q|V_{u_z}u_z(w)|^2\,dw-\sum_{j=1}^k\Bigl|\int_QV_{u_z}u_z(w)\,
+\overline{w_j(w)}\,dw\Bigr|^2.
+\]
+Thus $h(z)$ is the squared distance in $L^2(Q)$ from $V_{u_z}u_z$ to the span of $\{w_1,\dots,w_k\}$.
+
+We first show that $h(z)\le2\dist(\pi(z)f,V)^2$. Fix $z$ and put $v=P_Vu_z$. Since $v\in V$, the function $V_vv$ is a linear combination of the functions $V_{v_i}v_j$, so its restriction to $Q$ lies in the span of $w_1,\dots,w_k$. Because $\|u_z\|=1$ and $\ip{u_z}{v}=\|v\|^2$, Moyal's identity \cite[Theorem~3.2.1]{Gr01} gives
+\[
+h(z)\le\|V_{u_z}u_z-V_vv\|_{L^2(\R^{2d})}^2=1-\|v\|^4\le2(1-\|v\|^2)
+=2\dist(\pi(z)f,V)^2.
+\]
+In particular, $\E\subseteq\{h=0\}$ and $\E_\epsilon\subseteq\{h\le2\epsilon^2\}$.
+
+Next, we show that $h$ is real analytic. By the computation in the proof of
+Proposition~\ref{prop:indep},
+\begin{equation}\label{eq:stft-shift}
+V_{u_z}u_z(w)=e^{-2\pi i\omega(z,w)}V_ff(w),\qquad w\in\R^{2d}.
+\end{equation}
+Hence
+\[
+h(z)=\int_Q|V_ff(w)|^2\,dw-\sum_{j=1}^k\Bigl|\int_QV_ff(w)\,\overline{w_j(w)}\,
+e^{-2\pi i\omega(z,w)}\,dw\Bigr|^2.
+\]
+Each integral in the sum is the Fourier transform of a compactly supported integrable function, evaluated at a point that depends linearly on $z$. So it extends to an entire function of $z$, and it tends to $0$ as $|z|\to\infty$ by the Riemann-Lebesgue lemma. Therefore $h$ is real analytic, and $h(z)\to\int_Q|V_ff(w)|^2\,dw>0$ as $|z|\to\infty$. It follows that $\{h\le\eta\}$ is compact for all small $\eta>0$ and decreases to $\{h=0\}$ as $\eta\to0$.
+
+By the \L ojasiewicz gradient inequality for real-analytic functions \cite{Loj63,Loj84,Kur98}, every $z_0\in\{h=0\}$ has a neighborhood on which $|\nabla h|\ge c\,h^\theta$ for some $c>0$ and $\theta\in(0,1)$. Since $\{h\le\eta\}$ is compact and decreases
+to $\{h=0\}$, there is $\eta_0=\eta_0(f,V)>0$ such that $\nabla h\neq0$ on $\{h\le\eta_0\}\setminus\{h=0\}$. Let $0<\eta<\eta_0$, let $K$ be a connected component of $\{h\le\eta\}$, and let $z_*$ be a point where $h$ attains its minimum on $K$. If $h(z_*)>0$, then moving from $z_*$ in the direction $-\nabla h(z_*)$ stays in $K$ and decreases $h$, which is impossible. Hence every connected component of $\{h\le\eta\}$ meets $\{h=0\}$.
+
+To obtain the desired estimate, let $\epsilon_1$ be the constant $\epsilon_0(d,m,r,\kappa)$ of Theorem~\ref{cor:measure}, let $0<\epsilon\le\epsilon_1$, and set $\delta=(\epsilon/\epsilon_1)^{1/m^2}$. We repeat the packing argument in $L^2(Q)$, with the 
+functions $V_{u_z}u_z$ in place of the projections $P_z$. Suppose that $\{h\leq2\epsilon^2\}$ contains a $\delta$-separated set of $N=m^2+1$ points $z_1,\ldots,z_N$. By \eqref{eq:stft-shift}, \eqref{eq:radius}, and the lower bound for $\|F\|_{L^2(Q)}$ in the proof of Theorem~\ref{thm:gram-projections}, the Gram matrix $A$ of the functions $\{V_{u_{z_j}}u_{z_j}\}_{j=1}^N$ restricted to $Q$ satisfies
+$$
+\lambda_N(A)\geq\beta(\delta)\geq4N\epsilon^2,
+$$
+where the last inequality follows from the choice of 
+$\epsilon_1$ and $\delta$. On the other hand, since 
+$h(z)$ is the squared distance from $V_{u_z}u_z$ to a 
+subspace of dimension at most $m^2$, Lemma~\ref{lem:kyfan} gives
+$$
+\lambda_N(A)\leq\sum_{j=1}^N h(z_j)
+\leq2N\epsilon^2,
+$$
+which is a contradiction. Hence every $\delta$-separated 
+subset of $\{h\leq2\epsilon^2\}$ has at most $m^2$ points.
+
+Consequently $\{h=0\}$ has at most $m^2$ points, and every
+connected component of $\{h\le2\epsilon^2\}$ has diameter at most $2m^2\delta$.
+
+
+
+Indeed, the closed balls of radius $\delta$ centered at a maximal $\delta$-separated subset of $\{h\le2\epsilon^2\}$ cover this set, and there are at most $m^2$ of them. If $K$ is a connected component, the balls that meet $K$ cannot be split into two groups with disjoint unions, since $K$ would then be disconnected. So any two points of $K$ are joined by a chain of at most $m^2$ consecutively intersecting balls of diameter $2\delta$.
+
+Now let $2\epsilon^2<\eta_0$ and $z\in\E_\epsilon$. The connected component of
+$\{h\le2\epsilon^2\}$ that contains $z$ meets $\{h=0\}$, so
+\[
+\dist(z,\{h=0\})\le2m^2\delta=C\epsilon^{1/m^2},\qquad
+C:=2m^2\epsilon_1^{-1/m^2}.
+\]
+
+If $\{h=0\}=\E$, the desired estimate follows immediately. 
+Otherwise, since $\{h=0\}$ is finite and 
+$\E\subseteq\{h=0\}$, we have
+$$
+a:=\dist(\E,\{h=0\}\setminus\E)>0.
+$$
+Since $d_{\mathrm H}(\E,\E_\epsilon)\to0$ as $\epsilon\to0$, 
+for sufficiently small $\epsilon$ we have
+$$
+\dist(z,\E)<\frac{a}{3}
+$$
+for every $z\in\E_\epsilon$. On the other hand,
+$$
+\dist(z,\{h=0\}\setminus\E)
+\geq a-\dist(z,\E)>\frac{2a}{3}.
+$$
+Consequently, for every $z\in\E_\epsilon$ and for 
+$\epsilon$ sufficiently small, we have
+$$
+\dist(z,\E)=\dist(z,\{h=0\})
+\leq C\epsilon^{1/m^2}.
+$$
+Taking the supremum over $z\in\E_\epsilon$ yields the 
+desired estimate.
+
+\end{proof}
+
+For Gaussian windows, the packing estimate of Theorem~\ref{cor:gauss-measure} improves the exponent to $1/m$.
+
+\begin{proposition}\label{prop:gauss-hausdorff}
+Let $V\subset L^2(\R^d)$ be a subspace of dimension $m$ with $\E(g_d,V)\neq\emptyset$. There exist $C=C(d,m)>0$ and $\epsilon_0=\epsilon_0(V)>0$ such that
+\[
+d_{\mathrm H}\bigl(\E(g_d,V),\E_\epsilon(g_d,V)\bigr)\le C\epsilon^{1/m},\qquad0<\epsilon<\epsilon_0,
+\]
+and the exponent $1/m$ is sharp.
+\end{proposition}
+
+\begin{proof}
+By \eqref{eq:hermite-coef}, $\ip{\rho(z)g_d}{v}=e^{-|\zeta|^2/2}\sum_\alpha\overline{\ip{v}{h_\alpha}}\,\zeta^\alpha/\sqrt{\alpha!}$ is $e^{-|\zeta|^2/2}$ times an entire function of $\zeta=\sqrt\pi(a+ib)$, so $z\mapsto\dist(\pi(z)g_d,V)^2$ is real analytic on $\R^{2d}$ with zero set $\E(g_d,V)$. The \L ojasiewicz argument in the proof of Theorem~\ref{thm:global} applies to this function in place of $h$. So for sufficiently small $\epsilon$, every connected component of $\E_\epsilon(g_d,V)$ contains a point of $\E(g_d,V)$. By the proof of Theorem~\ref{cor:gauss-measure}, every $\delta$-separated subset of $\E_\epsilon(g_d,V)$ contains at most $m$ points when $\delta=(\epsilon/\epsilon_0(m))^{1/m}$, so every component has diameter at most $2m\delta$, and every point of $\E_\epsilon(g_d,V)$ lies within $2m\delta$ of $\E(g_d,V)$. For sharpness, let $V_m$ be spanned by $h_{(k,0,\dots,0)}$, $0\le k\le m-1$. By \eqref{eq:hermite-coef}, $\dist(\pi(z)g_d,V_m)^2=1-e^{-|\zeta|^2}\sum_{k=0}^{m-1}|\zeta_1|^{2k}/k!$, so $\E(g_d,V_m)=\{0\}$, and for $\zeta=(\zeta_1,0,\dots,0)$ this equals $R_m(|\zeta_1|^2)$. By Remark~\ref{rem:sharp}, $\E_\epsilon(g_d,V_m)$ contains points at distance $\sim\pi^{-1/2}(m!)^{1/2m}\epsilon^{1/m}$ from $0$.
+\end{proof}
+
+\subsection{Local shape at a nondegenerate point}\label{subsec:schwartz-local}
+Fix $z_0\in\E$ and set $g:=\rho(z_0)f$. Then $g$ is a unimodular multiple of $\pi(z_0)f$, so $g\in V$. Since $\rho(z)g$ is a unimodular multiple of $\pi(z_0+z)f$, we have
+\begin{equation}\label{eq:residual-dist}
+\dist(\pi(z_0+z)f,V)=\|(I-P_V)\rho(z)g\|_{L^2},\qquad z\in\R^{2d}.
+\end{equation}
+Assume that $f\in H^1(\R^d)$ and $|x|f\in L^2(\R^d)$, so that the same holds for $g$. For $z=(a,b)\in\R^{2d}$, define
+\[
+\mathcal L_zg:=-a\cdot\nabla g+2\pi i(b\cdot x)g.
+\]
+
+Translations are differentiable on $H^1(\R^d)$, and modulations are differentiable on functions $g$ satisfying $|x|g\in L^2(\R^d)$. More precisely, writing $T_a$ and $M_b$ for the translation and modulation operators, respectively, we have
+$$
+T_ag=g-a\cdot\nabla g+o(|a|)
+$$
+and
+$$
+M_bg=g+2\pi i(b\cdot x)g+o(|b|)
+$$
+in $L^2(\R^d)$. Since
+$$
+M_bT_ag-g=M_b(T_ag-g)+(M_bg-g),
+$$
+the strong continuity of the modulation operators gives
+$$
+M_bT_ag=g-a\cdot\nabla g+2\pi i(b\cdot x)g
++o(|z|)
+$$
+as $z=(a,b)\to0$. Finally, since 
+$\rho(z)=e^{-\pi ia\cdot b}M_bT_a$ and 
+$e^{-\pi ia\cdot b}=1+O(|z|^2)$, we obtain
+$$
+\rho(z)g=g+\mathcal L_zg+o(|z|)
+$$
+in $L^2(\R^d)$ as $z\to 0$.
+
+
+Since $(I-P_V)g=0$, \eqref{eq:residual-dist} yields
+\begin{equation}\label{eq:first-order}
+\dist(\pi(z_0+z)f,V)=\|(I-P_V)\mathcal L_zg\|_{L^2}+o(|z|),\qquad z\to0.
+\end{equation}
+Put $v_j:=(I-P_V)(-\partial_jg)$ and $v_{d+j}:=(I-P_V)(2\pi ix_jg)$ for $1\le j\le d$, so that $(I-P_V)\mathcal L_zg=\sum_{i=1}^{2d}z_iv_i$, and let $M$ be the real symmetric matrix with entries $M_{ij}:=\operatorname{Re}\ip{v_i}{v_j}$. Then $$\|(I-P_V)\mathcal L_zg\|_{L^2}^2=\ip{Mz}{z}.$$
+
+Note that $M$ coincides with the matrix $M_{z_0}$ introduced in Theorem~\ref{thm:D}. Indeed, by the composition law of time-frequency shifts, we have
+$$
+\pi(z_0+z)f=c(z)\rho(z)g,
+$$
+where $c$ is a smooth function with $|c(z)|=1$. Since $g\in V$, the terms arising from differentiating $c$ vanish upon applying $I-P_V$. Consequently, the projected first-order partial derivatives of $z\mapsto\pi(z_0+z)f$ at $z=0$ differ from the vectors $v_j$ defined above only by the common unimodular factor $c(0)$, and hence their real Gram matrices coincide.
+
+\begin{proposition}\label{prop:ellipsoid}
+Let $f\in H^1(\R^d)$ with $|x|f\in L^2(\R^d)$, let $z_0\in\E$, and suppose that $M$ is positive definite. Then for every sufficiently small neighborhood $U$ of $0$,
+\[
+\epsilon^{-1}\bigl((\E_\epsilon\cap(z_0+U))-z_0\bigr)\longrightarrow K_M:=\{y\in\R^{2d}:y^tMy\le1\}
+\]
+in Hausdorff distance as $\epsilon\to0$, and $|\E_\epsilon\cap(z_0+U)|\sim\omega_{2d}(\det M)^{-1/2}\epsilon^{2d}$.
+\end{proposition}
+
+\begin{proof}
+Let $\lambda>0$ be the smallest eigenvalue of $M$, so that $\ip{Mz}{z}\ge\lambda|z|^2$. By \eqref{eq:first-order}, for every $\eta\in(0,1)$ there exists $\rho_\eta>0$ such that
+\begin{equation}\label{eq:sandwich}
+(1-\eta)\ip{Mz}{z}^{1/2}\le\dist(\pi(z_0+z)f,V)\le(1+\eta)\ip{Mz}{z}^{1/2},\qquad|z|\le\rho_\eta.
+\end{equation}
+Let $U$ be a neighborhood of $0$ contained in the ball of radius $\rho_{1/2}$, and write $S_\epsilon:=\epsilon^{-1}\bigl((\E_\epsilon\cap(z_0+U))-z_0\bigr)$. Fix $\eta\in(0,1/2)$. If $z\in(\E_\epsilon-z_0)\cap U$, then \eqref{eq:sandwich} with $\eta=1/2$ gives $|z|\le2\epsilon\lambda^{-1/2}$, which is at most $\rho_\eta$ for sufficiently small $\epsilon$, and hence $\ip{Mz}{z}\le\epsilon^2(1-\eta)^{-2}$. Conversely, if $\ip{Mz}{z}\le\epsilon^2(1+\eta)^{-2}$, then $|z|\le\epsilon\lambda^{-1/2}$, so for sufficiently small $\epsilon$ we have $z\in U$, $|z|\le\rho_\eta$, and $\dist(\pi(z_0+z)f,V)\le\epsilon$. Thus,
+\[
+(1+\eta)^{-1}K_M\subseteq S_\epsilon\subseteq(1-\eta)^{-1}K_M
+\]
+for all sufficiently small $\epsilon$. Since $\eta$ is arbitrary and $|K_M|=\omega_{2d}(\det M)^{-1/2}$, both claims follow.
+\end{proof}
+
+
+Summing over the points of $\E$ gives the total volume. For $z_0\in\E$, write $M_{z_0}$ for the matrix $M$ defined above.
+
+\begin{corollary}\label{cor:total-volume}
+Let $f\in H^1(\R^d)$ with $|x|f\in L^2(\R^d)$, and suppose that $M_{z_0}$ is positive definite for every $z_0\in\E$. Then
+\[
+|\E_\epsilon|\sim\omega_{2d}\,\epsilon^{2d}\sum_{z_0\in\E}(\det M_{z_0})^{-1/2}\qquad\text{as }\epsilon\to0.
+\]
+\end{corollary}
+
+\begin{proof}
+Since $\E$ is finite, we can choose pairwise disjoint neighborhoods $z_0+U_{z_0}$ of the points $z_0\in\E$ as in Proposition~\ref{prop:ellipsoid}. Because $d_{\mathrm H}(\E,\E_\epsilon)\to0$, the set $\E_\epsilon$ is contained in their union for small $\epsilon$. The claim follows by summing the volumes given by Proposition~\ref{prop:ellipsoid}.
+\end{proof}
+
+For subspaces spanned by Gaussian shifts, the matrices $M_{z_0}$ are always positive definite.
+
+\begin{proposition}\label{prop:gauss-nondeg}
+Let $V=\spn\{\pi(\lambda_j)g_d:1\le j\le m\}$ with distinct $\lambda_1,\dots,\lambda_m\in\R^{2d}$. Then $\E(g_d,V)=\{\lambda_1,\dots,\lambda_m\}$, and $M_{\lambda_i}$ is positive definite for every $i$.
+\end{proposition}
+
+\begin{proof}
+The first claim holds because every finite Gabor system generated by $g_d$ is linearly independent. Fix $i$. By \eqref{eq:first-order}, $\ip{M_{\lambda_i}z}{z}^{1/2}=\lim_{t\to0^+}t^{-1}\dist(\pi(\lambda_i+tz)g_d,V)$, and $\dist(\pi(\lambda_i+z)g_d,V)=\dist(\pi(z)g_d,\rho(\lambda_i)^*V)$, where $\rho(\lambda_i)^*V$ is spanned by the shifts of $g_d$ at the distinct points $\lambda_j-\lambda_i$. So we may assume that $\lambda_i=0$, and then $g=g_d$. Since $\nabla g_d=-2\pi xg_d$, we have $\mathcal L_zg_d=2\pi\bigl((a+ib)\cdot x\bigr)g_d$ for $z=(a,b)$. Writing $\lambda_j=(x_j,\xi_j)$, we also have $\pi(\lambda_j)g_d=e^{-\pi|x_j|^2}e^{2\pi(x_j+i\xi_j)\cdot x}g_d$. If $\mathcal L_zg_d=\sum_jc_j\pi(\lambda_j)g_d$, dividing by $g_d$ gives
+\[
+2\pi(a+ib)\cdot x=\sum_{j=1}^mc_je^{-\pi|x_j|^2}e^{2\pi(x_j+i\xi_j)\cdot x},\qquad x\in\R^d.
+\]
+The frequencies $2\pi(x_j+i\xi_j)\in\C^d$ are distinct, and the functions $x^\gamma e^{w\cdot x}$ with $\gamma\in\N_0^d$ and $w\in\C^d$ are linearly independent on $\R^d$. Hence $a+ib=0$, that is, $z=0$. Therefore $\ip{M_0z}{z}=\|(I-P_V)\mathcal L_zg_d\|_{L^2}^2>0$ for $z\neq0$.
+\end{proof}
+
+Consequently, Proposition~\ref{prop:ellipsoid} and Corollary~\ref{cor:total-volume} apply to every $V$ spanned by $m$ distinct Gaussian shifts. In particular, $d_{\mathrm H}(\E,\E_\epsilon)=O(\epsilon)$ and $|\E_\epsilon(g_d,V)|\sim\omega_{2d}\,\epsilon^{2d}\sum_{j}(\det M_{\lambda_j})^{-1/2}$. Positive definiteness can fail for other subspaces. For $V_m$ as in Remark~\ref{rem:sharp} with $m\ge2$, the function $xg_1$ is a multiple of $h_1\in V_m$, so $M_0=0$, and $\E_\epsilon(g_1,V_m)$ is a disk of radius of order $\epsilon^{1/m}$.
+
+
+\section{Numerical experiments}\label{sec:app}
+In this section, we illustrate the preceding results numerically on the counterexamples of \cite{FPVV26} and \cite{Ou26a}, whose windows can be reconstructed from the published data, and compare them with the Gaussian window $g_1$ on the same configurations. By Theorem~\ref{thm:global}, the effective exceptional sets for general windows converge to the corresponding exceptional sets in Hausdorff distance at a rate of $O(\epsilon^{1/m^2})$. For the Gaussian window, Proposition~\ref{prop:gauss-hausdorff} improves this rate to $O(\epsilon^{1/m})$, which is sharp over the class of $m$-dimensional subspaces. However, for the subspaces generated by Gaussian shifts considered below, Proposition~\ref{prop:gauss-nondeg} gives the better rate $O(\epsilon)$.
+
+In both counterexamples, the generating shifts lie on translates of the lattice $\Z\times\tfrac12\Z$, so they are linearly independent \cite{Li99}, and the published linear relations show rigorously that the known points belong to $\E$. The remaining statements below concerning the counterexamples are numerical observations: we do not prove that $\E$ has no further points, that the matrices $M$ are positive definite, or that the computed sets have the stated number of connected components. In both counterexamples, we find numerically that the matrix $M$ of Proposition~\ref{prop:ellipsoid} is positive definite at every known exceptional point.  If the matrices are indeed positive definite, Proposition~\ref{prop:ellipsoid} implies that near each of these points $\E_\epsilon$ is asymptotically an ellipse at scale $\epsilon$, with the area asymptotics determined by $M$. Interestingly, although every finite Gabor system generated by the Gaussian window is linearly independent,  our computations indicate that its effective exceptional sets on the same configurations have larger measure for the values of $\epsilon$ considered below.
+
+
+
+
+
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{fig_fpvv_global_v2}
+\caption{The effective exceptional set $\E_\epsilon(f_*,V)$ for the twelve-point counterexample of \cite{FPVV26}, computed numerically.  Dots mark the twelve known points of $\E(f_*,V)$, namely the origin and the eleven points $z_{m,n}$.  Crosses mark two numerically identified local minima of $\dist(\pi(z)f_*,V)$ with approximate values $0.031$ and $0.054$. Left: $\epsilon=0.1,0.05,0.02$ from the outside in; both crosses lie in the set at $\epsilon=0.1$, only the cross at $(-0.44,-0.40)$ at $\epsilon=0.05$, and neither at $\epsilon=0.02$,  where the computed set has twelve components. Right: the marked box at $\epsilon=0.01,0.005,0.001$;  each of the three computed components in the box surrounds one known exceptional point and is close to an ellipse.}
+\label{fig:fpvv}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{fig_fpvv_local}
+\caption{Left: $\E_\epsilon(f_*,V)$ near the origin for $\epsilon=0.01,0.005,0.0025$ and the ellipses $\{\ip{Mz}{z}=\epsilon^2\}$ predicted by Proposition~\ref{prop:ellipsoid}, using the numerically computed matrix $M$ (dotted). Right: boundaries of $\epsilon^{-1}\E_\epsilon(f_*,V)$ near the origin for $\epsilon=0.02,0.01,0.0025$ and the numerically predicted limiting ellipse $\{\ip{Mz}{z}=1\}$ (dotted).}
+\label{fig:fpvv-local}
+\end{figure}
+
+\begin{example}[The twelve-point counterexample]\label{ex:fpvv}
+Consider the counterexample of \cite{FPVV26}. Here $d=1$, $\vartheta=\sqrt[3]{2}$, $\zeta=(\vartheta-1,(\vartheta^2-1)/2)$, and the Schwartz window $f_*$ satisfies a linear relation among $f_*$ and the eleven shifts $\pi(z_{m,n})f_*$, where $z_{m,n}=(m,n/2)+\zeta$ and $(m,n)$ ranges over an explicit set $I\subset\Z^2$ \cite[Section~8]{FPVV26}. Hence $0\in\E:=\E(f_*,V)$ for $V:=\spn\{\pi(z_{m,n})f_*:(m,n)\in I\}$. We reconstructed $f_*$ numerically following \cite[Appendix~D]{FPVV26}, evaluated $\dist(\pi(z)f_*,V)$ on a grid, and observed the following. The details of the computations are given at the end of this section.
+\begin{enumerate}
+\item $\dim V=11$, and our computations suggest that $\E$ consists of precisely the twelve points $0$ and $z_{m,n}$, $(m,n)\in I$.
+\item The matrix $M$ is numerically positive definite at each of these twelve points. At the origin,
+\[
+M \approx\begin{pmatrix}0.0544&0.0104\\0.0104&0.0158\end{pmatrix},
+\]
+with approximate eigenvalues $0.0132$ and $0.0571$.  The computed matrix predicts an ellipse near the origin with semi-axes $8.7\epsilon$ and $4.2\epsilon$ (Figure~\ref{fig:fpvv-local}). Its predicted area is $114.5\epsilon^2$, the largest among the twelve known points; the predicted areas at the remaining eleven points lie between $2.9\epsilon^2$ and $28.5\epsilon^2$.
+\item  Assuming that these are the only exceptional points and that the nondegeneracy condition holds at each of them, Corollary~\ref{cor:total-volume}, together with the computed matrices, predicts $|\E_\epsilon(f_*,V)|\sim266\,\epsilon^2$ as $\epsilon\to0$. The numerically estimated areas are $268\epsilon^2$ at $\epsilon=0.005$ and $274\epsilon^2$ at $\epsilon=0.01$.
+\item  Our computations indicate that the function $z\mapsto\dist(\pi(z)f_*,V)$ has two additional local minima, with approximate values $0.031$ at $(-0.442,-0.395)$ and $0.054$ at $(-0.508,0.469)$, marked by crosses in Figure~\ref{fig:fpvv}. At $\epsilon=0.1$, both crosses lie inside $\E_\epsilon(f_*,V)$, which might suggest further points of linear dependence nearby.  However, both computed minimum values are positive; as $\epsilon$ decreases, the crosses leave the set, and at $\epsilon=0.02$ only the twelve components around the exceptional points remain in the computed set.  These observations illustrate the role of the threshold $\epsilon_0(f,V)$ in Theorem~\ref{thm:global}.
+\item For comparison, let $V'$ be the span of the shifts of the Gaussian window $g_1$ at the same eleven points. We find numerically that $\dist(g_1,V')\approx0.013$ and that $|\E_\epsilon(g_1,V')|$ exceeds $|\E_\epsilon(f_*,V)|$ by a factor between about $3.5$ and $18$ for the values of $\epsilon$ considered in the range $0.01\le\epsilon\le0.05$. Since $\dist(g_1,V')$ lies in this range, $\E_\epsilon(g_1,V')$ contains a neighborhood of the origin once $\epsilon$ exceeds this distance. Hence, although the twelve Gaussian shifts are linearly independent, the computed effective exceptional sets for the Gaussian are larger than those for the counterexample window in this range.
+\end{enumerate}
+\end{example}
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{fig_oussa_global_v2}
+\caption{The effective exceptional set $\E_\epsilon(g,V)$ for the four-point window and $V=\spn\{\pi(p_j)g:j=1,2,3\}$. Dots mark $p_1,p_2,p_3$, and the circle marks the exceptional point $0$. Left: $\epsilon=0.5,0.3,0.2$ from the outside in. Right: the marked box at $\epsilon=0.1,0.05,0.025$.  For the values of $\epsilon\le0.3$ shown, the computed set has four components, one around each known exceptional point.}
+\label{fig:oussa-global}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{fig_oussa_local}
+\caption{Left: $\E_\epsilon(g,V)$ near the origin for $\epsilon=0.1,0.05,0.025$ and  the predicted ellipses $\{\ip{Mz}{z}=\epsilon^2\}$ obtained using the computed matrix $M$ (dotted). Right: boundaries of $\epsilon^{-1}\E_\epsilon(g,V)$ near the origin for $\epsilon=0.1,0.05,0.0125$ and  the numerically predicted limiting ellipse $\{\ip{Mz}{z}=1\}$ (dotted).}
+\label{fig:oussa-local}
+\end{figure}
+
+\begin{example}[The four-point counterexample]\label{ex:oussa}
+The window $g\in\mathcal S(\R)$ of \cite{Ou26a} satisfies a linear relation among $g$ and the three shifts $\pi(p_j)g$, where $p_1=\zeta$, $p_2=\zeta+(1,0)$, and $p_3=\zeta+(0,\tfrac12)$, with the same $\zeta$ as in Example~\ref{ex:fpvv}. Hence $0\in\E(g,V)$ for $V=\spn\{\pi(p_j)g:j=1,2,3\}$, with $\dim V=3$. We reconstructed $g$ following \cite[Section~5]{Ou26a} and observed the following.
+\begin{enumerate}
+\item Our computations suggest that $\E(g,V)=\{0,p_1,p_2,p_3\}$ and that $z\mapsto\dist(\pi(z)g,V)$ has no other local minimum below $0.5$ in the computed region. For the values of $\epsilon\le0.3$ considered here, the computed set $\E_\epsilon(g,V)$ has four connected components, one around each known exceptional point (Figure~\ref{fig:oussa-global}). In particular, we find no indication that this example improves the bound $N_{1,g}(3)\ge4$.
+\item  At $0$, the numerically computed matrix is $M\approx\begin{pmatrix}11.20&-13.19\\-13.19&34.62\end{pmatrix}$, with approximate eigenvalues $5.27$ and $40.5$.  The computed matrix predicts an ellipse near the origin with semi-axes $0.44\epsilon$ and $0.16\epsilon$, of area $0.215\epsilon^2$ (Figure~\ref{fig:oussa-local}). The other three known points exhibit similar behavior. Assuming that there are no further exceptional points and that the nondegeneracy condition holds at each of these four points, the computed matrices and Corollary~\ref{cor:total-volume} predict $|\E_\epsilon(g,V)|\sim0.81\epsilon^2$, compared with the numerically estimated area $0.82\epsilon^2$ at $\epsilon=0.05$.
+\item For the Gaussian $g_1$ and the span $V'$ of its shifts at $p_1,p_2,p_3$, we find numerically that $\dist(g_1,V')\approx0.48$. By Proposition~\ref{prop:gauss-nondeg} and Corollary~\ref{cor:total-volume}, $|\E_\epsilon(g_1,V')|\sim c\,\epsilon^2$ as $\epsilon\to0$, and the computed matrices $M_{p_j}$ give $c\approx8.8$. The numerically estimated area at $\epsilon=0.05$ is $9.0\epsilon^2$. Both values are roughly eleven times the corresponding values for the four-point window.
+\end{enumerate}
+\end{example}
+
+In both examples, $M$ is numerically positive definite at every known exceptional point,  and the computed total areas are consistent with the asymptotic predictions of Corollary~\ref{cor:total-volume}. The two examples differ markedly in scale: for the twelve-point configuration,  the predicted ellipse at the origin has area $114.5\epsilon^2$ and the Gaussian lies at a computed distance of approximately $0.013$ from the span of its eleven shifts, whereas for the four-point configuration,  the predicted ellipse at the origin has area $0.215\epsilon^2$ and the Gaussian lies at a computed distance of approximately $0.48$ from the span of its three shifts.
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\textwidth]{fig_cover_both}
+\caption{Illustration of Proposition~\ref{prop:localization} for the two counterexamples: (a) the twelve-point configuration at $\epsilon=0.2$, and (b) the four-point configuration at $\epsilon=0.3$. The dashed curve bounds the union of the balls in \eqref{eq:localization-eps}. The circle indicates the ball around the point $z_k\in\Lambda$ nearest to $0$, and the grey region is the set where $|V_ff(z-z_k)|\ge t$, with $t=\bigl((1-\epsilon^2)\lambda_{\min}(G)/m\bigr)^{1/2}$.}
+\label{fig:cover}
+\end{figure}
+
+\subsection*{Comparison with Proposition~\ref{prop:localization}}
+In both examples (writing $f$ for the window $f_*$ or $g$), $V$ is spanned by the shifts at a configuration $\Lambda$ contained in a translate of $\Z\times\tfrac12\Z$, and, according to our computations, $0$ is the only point of $\E(f,V)$ outside $\Lambda$. Proposition~\ref{prop:localization} bounds the distance from $0$ to $\Lambda$, and Figure~\ref{fig:cover} compares this bound with the numerically computed sets.
+
+ Numerically, for the twelve-point configuration, $\lambda_{\min}(G)\approx 3.3\cdot10^{-3}$ and the radius in \eqref{eq:localization-exact} is $3.24$, whereas $\dist(0,\Lambda)\approx 0.33$. For the four-point configuration, $\lambda_{\min}(G)\approx 0.26$ and the radius is $1.32$, whereas $\dist(0,\Lambda)\approx 0.39$.  For the values of $\epsilon$ considered in the range $0.01\le\epsilon\le0.5$, every point of the numerically computed set $\E_\epsilon(f,V)$ lies within distance $0.81$ of $\Lambda$ in the first example and within distance $0.63$ in the second. Over the same range, the computed radius in \eqref{eq:localization-eps} lies between $3.24$ and $3.37$ in the first example and between $1.32$ and $1.41$ in the second.
+
+The radii above are numerical estimates of $R_f(t)$ with $t=\bigl((1-\epsilon^2)\lambda_{\min}(G)/m\bigr)^{1/2}$. We sample $|V_ff|$ on $[-12,12]^2$ for $f=f_*$ and on $[-20,20]^2$ for $f=g$, with step sizes $1/64$ in $x$ and $1/512$ in $\omega$, and we take the largest $|w|$ among the sample points with $|V_ff(w)|\ge t$. Outside these boxes, $|V_ff|<t$ for all values of $t$ used here. Indeed, the Cauchy--Schwarz inequality gives
+\[
+|V_ff(x,\omega)|\le2\min\bigl\{\|f\|_{L^2(\{|s-c|\ge|x|/2\})},\ \|\widehat f\|_{L^2(\{|\xi-c'|\ge|\omega|/2\})}\bigr\}
+\]
+for all $c,c'\in\R$, and we evaluate the two tail norms from the samples.
+
+
+
+
+
+
+\subsection*{Details of the computations}
+Both windows are reconstructed in the Zak domain on a grid of $256\times256$ points, following \cite[Appendix~D]{FPVV26} and \cite[Section~5]{Ou26a}. They are sampled with step size $1/256$ on $[-256,256)$ and normalized to unit $L^2$ norm, where norms and inner products are Riemann sums on the sampling grid. Time-frequency shifts and derivatives are computed by Fourier interpolation. The linear relations of \cite{FPVV26} and \cite{Ou26a} hold for the sampled windows up to residuals of $L^2$ norm $7\cdot10^{-16}$ and $2\cdot10^{-15}$, respectively.
+
+For $z=(x,\omega)\in\R^2$, we evaluate $\dist(\pi(z)f,V)$ as $(1-b^*G^{-1}b)^{1/2}$, where $G$ is the Gram matrix of the generating shifts and $b_j=\ip{\pi(z)f}{\pi(z_j)f}$. The smallest and largest eigenvalues of $G$ are approximately $3.3\cdot10^{-3}$ and $2.1$ for $f_*$, and $0.26$ and $1.6$ for $g$. We also computed the norm of the residual of $\pi(z)f$ after projection onto an orthonormal basis of $V$ obtained by a QR factorization. For distances of at least $10^{-3}$, which covers all values of $\epsilon$ used here, the two computations agree to eight significant digits. At the known exceptional points, the QR residual is below $10^{-14}$, whereas the first formula suffers from cancellation and returns values up to $10^{-7}$. For the Gaussian window, we use the closed form of the inner products of its time-frequency shifts.
+
+We evaluate the distance on the boxes $[-4.2,3.7]\times[-5.2,4.8]$ for $f_*$ and $[-1.5,3]\times[-1.5,2.5]$ for $g$, with step sizes $1/128$ and $1/256$ in $x$, respectively, and $1/512$ in $\omega$. By Proposition~\ref{prop:localization} and the radii computed above, these boxes contain $\E_\epsilon(f,V)$ for every $\epsilon\le0.5$. A local minimum is a grid point whose value does not exceed the values at its eight neighbors, and its position is then refined by the Nelder--Mead method. The connected components of a computed set are those of the set of grid points with distance at most $\epsilon$, where two grid points are adjacent if they differ by at most one step in each coordinate. Figures~\ref{fig:fpvv}--\ref{fig:oussa-local} are drawn from grids with step sizes at most $1/256$ in $x$ and $1/512$ in $\omega$.
+
+The matrices $M$ are computed from their definition in Section~\ref{subsec:schwartz-local}, using Fourier differentiation and the QR factorization above for $I-P_V$. Areas are estimated by counting grid points. For the areas in Example~\ref{ex:fpvv}(3) and Example~\ref{ex:oussa}(2), we use local grids around each known exceptional point, with step size $1/4096$ for $f_*$ and $1/8192$ for $g$, and doubling these step sizes changes the areas by less than $0.1\%$. For the comparisons with the Gaussian window, we use grids with step sizes at most $1/256$ in $x$ and $1/512$ in $\omega$. Sampling the windows with step size $1/128$ or $1/512$ instead of $1/256$ changes the entries of $G$ and $M$ and the distances at test points by less than $10^{-12}$.
+
+All computations use double-precision floating-point arithmetic, and none of them is certified. The scripts, including the reconstruction parameters, are provided as ancillary files with the arXiv version of this paper.
+
+\section*{AI disclosure}
+An AI assistant (ChatGPT Astra 6.3, OpenAI) suggested the superadditivity property of the counting function in  roposition~\ref{prop:superadd} 
+and its proof, the use of Fekete's lemma to study its asymptotic behavior, and the tensor-product inequality in Remark~\ref{rem:tensor-counting}. Furthermore, it suggested the geometric characterization of the counting  function in Proposition~\ref{prop:counting-covering} and the argument establishing it.
+
+A second AI assistant (Claude Fable 5.2, Anthropic) helped write and run the code for the numerical experiments in Section~\ref{sec:app}, including the reconstruction of the windows of \cite{FPVV26,Ou26a} from the data in those papers. It also suggested the references \cite{BDGY20,KN20,LL21} on Fourier matrices with clustered nodes. AI tools also helped identify inconsistencies in the manuscript, suggested some additional mathematical arguments, and assisted with figure preparation, grammar, spelling, and stylistic editing. The authors have checked all arguments in this paper and take full responsibility for its content and correctness.
+
+
+\section*{Acknowledgement}
+The first author thanks Christopher Heil for helpful discussions.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}
