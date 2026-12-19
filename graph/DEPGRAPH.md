@@ -734,7 +734,7 @@ EXTRACTOR: orchestrator-session-01R5qLAp
 REVIEWER: -
 LEAN_STATUS: PROVED
 LEAN_REF: HRT.gramEig_le_sum_infDist_sq
-LEAN_NOTE: sealed 2026-12-19 (by exact HRT.Provider.gramEig_le_sum_infDist_sq v m hm V hV); route PR-9 (docs/DEVIATIONS.md): orthogonal family g_k = sum_j (u_k)_j v_j along the Gram eigenvectors, Ky Fan proved inline (ext:kyfan)
+LEAN_NOTE: sealed 2026-12-19 (by exact HRT.Provider.gramEig_le_sum_infDist_sq v m hm V hV); route PR-9 (docs/DEVIATIONS.md): orthogonal family g_k = sum_j (u_k)_j v_j along the Gram eigenvectors, Ky Fan proved inline (ext:kyfan); independent seal audit PASS, docs/audits/2026-12-19-lemma22-seal-audit.md
 NOTE: -
 
 NODE: thm:gram-projections#cAc

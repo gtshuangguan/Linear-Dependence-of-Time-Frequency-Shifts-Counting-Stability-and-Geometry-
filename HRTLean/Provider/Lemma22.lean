@@ -32,8 +32,8 @@ open HRT
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
 
-/-- Rows of a unitary matrix are orthonormal: for an orthonormal basis `u` of `ℂ^N`,
-`∑ₖ conj (u k i) * u k j = δᵢⱼ`. -/
+/-- Completeness relation for an orthonormal basis `u` of `ℂ^N` (the matrix whose columns are
+the `u k` is unitary): `∑ₖ conj (u k i) * u k j = δᵢⱼ`. -/
 theorem sum_conj_mul_eq_ite {N : ℕ} (u : OrthonormalBasis (Fin N) ℂ (EuclideanSpace ℂ (Fin N)))
     (i j : Fin N) : ∑ k, (starRingEnd ℂ) (u k i) * u k j = if i = j then 1 else 0 := by
   have h := u.sum_inner_mul_inner (EuclideanSpace.single j 1) (EuclideanSpace.single i 1)
@@ -202,8 +202,8 @@ theorem sum_norm_starProjection_sq_le {N : ℕ} (g : Fin N → H) (lam : Fin N �
     _ ≤ t * Module.finrank ℂ V + ∑ k, max (lam k - t) 0 := by gcongr
 
 /-- Lemma 2.2 (`lem:kyfan`). -/
-theorem gramEig_le_sum_infDist_sq [CompleteSpace H] {N : ℕ} (v : Fin N → H) (m : ℕ) (hm : m < N) (V : Submodule ℂ H)
-    [FiniteDimensional ℂ V] (hV : Module.finrank ℂ V ≤ m) :
+theorem gramEig_le_sum_infDist_sq [CompleteSpace H] {N : ℕ} (v : Fin N → H) (m : ℕ) (hm : m < N)
+    (V : Submodule ℂ H) [FiniteDimensional ℂ V] (hV : Module.finrank ℂ V ≤ m) :
     gramEig v ⟨m, hm⟩ ≤ ∑ i : Fin N with m ≤ i.val, gramEig v i ∧
       ∑ i : Fin N with m ≤ i.val, gramEig v i ≤ ∑ j, infDist (v j) (V : Set H) ^ 2 := by
   classical
@@ -268,7 +268,8 @@ theorem gramEig_le_sum_infDist_sq [CompleteSpace H] {N : ℕ} (v : Fin N → H) 
     rw [← σ.sum_comp]; simp_rw [hσ]
   have hsplit := Finset.sum_filter_add_sum_filter_not Finset.univ (fun i : Fin N => i.val < m)
     (gramEig v)
-  have hfilt : ∑ i : Fin N with ¬ i.val < m, gramEig v i = ∑ i : Fin N with m ≤ i.val, gramEig v i := by
+  have hfilt : ∑ i : Fin N with ¬ i.val < m, gramEig v i =
+      ∑ i : Fin N with m ≤ i.val, gramEig v i := by
     simp_rw [not_lt]
   rw [hsum]
   simp_rw [hpyth, hnorm]

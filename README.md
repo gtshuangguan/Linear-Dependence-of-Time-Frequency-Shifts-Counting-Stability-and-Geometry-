@@ -32,7 +32,7 @@ Phase 1 is closed: every Phase 1 anchor is sealed and the whole-phase closure au
 |---|---|---|
 | λ_k of a Gram matrix: characterization | `HRT.gramEig_spec`, `HRT.gramEig_unique` | PROVED (sealed) |
 | R_f(t) < ∞ | `HRT.decayRadius_lt_top` | PROVED (sealed) |
-| Lemma 2.2 | `HRT.gramEig_le_sum_infDist_sq` | PROVED (sealed) |
+| Lemma 2.2 | `HRT.gramEig_le_sum_infDist_sq` | PROVED (sealed, independent seal audit PASS) |
 | Thm 3.3 | `HRT.posSemidef_projGram_sub_gramBeta` | FROZEN (statement only) |
 | Prop 4.1 | `HRT.effExceptionalSet_subset_iUnion_closedEBall` | FROZEN (statement only) |
 | Prop 4.6 | `HRT.tfae_linearIndependent_sigmaSep_cover` | FROZEN (statement only) |
