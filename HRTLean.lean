@@ -35,6 +35,7 @@ public import HRTLean.Frozen.Thm47
 public import HRTLean.Infra.Character
 public import HRTLean.Infra.CountingFn
 public import HRTLean.Infra.ExpPoly
+public import HRTLean.Infra.ExpSum
 public import HRTLean.Infra.Gabor
 public import HRTLean.Infra.Packing
 public import HRTLean.Infra.StftDecay
