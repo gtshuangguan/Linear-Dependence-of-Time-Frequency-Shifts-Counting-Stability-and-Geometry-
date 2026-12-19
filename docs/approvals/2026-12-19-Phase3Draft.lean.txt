@@ -1,0 +1,142 @@
+import HRTLean
+
+/-!
+# Phase 3 draft: Gaussian windows (§4.1: Prop 4.2, Thm 4.3 = Theorem C, Remark 4.4; §5.2:
+Prop 5.5)
+
+Draft for author approval. Three new definitions and six statements; every theorem proof
+is `sorry` except `norm_gaussWin` (`‖g_d‖ = 1`), which is proved here. Builds on the frozen
+definitions `Rd`, `L2`, `Phase`, `tfShift`, `exceptionalSet`, `gaborSpan` (Phase 1) and
+`gramEig`, `effExceptionalSet` (Phase 2).
+-/
+
+open MeasureTheory Filter Metric Real
+open scoped ComplexOrder
+
+noncomputable section
+
+namespace HRT
+
+variable {d : ℕ}
+
+/-- The normalized Gaussian window `g_d(x) = 2^{d/4} e^{-π|x|²}` of §4.1, as an element of
+`L²(ℝ^d)` (`‖g_d‖ = 1`). -/
+def gaussWin (d : ℕ) : L2 d :=
+  MemLp.toLp (fun x : Rd d => (((2 : ℝ) ^ ((d : ℝ) / 4) * Real.exp (-π * ‖x‖ ^ 2) : ℝ) : ℂ))
+    (by
+      refine (memLp_two_iff_integrable_sq_norm (by fun_prop)).2 ?_
+      have h := (GaussianFourier.integrable_cexp_neg_mul_sq_norm_add (V := Rd d)
+        (b := (2 * π : ℂ)) (by simp [Real.pi_pos]) 0 0).norm.const_mul ((2 : ℝ) ^ ((d : ℝ) / 2))
+      refine h.congr (ae_of_all _ fun x => ?_)
+      simp only [Complex.norm_real, Real.norm_eq_abs, zero_mul, add_zero, Complex.norm_exp]
+      rw [abs_of_nonneg (by positivity), mul_pow, ← Real.rpow_mul_natCast (by norm_num),
+        ← Real.exp_natCast_mul]
+      congr 2
+      · ring
+      · simp only [neg_mul, Complex.neg_re, ← Complex.ofReal_pow]
+        norm_cast
+        ring)
+
+/-- `Θ_k(δ) = ∑_{ℓ=0}^{k} C(k,ℓ)² ℓ! / (π^ℓ δ^{2ℓ})` (§4.1). The paper uses `δ > 0`; for other
+`δ` the value is Lean's (`Θ_k(0) = 1` since `x / 0 = 0`, and `Θ_k(-δ) = Θ_k(δ)`), and every
+statement that applies `thetaGauss` to a variable assumes `0 < δ`. -/
+def thetaGauss (k : ℕ) (δ : ℝ) : ℝ :=
+  ∑ ℓ ∈ Finset.range (k + 1), (k.choose ℓ : ℝ) ^ 2 * (ℓ.factorial : ℝ) / (π ^ ℓ * δ ^ (2 * ℓ))
+
+/-- `‖g_d‖ = 1` (l.876). Proved in this draft. -/
+theorem norm_gaussWin (d : ℕ) : ‖gaussWin d‖ = 1 := by
+  have hae : (gaussWin d : Rd d → ℂ) =ᵐ[volume]
+      fun x => (((2 : ℝ) ^ ((d : ℝ) / 4) * Real.exp (-π * ‖x‖ ^ 2) : ℝ) : ℂ) :=
+    MemLp.coeFn_toLp _
+  have pt : ∀ x : Rd d, ((2 : ℝ) ^ ((d : ℝ) / 4) * Real.exp (-π * ‖x‖ ^ 2)) ^ 2 =
+      (2 : ℝ) ^ ((d : ℝ) / 2) * Real.exp (-(2 * π) * ‖x‖ ^ 2) := by
+    intro x
+    rw [mul_pow, ← Real.rpow_natCast ((2 : ℝ) ^ ((d : ℝ) / 4)), ← Real.rpow_mul (by norm_num),
+      ← Real.exp_natCast_mul]
+    congr 2
+    · push_cast; ring
+    · push_cast; ring
+  have key : ∫ a, inner ℂ (gaussWin d a) (gaussWin d a) =
+      ∫ a : Rd d, (((2 : ℝ) ^ ((d : ℝ) / 2) * Real.exp (-(2 * π) * ‖a‖ ^ 2) : ℝ) : ℂ) := by
+    refine integral_congr_ae ?_
+    filter_upwards [hae] with x hx
+    rw [hx, inner_self_eq_norm_sq_to_K, Complex.norm_real, Real.norm_eq_abs,
+      abs_of_nonneg (by positivity), ← pt x]
+    norm_cast
+  have h2 : ‖gaussWin d‖ ^ 2 = 1 := by
+    rw [@norm_sq_eq_re_inner ℂ, L2.inner_def, key, integral_complex_ofReal]
+    simp only [RCLike.re_to_complex, Complex.ofReal_re]
+    rw [integral_const_mul, GaussianFourier.integral_rexp_neg_mul_sq_norm (by positivity),
+      finrank_euclideanSpace_fin]
+    rw [show π / (2 * π) = 2⁻¹ by field_simp, Real.inv_rpow (by norm_num),
+      mul_inv_cancel₀ (by positivity)]
+  have h0 : 0 ≤ ‖gaussWin d‖ := norm_nonneg _
+  nlinarith [h2]
+
+/-- `M_{z₀}` (Theorem D(2), §5.2): the real part of the Gram matrix of the first-order partial
+derivatives of `z ↦ π(z₀ + z) f` at `z = 0`, projected onto `V^⊥`. The `2d` coordinates of
+`z = (a, b) ∈ ℝ^d × ℝ^d` are indexed by `Fin d ⊕ Fin d`: `Sum.inl j` is `a_j` (time) and
+`Sum.inr j` is `b_j` (frequency). -/
+def nondegMatrix (f : L2 d) (V : Submodule ℂ (L2 d)) (z₀ : Phase d) :
+    Matrix (Fin d ⊕ Fin d) (Fin d ⊕ Fin d) ℝ :=
+  Matrix.of fun i j =>
+    (inner ℂ
+      (Vᗮ.starProjection (fderiv ℝ (fun z : Phase d => tfShift (z₀ + z) f) 0
+        (Sum.elim (fun l => WithLp.toLp 2 (EuclideanSpace.single l 1, 0))
+          (fun l => WithLp.toLp 2 (0, EuclideanSpace.single l 1)) i)))
+      (Vᗮ.starProjection (fderiv ℝ (fun z : Phase d => tfShift (z₀ + z) f) 0
+        (Sum.elim (fun l => WithLp.toLp 2 (EuclideanSpace.single l 1, 0))
+          (fun l => WithLp.toLp 2 (0, EuclideanSpace.single l 1)) j)))).re
+
+/-- Proposition 4.2, (eq:gauss-k) and the "in particular" bound: for a `δ`-separated
+configuration `Z` of `N` points and `1 ≤ k ≤ N` (here `k.val = k - 1`),
+`λ_k(G_{g_d}(Z)) ≥ 1/(k Θ_{k-1}(δ))`, and `λ_k(G_{g_d}(Z)) ≥ c(k) δ^{2k-2}` for `δ ≤ 1` with
+`c(k) = (k Θ_{k-1}(1))⁻¹`. -/
+theorem inv_le_gramEig_gaussWin (hd : 1 ≤ d) {N : ℕ} {δ : ℝ} (hδ : 0 < δ)
+    (Z : Fin N → Phase d) (hZ : ∀ i j, i ≠ j → δ ≤ dist (Z i) (Z j)) (k : Fin N) :
+    ((k.val + 1) * thetaGauss k δ)⁻¹ ≤ gramEig (fun i => tfShift (Z i) (gaussWin d)) k ∧
+      (δ ≤ 1 → ((k.val + 1) * thetaGauss k 1)⁻¹ * δ ^ (2 * k.val) ≤
+        gramEig (fun i => tfShift (Z i) (gaussWin d)) k) := by
+  sorry
+
+/-- Proposition 4.2, (eq:gauss-order): for `2 ≤ k ≤ N` there is `C = C(N,k) > 0` (chosen
+before `d`) such that for every `0 < δ ≤ 1` some `δ`-separated configuration of `N` points has
+`λ_k(G_{g_d}(Z)) ≤ C δ^{2k-2}`; hence `inf_Z λ_k(G_{g_d}(Z)) ≤ C δ^{2k-2}`. -/
+theorem exists_gramEig_gaussWin_le {N k : ℕ} (hk : 2 ≤ k) (hkN : k ≤ N) :
+    ∃ C > 0, ∀ d : ℕ, 1 ≤ d → ∀ δ : ℝ, 0 < δ → δ ≤ 1 →
+      ∃ Z : Fin N → Phase d, (∀ i j, i ≠ j → δ ≤ dist (Z i) (Z j)) ∧
+        gramEig (fun i => tfShift (Z i) (gaussWin d)) ⟨k - 1, by omega⟩ ≤
+          C * δ ^ (2 * k - 2) := by
+  sorry
+
+/-- Theorem 4.3 (Theorem C): for `m ≥ 2` there is `ε₀ = ε₀(m) > 0` and, for each `d ≥ 1`,
+`C = C(d,m) > 0` such that for every subspace `V` of dimension at most `m` and `0 < ε ≤ ε₀`,
+`E_ε(g_d,V)` is covered by at most `m` closed balls of radius `(ε/ε₀)^{1/m}` and
+`|E_ε(g_d,V)| ≤ C ε^{2d/m}`. -/
+theorem effExceptionalSet_gaussWin_cover_volume {m : ℕ} (hm : 2 ≤ m) :
+    ∃ ε₀ > 0, ∀ d : ℕ, 1 ≤ d → ∃ C > 0, ∀ V : Submodule ℂ (L2 d), FiniteDimensional ℂ V →
+      Module.finrank ℂ V ≤ m → ∀ ε : ℝ, 0 < ε → ε ≤ ε₀ →
+        (∃ s : Finset (Phase d), s.card ≤ m ∧
+          effExceptionalSet (gaussWin d) V ε ⊆ ⋃ x ∈ s, closedBall x ((ε / ε₀) ^ (1 / (m : ℝ)))) ∧
+        volume (effExceptionalSet (gaussWin d) V ε) ≤
+          ENNReal.ofReal (C * ε ^ (2 * d / (m : ℝ))) := by
+  sorry
+
+/-- Theorem 4.3, "for `d = 1` the exponent `2/m` is sharp" (Remark 4.4): some
+`m`-dimensional `V ⊂ L²(ℝ)` has `|E_ε(g_1,V)| ≥ c ε^{2/m}` for all small `ε > 0`. -/
+theorem exists_le_volume_effExceptionalSet_gaussWin {m : ℕ} (hm : 2 ≤ m) :
+    ∃ V : Submodule ℂ (L2 1), FiniteDimensional ℂ V ∧ Module.finrank ℂ V = m ∧
+      ∃ c > 0, ∃ ε₁ > 0, ∀ ε : ℝ, 0 < ε → ε ≤ ε₁ →
+        ENNReal.ofReal (c * ε ^ (2 / (m : ℝ))) ≤ volume (effExceptionalSet (gaussWin 1) V ε) := by
+  sorry
+
+/-- Proposition 5.5: for distinct points `Λ = {λ_1, …, λ_m}` and `V = span{π(λ_j) g_d}`,
+`E(g_d,V) = Λ`, and for every `λ ∈ Λ` the map `z ↦ π(λ + z) g_d` is differentiable at `0` and
+`M_λ` is positive definite. -/
+theorem exceptionalSet_gaborSpan_gaussWin (hd : 1 ≤ d) (Λ : Finset (Phase d)) :
+    exceptionalSet (gaussWin d) (gaborSpan (gaussWin d) Λ) = ↑Λ ∧
+      ∀ w ∈ Λ, DifferentiableAt ℝ (fun z : Phase d => tfShift (w + z) (gaussWin d)) 0 ∧
+        (nondegMatrix (gaussWin d) (gaborSpan (gaussWin d) Λ) w).PosDef := by
+  sorry
+
+end HRT
