@@ -2,9 +2,40 @@
 
 Lean 4 / Mathlib formalization of *Linear Dependence of Time-Frequency Shifts: Counting,
 Stability, and Geometry* (Guan, Okoudjou, Ren), following the frozen-anchor workflow of
-Scott Armstrong's LeanAutoformalizationSkills (lean-orchestrator, lean-statement-audit).
+Scott Armstrong's LeanAutoformalizationSkills (`lean-orchestrator`, `lean-statement-audit`).
 
 - Pinned source: `source/arxiv_version.tex` (hash in `source/SHA256SUMS`).
-- Toolchain: Lean 4.37.1, Mathlib v4.37.1.
-- Status: no anchors frozen yet. `review/Phase1Draft.lean` holds the Phase 1 candidate
-  declarations awaiting author approval; it is not part of the library.
+- Toolchain: Lean 4.37.1, Mathlib v4.37.1. Every Lean file is a module.
+
+## Status (2026-12-19)
+
+| Paper | Lean export | State |
+|---|---|---|
+| π(z) characterization | `HRT.tfShift_apply_ae` | PROVED (sealed) |
+| Prop 3.1 | `HRT.projTF_linearIndependent` | FROZEN_UNPROVED |
+| Thm 3.5 (Theorem A) | `HRT.exceptionalSet_encard_le` | FROZEN_UNPROVED |
+| Cor 3.6 | `HRT.dependentTuples_isClosed_measure_zero` | FROZEN_UNPROVED |
+| Cor 3.8 | `HRT.ceil_sqrt_le_finrank_gaborSpan` | FROZEN_UNPROVED |
+| Prop 3.9 | `HRT.countingFn_superadditive` | FROZEN_UNPROVED |
+
+Cor 3.7 is the same statement as Thm 3.5 (ruling R5, finding E-1).
+
+## Layout
+
+- `HRTLean/Frozen/` — author-approved anchors, one declaration per file. Do not edit; only
+  a theorem's proof body may change, and only to `by exact <provider export>`.
+- `HRTLean/Provider/` — proofs, below the anchors in the import graph.
+- `HRTLean/Infra/` — supporting lemmas.
+- `manifest/frozen-anchors.json` — hashes, source ranges, approvals.
+- `docs/` — rulings and deviations, findings ledger, approvals, audits.
+- `scripts/` — guards from LeanAutoformalizationSkills (CC BY 4.0, see
+  `scripts/THIRD_PARTY_NOTICES.md`) and `compute_abi.py`.
+
+## Checks
+
+```
+lake build
+python3 scripts/check_frozen_anchors.py --root . --manifest manifest/frozen-anchors.json
+python3 scripts/check_lean_modules.py --root .
+python3 scripts/check_duplicate_names.py --root .
+```

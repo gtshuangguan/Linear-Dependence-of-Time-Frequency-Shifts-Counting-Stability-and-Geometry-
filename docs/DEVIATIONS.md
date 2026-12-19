@@ -29,4 +29,4 @@ Author rulings R1–R6 were approved by Shuang Guan in the project thread on
 
 | # | Where | Reading | Status |
 |---|---|---|---|
-| I-1 | §2, inner product convention | Paper's ⟨·,·⟩ is linear in the first slot; Mathlib's `inner` is conjugate-linear in the first slot, so ⟨f, π(w)g⟩ is `inner ℂ (tfShift w g) f` | INTERPRETED |
+| I-1 | §1.3 l.249, inner product convention | The source states ⟨·,·⟩ is linear in the first slot; Mathlib's `inner` is conjugate-linear in the first slot, so ⟨f, π(w)g⟩ is `inner ℂ (tfShift w g) f` | SOURCE CONVENTION (translation only) |
