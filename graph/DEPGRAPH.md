@@ -1,12 +1,12 @@
-# Proof dependency database — HRTLean Phase 1 (Sections 2–3)
+# Proof dependency database — HRTLean Phases 1–2 (Sections 2–4)
 
 GRAPH_VERSION: 4
-ROOTS: prop:indep, thm:count, cor:ae, cor:rank, prop:superadd
+ROOTS: prop:indep, thm:count, cor:ae, cor:rank, prop:superadd, lem:kyfan, thm:gram-projections, prop:localization, prop:hrt-equiv, thm:hrt-volume, prop:counting-covering, cor:quant.dist-sum, cor:quant.in-particular, cor:measure
 CORPUS: source/arxiv_version.tex sha256:365cb4a30e5d1f7148eb60503bce438b2a5b906d9ad3297bbef05c856be2dc18
-CONVENTIONS: inner product linear in the first slot (source L249; Lean `inner` is conjugate-linear in the first slot); Euclidean norm on R^{2d} (R1); d >= 1 (R2); # = encard (R3); dim = finrank (R4); N_{d,f} in ENat (R6)
+CONVENTIONS: inner product linear in the first slot (source L249; Lean `inner` is conjugate-linear in the first slot); Euclidean norm on R^{2d} (R1); d >= 1 (R2); # = encard (R3); dim = finrank (R4); N_{d,f} in ENat (R6); Gram eigenvalues 0-indexed, nonincreasing (R7); R_f in ENNReal, sigma_f in EReal (R8); closed balls, delta-separated means dist >= delta (R9); explicit beta (R10)
 STANDING_ASSUMPTIONS: -
 EXTERNAL_POLICY: cited results are EXTERNAL nodes; each must be proved in Lean (no axioms) before any dependent node is credited
-FROZEN_ANCHORS: prop:indep, thm:count, cor:ae, cor:rank, prop:superadd
+FROZEN_ANCHORS: prop:indep, thm:count, cor:ae, cor:rank, prop:superadd, lem:kyfan, thm:gram-projections, prop:localization, prop:hrt-equiv, thm:hrt-volume, prop:counting-covering, cor:quant.dist-sum, cor:quant.in-particular, cor:measure, sec2.3#gram-eig, sec4#Rf
 FROZEN_MANIFEST: manifest/frozen-anchors.json | sha256:5d693bf092d78535793b107fb9302723dd33bfd685a278a3c9f890dcb4170466
 WRITER: orchestrator-session-01R5qLAp
 GLOBAL_REVIEWER: -
@@ -577,6 +577,726 @@ LEAN_REF: HRT.countingFn_superadditive
 LEAN_NOTE: sealed 2026-12-19 (by exact HRT.Provider.countingFn_superadditive hd f hf); routes PR-6, PR-7: each admissible pair glued far apart (HRT.Provider.exists_glue), dimensions m >= 1 realized by gluing copies of {0}; independent seal audit PASS, docs/audits/2026-12-19-cor38-prop39-seal-audit.md
 NOTE: -
 
+NODE: ext:moyal
+KIND: external
+TITLE: Moyal's identity for the short-time Fourier transform
+STATEMENT_SOURCE: external:Gr01#thm3.2.1
+PROOF_SOURCE: external:Gr01#thm3.2.1
+CONTRACT_ID: src.ext:moyal
+CONTRACT_VERSION: 1
+SOURCE_HYPOTHESES: f1, f2, g1, g2 in L^2(R^d)
+SOURCE_QUANTIFIERS: for all f1, f2, g1, g2
+SOURCE_CONCLUSION: int V_{g1}f1(w) conj V_{g2}f2(w) dw = <f1,f2> conj <g1,g2>
+CONSTANT_SCOPE: none
+FROZEN_FILE: -
+FROZEN_DECL: -
+FROZEN_ANCHOR_ID: -
+FROZEN_ABI_SHA256: -
+DEPS: -
+ROUTES: -
+ROUTE_FOR: -
+TOPOLOGY_STATUS: PROPOSED
+EXTRACTOR: orchestrator-session-01R5qLAp
+REVIEWER: -
+LEAN_STATUS: EXTERNAL
+LEAN_REF: -
+LEAN_NOTE: -
+NOTE: Cited at L311-L313 as [Gr01, Theorem 3.2.1]. Must be proved in Lean (EXTERNAL_POLICY); Mathlib has no STFT, so this needs Plancherel on L^2(R^d).
+
+NODE: eq:fwp
+KIND: display
+TITLE: Fourier-Wigner Plancherel identity int |S X|^2 = ||X||_HS^2
+STATEMENT_SOURCE: source/arxiv_version.tex#eq:fwp@L316-L319
+PROOF_SOURCE: source/arxiv_version.tex#sec2.2-fourier-wigner@L307-L319
+CONTRACT_ID: src.eq:fwp
+CONTRACT_VERSION: 1
+SOURCE_HYPOTHESES: X Hilbert-Schmidt on L^2(R^d)
+SOURCE_QUANTIFIERS: for all X
+SOURCE_CONCLUSION: int |S X(w)|^2 dw = ||X||_HS^2, S X(w) = tr(X pi(w)) for trace-class X
+CONSTANT_SCOPE: none
+FROZEN_FILE: -
+FROZEN_DECL: -
+FROZEN_ANCHOR_ID: -
+FROZEN_ABI_SHA256: -
+DEPS: ext:moyal
+ROUTES: -
+ROUTE_FOR: -
+EDGE: ext:moyal | source/arxiv_version.tex#sec2.2-fourier-wigner@L311-L315 | Moyal on rank-one X_i, extended by sesquilinearity and density
+TOPOLOGY_STATUS: PROPOSED
+EXTRACTOR: orchestrator-session-01R5qLAp
+REVIEWER: -
+LEAN_STATUS: NOT_STARTED
+LEAN_REF: -
+LEAN_NOTE: -
+NOTE: Only finite-rank X = sum_j c_j P_{z_j} is consumed (thm:gram-projections#cAc), where sesquilinearity alone suffices; no density argument is needed downstream.
+
+NODE: lem:chi.3
+KIND: claim
+TITLE: |V_f f(-w)| = |V_f f(w)|
+STATEMENT_SOURCE: source/arxiv_version.tex#lem:chi@L294-L302
+PROOF_SOURCE: external:Gr01#ch3
+CONTRACT_ID: src.lem:chi.3
+CONTRACT_VERSION: 1
+SOURCE_HYPOTHESES: ||f|| = 1
+SOURCE_QUANTIFIERS: for all w
+SOURCE_CONCLUSION: |V_ff(-w)| = |V_ff(w)|
+CONSTANT_SCOPE: none
+FROZEN_FILE: -
+FROZEN_DECL: -
+FROZEN_ANCHOR_ID: -
+FROZEN_ABI_SHA256: -
+DEPS: sec2.1#weyl
+ROUTES: -
+ROUTE_FOR: -
+EDGE: sec2.1#weyl | source/arxiv_version.tex#lem:chi@L299-L299 | pi(-w) is a unimodular multiple of pi(w)^*
+TOPOLOGY_STATUS: PROPOSED
+EXTRACTOR: orchestrator-session-01R5qLAp
+REVIEWER: -
+LEAN_STATUS: NOT_STARTED
+LEAN_REF: -
+LEAN_NOTE: -
+NOTE: Deferred from Phase 1 (scope note S-1); consumed only in Section 4 (prop:localization, L845).
+
+NODE: sec2.3#gram-eig
+KIND: claim
+TITLE: Gram matrix is Hermitian PSD with nonincreasing eigenvalues lambda_1 >= ... >= lambda_N >= 0
+STATEMENT_SOURCE: source/arxiv_version.tex#sec2.3-gram@L322-L323
+PROOF_SOURCE: source/arxiv_version.tex#sec2.3-gram@L322-L323
+CONTRACT_ID: paper.def.gramEigenvalues.characterization
+CONTRACT_VERSION: 1
+SOURCE_HYPOTHESES: v_1..v_N in a complex Hilbert space H
+SOURCE_QUANTIFIERS: for all N, v
+SOURCE_CONCLUSION: G = (<v_j, v_i>) Hermitian PSD; eigenvalues listed nonincreasing and nonnegative
+CONSTANT_SCOPE: none
+FROZEN_FILE: HRTLean/Frozen/GramEigSpec.lean
+FROZEN_DECL: HRT.gramEig_spec
+FROZEN_ANCHOR_ID: gramEig_spec_v1
+FROZEN_ABI_SHA256: c411e3d965402c7ba6beb76ea21f3b608987cc335f43d26628f043a985f15352
+DEPS: -
+ROUTES: -
+ROUTE_FOR: -
+TOPOLOGY_STATUS: PROPOSED
+EXTRACTOR: orchestrator-session-01R5qLAp
+REVIEWER: -
+LEAN_STATUS: PROVED
+LEAN_REF: HRT.gramEig_spec, HRT.gramEig_unique
+LEAN_NOTE: sealed 2026-12-19 at the Phase 2 freeze (by exact HRT.Provider.gramEig_spec v); 0-indexed (R7); the companion anchor gramEig_unique_v1 (sealed) pins the list as the unique antitone root list of the characteristic polynomial
+NOTE: Definition-level characterization of lambda_i(G) (rulings R7, D-7).
+
+NODE: ext:kyfan
+KIND: external
+TITLE: Ky Fan maximum principle
+STATEMENT_SOURCE: external:Fan49#thm1
+PROOF_SOURCE: external:Fan49#thm1
+CONTRACT_ID: src.ext:kyfan
+CONTRACT_VERSION: 1
+SOURCE_HYPOTHESES: S Hermitian PSD on a finite-dimensional space; P orthogonal projection of rank <= m
+SOURCE_QUANTIFIERS: for all S, P
+SOURCE_CONCLUSION: tr(P S P) <= lambda_1(S) + ... + lambda_m(S)
+CONSTANT_SCOPE: none
+FROZEN_FILE: -
+FROZEN_DECL: -
+FROZEN_ANCHOR_ID: -
+FROZEN_ABI_SHA256: -
+DEPS: -
+ROUTES: -
+ROUTE_FOR: -
+TOPOLOGY_STATUS: PROPOSED
+EXTRACTOR: orchestrator-session-01R5qLAp
+REVIEWER: -
+LEAN_STATUS: EXTERNAL
+LEAN_REF: -
+LEAN_NOTE: -
+NOTE: Cited at L337 as [Fan49]. Must be proved in Lean (EXTERNAL_POLICY); Mathlib has no Ky Fan principle.
+
+NODE: lem:kyfan
+KIND: lemma
+TITLE: Lemma 2.2: lambda_{m+1}(G) <= sum_{i>m} lambda_i(G) <= sum_j dist(v_j,V)^2
+STATEMENT_SOURCE: source/arxiv_version.tex#lem:kyfan@L325-L330
+PROOF_SOURCE: source/arxiv_version.tex#lem:kyfan-proof@L332-L342
+CONTRACT_ID: paper.lem:kyfan
+CONTRACT_VERSION: 1
+SOURCE_HYPOTHESES: v_1..v_N in H; 0 <= m <= N-1; dim V <= m
+SOURCE_QUANTIFIERS: H, N, v, m, V
+SOURCE_CONCLUSION: lambda_{m+1}(G) <= sum_{i=m+1}^N lambda_i(G) <= sum_j dist(v_j,V)^2
+CONSTANT_SCOPE: none
+FROZEN_FILE: HRTLean/Frozen/Lemma22.lean
+FROZEN_DECL: HRT.gramEig_le_sum_infDist_sq
+FROZEN_ANCHOR_ID: gramEig_le_sum_infDist_sq_v1
+FROZEN_ABI_SHA256: 78af0ca8534357681058704b03214640a9c12f880a9af1d91838eda91e12f8a7
+DEPS: sec2.3#gram-eig, ext:kyfan
+ROUTES: -
+ROUTE_FOR: -
+EDGE: sec2.3#gram-eig | source/arxiv_version.tex#sec2.3-gram@L323-L323 | eigenvalues of G nonincreasing and nonnegative
+EDGE: ext:kyfan | source/arxiv_version.tex#lem:kyfan-proof@L337-L341 | tr(P_V T T^* P_V) <= sum_{i<=m} lambda_i(G) since rank P_V <= m
+TOPOLOGY_STATUS: PROPOSED
+EXTRACTOR: orchestrator-session-01R5qLAp
+REVIEWER: -
+LEAN_STATUS: NOT_STARTED
+LEAN_REF: -
+LEAN_NOTE: -
+NOTE: -
+
+NODE: thm:gram-projections#cAc
+KIND: step
+TITLE: <Ac,c> = int |V_ff(w)|^2 |sum_j c_j e^{2 pi i omega(z_j,w)}|^2 dw
+STATEMENT_SOURCE: source/arxiv_version.tex#thm:gram-projections-proof@L415-L418
+PROOF_SOURCE: source/arxiv_version.tex#thm:gram-projections-proof@L415-L418
+CONTRACT_ID: src.thm:gram-projections#cAc
+CONTRACT_VERSION: 1
+SOURCE_HYPOTHESES: ||f|| = 1
+SOURCE_QUANTIFIERS: for all z_1..z_N, c in C^N
+SOURCE_CONCLUSION: <Ac,c> = int |V_ff(w)|^2 |sum_j c_j e^{2 pi i omega(z_j,w)}|^2 dw
+CONSTANT_SCOPE: none
+FROZEN_FILE: -
+FROZEN_DECL: -
+FROZEN_ANCHOR_ID: -
+FROZEN_ABI_SHA256: -
+DEPS: prop:indep#trace, eq:fwp
+ROUTES: -
+ROUTE_FOR: -
+EDGE: prop:indep#trace | source/arxiv_version.tex#thm:gram-projections-proof@L415-L415 | S P_z(w) = e^{2 pi i omega(z,w)} conj V_ff(w)
+EDGE: eq:fwp | source/arxiv_version.tex#thm:gram-projections-proof@L415-L417 | <Ac,c> = HS-norm(sum_j c_j P_{z_j})^2 = int abs(S T)^2
+TOPOLOGY_STATUS: PROPOSED
+EXTRACTOR: orchestrator-session-01R5qLAp
+REVIEWER: -
+LEAN_STATUS: NOT_STARTED
+LEAN_REF: -
+LEAN_NOTE: -
+NOTE: Equivalent pointwise form: int |V_ff(w)|^2 e^{2 pi i omega(z,w)} dw = |V_ff(z)|^2 (up to the sign convention of omega), which is Moyal with f1 = g1 = f, f2 = g2 = pi(z)f.
+
+NODE: thm:gram-projections#intphi
+KIND: step
+TITLE: Cutoff phi = prod cos^N on Q: C^{N-1}, derivatives vanish on dQ, int phi >= (2s/(N+1))^{2d}
+STATEMENT_SOURCE: source/arxiv_version.tex#thm:gram-projections-proof@L429-L447
+PROOF_SOURCE: source/arxiv_version.tex#thm:gram-projections-proof@L429-L447
+CONTRACT_ID: src.thm:gram-projections#intphi
+CONTRACT_VERSION: 1
+SOURCE_HYPOTHESES: N >= 2; s > 0
+SOURCE_QUANTIFIERS: none
+SOURCE_CONCLUSION: phi in C^{N-1}(R^{2d}), supp phi in Q, d^alpha phi = 0 on dQ for |alpha| <= N-1, int phi >= (2s/(N+1))^{2d}
+CONSTANT_SCOPE: none
+FROZEN_FILE: -
+FROZEN_DECL: -
+FROZEN_ANCHOR_ID: -
+FROZEN_ABI_SHA256: -
+DEPS: -
+ROUTES: -
+ROUTE_FOR: -
+TOPOLOGY_STATUS: PROPOSED
+EXTRACTOR: orchestrator-session-01R5qLAp
+REVIEWER: -
+LEAN_STATUS: NOT_STARTED
+LEAN_REF: -
+LEAN_NOTE: -
+NOTE: Concavity bound cos(pi t/(2s)) >= 1 - |t|/s on [-s,s] (L439).
+
+NODE: thm:gram-projections#dual
+KIND: step
+TITLE: |c_i| int phi <= ||F||_{L^2(Q)} ||psi_i||_{L^2}
+STATEMENT_SOURCE: source/arxiv_version.tex#eq:dual@L460-L462
+PROOF_SOURCE: source/arxiv_version.tex#thm:gram-projections-proof@L451-L462
+CONTRACT_ID: src.thm:gram-projections#dual
+CONTRACT_VERSION: 1
+SOURCE_HYPOTHESES: nu_1..nu_N distinct; phi as in #intphi
+SOURCE_QUANTIFIERS: for all i
+SOURCE_CONCLUSION: hat psi_i(nu_k) = delta_ik int phi, hence |c_i| int phi = |int_Q F conj psi_i| <= ||F||_{L^2(Q)} ||psi_i||_2
+CONSTANT_SCOPE: none
+FROZEN_FILE: -
+FROZEN_DECL: -
+FROZEN_ANCHOR_ID: -
+FROZEN_ABI_SHA256: -
+DEPS: thm:gram-projections#intphi
+ROUTES: -
+ROUTE_FOR: -
+EDGE: thm:gram-projections#intphi | source/arxiv_version.tex#thm:gram-projections-proof@L455-L455 | derivatives of phi up to order N-1 vanish on dQ, so no boundary terms
+TOPOLOGY_STATUS: PROPOSED
+EXTRACTOR: orchestrator-session-01R5qLAp
+REVIEWER: -
+LEAN_STATUS: NOT_STARTED
+LEAN_REF: -
+LEAN_NOTE: -
+NOTE: -
+
+NODE: thm:gram-projections#psinorm
+KIND: step
+TITLE: ||psi_i||_2^2 <= (2s)^{2d} (1 + dN/(2 r delta))^{2(N-1)}
+STATEMENT_SOURCE: source/arxiv_version.tex#eq:psinorm@L490-L492
+PROOF_SOURCE: source/arxiv_version.tex#thm:gram-projections-proof@L464-L492
+CONTRACT_ID: src.thm:gram-projections#psinorm
+CONTRACT_VERSION: 1
+SOURCE_HYPOTHESES: Z delta-separated; s = r/sqrt(2d)
+SOURCE_QUANTIFIERS: for all i
+SOURCE_CONCLUSION: |psi_i| <= (1 + dN/(2 r delta))^{N-1} on Q and ||psi_i||_2^2 <= (2s)^{2d} (1 + dN/(2 r delta))^{2(N-1)}
+CONSTANT_SCOPE: none
+FROZEN_FILE: -
+FROZEN_DECL: -
+FROZEN_ANCHOR_ID: -
+FROZEN_ABI_SHA256: -
+DEPS: -
+ROUTES: -
+ROUTE_FOR: -
+TOPOLOGY_STATUS: PROPOSED
+EXTRACTOR: orchestrator-session-01R5qLAp
+REVIEWER: -
+LEAN_STATUS: NOT_STARTED
+LEAN_REF: -
+LEAN_NOTE: -
+NOTE: Uses the cosine expansion of phi with nonnegative weights a_q summing to 1 and |xi_q| <= dN/(2r) (L466-L482).
+
+NODE: thm:gram-projections
+KIND: theorem
+TITLE: Theorem 3.3: A = (|<pi(z_i)f, pi(z_j)f>|^2) >= beta I_N with explicit beta
+STATEMENT_SOURCE: source/arxiv_version.tex#thm:gram-projections@L395-L405
+PROOF_SOURCE: source/arxiv_version.tex#thm:gram-projections-proof@L414-L499
+CONTRACT_ID: paper.thm:gram-projections
+CONTRACT_VERSION: 1
+SOURCE_HYPOTHESES: ||f|| = 1; 0 < kappa < 1; r > 0 with |V_ff(w)| >= kappa for |w| <= r; N >= 2; delta > 0; Z delta-separated
+SOURCE_QUANTIFIERS: f, kappa, r, N, delta, Z
+SOURCE_CONCLUSION: beta > 0 and A - beta I_N is PSD, beta as in (eq:beta)
+CONSTANT_SCOPE: none
+FROZEN_FILE: HRTLean/Frozen/Thm33.lean
+FROZEN_DECL: HRT.posSemidef_projGram_sub_gramBeta
+FROZEN_ANCHOR_ID: posSemidef_projGram_sub_gramBeta_v1
+FROZEN_ABI_SHA256: d5dc13873cdd3b470d88d8eeed98c6050a63f971ffa841ded2c193945dfd4a97
+DEPS: thm:gram-projections#cAc, thm:gram-projections#intphi, thm:gram-projections#dual, thm:gram-projections#psinorm
+ROUTES: -
+ROUTE_FOR: -
+EDGE: thm:gram-projections#cAc | source/arxiv_version.tex#eq:cube@L424-L426 | restrict to Q in B(0,r) and use abs(V_ff) >= kappa: <Ac,c> >= kappa^2 norm(F; L^2(Q))^2
+EDGE: thm:gram-projections#intphi | source/arxiv_version.tex#thm:gram-projections-proof@L496-L496 | lower bound int phi >= (2s/(N+1))^{2d}
+EDGE: thm:gram-projections#dual | source/arxiv_version.tex#thm:gram-projections-proof@L494-L496 | pick i with abs(c_i)^2 >= norm(c)^2/N
+EDGE: thm:gram-projections#psinorm | source/arxiv_version.tex#thm:gram-projections-proof@L496-L498 | upper bound on norm(psi_i; L^2)
+TOPOLOGY_STATUS: PROPOSED
+EXTRACTOR: orchestrator-session-01R5qLAp
+REVIEWER: -
+LEAN_STATUS: NOT_STARTED
+LEAN_REF: -
+LEAN_NOTE: -
+NOTE: beta fixed explicitly by (eq:beta) (ruling R10, D-10).
+
+NODE: sec4#Rf
+KIND: claim
+TITLE: Decay radius R_f(t) is finite: {|V_ff| >= t} nonempty and compact
+STATEMENT_SOURCE: source/arxiv_version.tex#sec4-decay-radius@L825-L829
+PROOF_SOURCE: source/arxiv_version.tex#sec4-decay-radius@L829-L829
+CONTRACT_ID: paper.def.R_f.finite
+CONTRACT_VERSION: 1
+SOURCE_HYPOTHESES: ||f|| = 1; 0 < t <= 1
+SOURCE_QUANTIFIERS: for all t
+SOURCE_CONCLUSION: {w : |V_ff(w)| >= t} nonempty and compact, R_f(t) < infinity
+CONSTANT_SCOPE: none
+FROZEN_FILE: HRTLean/Frozen/DecayRadiusLtTop.lean
+FROZEN_DECL: HRT.decayRadius_lt_top
+FROZEN_ANCHOR_ID: decayRadius_lt_top_v1
+FROZEN_ABI_SHA256: 745514db37866bfe6e0a57c2ab166d8c6da4312236858550139537bdc0ecac92
+DEPS: lem:chi.1, lem:chi.4
+ROUTES: -
+ROUTE_FOR: -
+EDGE: lem:chi.1 | source/arxiv_version.tex#sec4-decay-radius@L829-L829 | V_ff(0) = 1 gives nonemptiness
+EDGE: lem:chi.4 | source/arxiv_version.tex#sec4-decay-radius@L829-L829 | C_0 gives compactness of the superlevel set
+TOPOLOGY_STATUS: PROPOSED
+EXTRACTOR: orchestrator-session-01R5qLAp
+REVIEWER: -
+LEAN_STATUS: PROVED
+LEAN_REF: HRT.decayRadius_lt_top
+LEAN_NOTE: sealed 2026-12-19 at the Phase 2 freeze (by exact HRT.Provider.decayRadius_lt_top f hf ht0 ht1); R_f in ENNReal (R8)
+NOTE: -
+
+NODE: prop:localization#proj
+KIND: step
+TITLE: ||P_V pi(z)f||^2 <= ||b||^2 / lambda_min(G), b_k = <pi(z)f, pi(z_k)f>
+STATEMENT_SOURCE: source/arxiv_version.tex#prop:localization-proof@L845-L851
+PROOF_SOURCE: source/arxiv_version.tex#prop:localization-proof@L845-L851
+CONTRACT_ID: src.prop:localization#proj
+CONTRACT_VERSION: 1
+SOURCE_HYPOTHESES: pi(z_1)f..pi(z_m)f linearly independent; V their span
+SOURCE_QUANTIFIERS: for all z
+SOURCE_CONCLUSION: 1 - dist(pi(z)f,V)^2 = ||P_V pi(z)f||^2 = <G^{-1}b,b> <= ||b||^2/lambda_min(G)
+CONSTANT_SCOPE: none
+FROZEN_FILE: -
+FROZEN_DECL: -
+FROZEN_ANCHOR_ID: -
+FROZEN_ABI_SHA256: -
+DEPS: sec2.3#gram-eig
+ROUTES: -
+ROUTE_FOR: -
+EDGE: sec2.3#gram-eig | source/arxiv_version.tex#prop:localization-proof@L850-L850 | lambda_min(G) is the last eigenvalue of the PSD Gram matrix
+TOPOLOGY_STATUS: PROPOSED
+EXTRACTOR: orchestrator-session-01R5qLAp
+REVIEWER: -
+LEAN_STATUS: NOT_STARTED
+LEAN_REF: -
+LEAN_NOTE: -
+NOTE: -
+
+NODE: prop:localization
+KIND: proposition
+TITLE: Proposition 4.1: E_eps(f,V) lies in m balls around Lambda of radius R_f(sqrt((1-eps^2) lambda_min/m))
+STATEMENT_SOURCE: source/arxiv_version.tex#prop:localization@L831-L842
+PROOF_SOURCE: source/arxiv_version.tex#prop:localization-proof@L844-L858
+CONTRACT_ID: paper.prop:localization
+CONTRACT_VERSION: 1
+SOURCE_HYPOTHESES: ||f|| = 1; G(f,Lambda) linearly independent, #Lambda = m; V = span; 0 <= eps < 1
+SOURCE_QUANTIFIERS: Lambda, eps, z_0
+SOURCE_CONCLUSION: (eq:localization-eps) and (eq:localization-exact)
+CONSTANT_SCOPE: none
+FROZEN_FILE: HRTLean/Frozen/Prop41.lean
+FROZEN_DECL: HRT.effExceptionalSet_subset_iUnion_closedEBall
+FROZEN_ANCHOR_ID: effExceptionalSet_subset_iUnion_closedEBall_v1
+FROZEN_ABI_SHA256: f559f3a1a0b492d17078a39044c7209bb141119dfcd55c440e5f6b1ac999a9eb
+DEPS: prop:localization#proj, eq:modulus, lem:chi.3, sec4#Rf
+ROUTES: -
+ROUTE_FOR: -
+EDGE: prop:localization#proj | source/arxiv_version.tex#prop:localization-proof@L847-L851 | P_V pi(z)f bounded by the inner products b
+EDGE: eq:modulus | source/arxiv_version.tex#prop:localization-proof@L845-L845 | abs(b_k) = abs(V_ff(z - z_k))
+EDGE: lem:chi.3 | source/arxiv_version.tex#prop:localization-proof@L845-L845 | orientation of z - z_k
+EDGE: sec4#Rf | source/arxiv_version.tex#prop:localization-proof@L857-L857 | definition and finiteness of R_f
+TOPOLOGY_STATUS: PROPOSED
+EXTRACTOR: orchestrator-session-01R5qLAp
+REVIEWER: -
+LEAN_STATUS: NOT_STARTED
+LEAN_REF: -
+LEAN_NOTE: -
+NOTE: -
+
+NODE: ext:eig-continuity
+KIND: external
+TITLE: Eigenvalues of Hermitian matrices depend continuously on the entries
+STATEMENT_SOURCE: external:Weyl#eigenvalue-perturbation
+PROOF_SOURCE: external:Weyl#eigenvalue-perturbation
+CONTRACT_ID: src.ext:eig-continuity
+CONTRACT_VERSION: 1
+SOURCE_HYPOTHESES: A_k -> A Hermitian n x n
+SOURCE_QUANTIFIERS: for all j
+SOURCE_CONCLUSION: lambda_j(A_k) -> lambda_j(A)
+CONSTANT_SCOPE: none
+FROZEN_FILE: -
+FROZEN_DECL: -
+FROZEN_ANCHOR_ID: -
+FROZEN_ABI_SHA256: -
+DEPS: -
+ROUTES: -
+ROUTE_FOR: -
+TOPOLOGY_STATUS: PROPOSED
+EXTRACTOR: orchestrator-session-01R5qLAp
+REVIEWER: -
+LEAN_STATUS: EXTERNAL
+LEAN_REF: -
+LEAN_NOTE: -
+NOTE: Used without citation at L996 ('eigenvalues depend continuously on the matrix entries'); Weyl's inequality |lambda_j(A) - lambda_j(B)| <= ||A - B||. Must be proved in Lean.
+
+NODE: lem:blocks
+KIND: lemma
+TITLE: Lemma 4.5: Gram matrices of delta-separated configurations converge to block-diagonal limits
+STATEMENT_SOURCE: source/arxiv_version.tex#lem:blocks@L975-L981
+PROOF_SOURCE: source/arxiv_version.tex#lem:blocks-proof@L983-L997
+CONTRACT_ID: src.lem:blocks
+CONTRACT_VERSION: 1
+SOURCE_HYPOTHESES: n >= 1; delta > 0; Z^{(k)} delta-separated, #Z^{(k)} = n
+SOURCE_QUANTIFIERS: sequences Z^{(k)}
+SOURCE_CONCLUSION: after a subsequence, D_k^* G_f(Z^{(k)}) D_k -> diag(G_f(U_1),...,G_f(U_h)) with U_l delta-separated; lambda_j converges
+CONSTANT_SCOPE: none
+FROZEN_FILE: -
+FROZEN_DECL: -
+FROZEN_ANCHOR_ID: -
+FROZEN_ABI_SHA256: -
+DEPS: sec2.1#weyl, ext:strong-continuity, eq:modulus, lem:chi.4, ext:eig-continuity
+ROUTES: -
+ROUTE_FOR: -
+EDGE: sec2.1#weyl | source/arxiv_version.tex#lem:blocks-proof@L992-L992 | pi(z_{i_l})^* pi(z_i) is a unimodular multiple of pi(u_i)
+EDGE: ext:strong-continuity | source/arxiv_version.tex#lem:blocks-proof@L992-L992 | in-class Gram entries converge
+EDGE: eq:modulus | source/arxiv_version.tex#lem:blocks-proof@L994-L994 | cross-class modulus abs(V_ff(z_j - z_i))
+EDGE: lem:chi.4 | source/arxiv_version.tex#lem:blocks-proof@L994-L994 | cross-class entries tend to 0
+EDGE: ext:eig-continuity | source/arxiv_version.tex#lem:blocks-proof@L996-L996 | eigenvalue convergence
+TOPOLOGY_STATUS: PROPOSED
+EXTRACTOR: orchestrator-session-01R5qLAp
+REVIEWER: -
+LEAN_STATUS: NOT_STARTED
+LEAN_REF: -
+LEAN_NOTE: -
+NOTE: Not frozen (ruling R12); proved as an internal helper.
+
+NODE: sec4#packing
+KIND: step
+TITLE: Maximal delta-separated subsets: at most k points cover by k closed delta-balls
+STATEMENT_SOURCE: source/arxiv_version.tex#prop:hrt-equiv-proof@L1021-L1021
+PROOF_SOURCE: source/arxiv_version.tex#prop:hrt-equiv-proof@L1021-L1021
+CONTRACT_ID: src.sec4#packing
+CONTRACT_VERSION: 1
+SOURCE_HYPOTHESES: S in R^{2d}; S contains no k+1 delta-separated points
+SOURCE_QUANTIFIERS: for all S, k, delta
+SOURCE_CONCLUSION: S is covered by at most k closed balls of radius delta centered in S
+CONSTANT_SCOPE: none
+FROZEN_FILE: -
+FROZEN_DECL: -
+FROZEN_ANCHOR_ID: -
+FROZEN_ABI_SHA256: -
+DEPS: -
+ROUTES: -
+ROUTE_FOR: -
+TOPOLOGY_STATUS: PROPOSED
+EXTRACTOR: orchestrator-session-01R5qLAp
+REVIEWER: -
+LEAN_STATUS: NOT_STARTED
+LEAN_REF: -
+LEAN_NOTE: -
+NOTE: Same step at L957 (cor:gauss-measure-proof) and L1161 (cor:measure-proof). delta-separated means pairwise dist >= delta (R9).
+
+NODE: sec4#ballvol
+KIND: step
+TITLE: |union of k balls of radius delta| <= k omega_{2d} delta^{2d}
+STATEMENT_SOURCE: source/arxiv_version.tex#cor:measure-proof@L1161-L1164
+PROOF_SOURCE: source/arxiv_version.tex#cor:measure-proof@L1161-L1164
+CONTRACT_ID: src.sec4#ballvol
+CONTRACT_VERSION: 1
+SOURCE_HYPOTHESES: k balls in R^{2d} of radius delta
+SOURCE_QUANTIFIERS: for all k, delta
+SOURCE_CONCLUSION: Lebesgue measure of the union <= k omega_{2d} delta^{2d}
+CONSTANT_SCOPE: none
+FROZEN_FILE: -
+FROZEN_DECL: -
+FROZEN_ANCHOR_ID: -
+FROZEN_ABI_SHA256: -
+DEPS: -
+ROUTES: -
+ROUTE_FOR: -
+TOPOLOGY_STATUS: PROPOSED
+EXTRACTOR: orchestrator-session-01R5qLAp
+REVIEWER: -
+LEAN_STATUS: NOT_STARTED
+LEAN_REF: -
+LEAN_NOTE: -
+NOTE: Euclidean ball volume on the phase space (Euclidean norm, ruling R1).
+
+NODE: prop:hrt-equiv
+KIND: proposition
+TITLE: Proposition 4.6: (m+1)-independence <=> sigma_f(m,delta) > 0 <=> uniform m-ball covering of E_eps
+STATEMENT_SOURCE: source/arxiv_version.tex#prop:hrt-equiv@L1004-L1011
+PROOF_SOURCE: source/arxiv_version.tex#prop:hrt-equiv-proof@L1014-L1024
+CONTRACT_ID: paper.prop:hrt-equiv
+CONTRACT_VERSION: 1
+SOURCE_HYPOTHESES: ||f|| = 1; m >= 1
+SOURCE_QUANTIFIERS: f, m
+SOURCE_CONCLUSION: TFAE of (1), (2), (3)
+CONSTANT_SCOPE: none
+FROZEN_FILE: HRTLean/Frozen/Prop46.lean
+FROZEN_DECL: HRT.tfae_linearIndependent_sigmaSep_cover
+FROZEN_ANCHOR_ID: tfae_linearIndependent_sigmaSep_cover_v1
+FROZEN_ABI_SHA256: 29d94e3ddbd0a9654f8c8dc5929a76a407aa294ae93029d4e2945ed543cfed4b
+DEPS: lem:blocks, lem:kyfan, sec4#packing
+ROUTES: -
+ROUTE_FOR: -
+EDGE: lem:blocks | source/arxiv_version.tex#prop:hrt-equiv-proof@L1015-L1015 | (1)=>(2): limit block matrix has a singular block
+EDGE: lem:kyfan | source/arxiv_version.tex#prop:hrt-equiv-proof@L1017-L1020 | (2)=>(3): sigma <= lambda_{m+1} <= sum dist^2
+EDGE: sec4#packing | source/arxiv_version.tex#prop:hrt-equiv-proof@L1021-L1021 | (2)=>(3): maximal separated subset gives the cover
+TOPOLOGY_STATUS: PROPOSED
+EXTRACTOR: orchestrator-session-01R5qLAp
+REVIEWER: -
+LEAN_STATUS: NOT_STARTED
+LEAN_REF: -
+LEAN_NOTE: -
+NOTE: -
+
+NODE: thm:hrt-volume
+KIND: theorem
+TITLE: Theorem 4.7: sigma_f(m,delta) >= c delta^{2q} gives m-ball covers of radius (eps/eps_0)^{1/q} and |E_eps| <= C eps^{2d/q}
+STATEMENT_SOURCE: source/arxiv_version.tex#thm:hrt-volume@L1028-L1037
+PROOF_SOURCE: source/arxiv_version.tex#thm:hrt-volume-proof@L1039-L1041
+CONTRACT_ID: paper.thm:hrt-volume
+CONTRACT_VERSION: 1
+SOURCE_HYPOTHESES: m >= 1; c, q > 0; sigma_f(m,delta) >= c delta^{2q} on (0,1]; dim V <= m
+SOURCE_QUANTIFIERS: m, c, q, f, V, eps
+SOURCE_CONCLUSION: covering by <= m balls of radius (eps/eps_0)^{1/q}; |E_eps(f,V)| <= C eps^{2d/q}
+CONSTANT_SCOPE: none
+FROZEN_FILE: HRTLean/Frozen/Thm47.lean
+FROZEN_DECL: HRT.effExceptionalSet_cover_volume_of_sigmaSep
+FROZEN_ANCHOR_ID: effExceptionalSet_cover_volume_of_sigmaSep_v1
+FROZEN_ABI_SHA256: 5df23209e3f70ee12871f5c15d85afc031d1482fb5466b0b53c8a819a00f74d7
+DEPS: lem:kyfan, sec4#packing, sec4#ballvol
+ROUTES: -
+ROUTE_FOR: -
+EDGE: lem:kyfan | source/arxiv_version.tex#cor:gauss-measure-proof@L955-L955 | lambda_{m+1} <= sum dist^2 <= (m+1) eps^2
+EDGE: sec4#packing | source/arxiv_version.tex#cor:gauss-measure-proof@L957-L957 | maximal separated subset has <= m points
+EDGE: sec4#ballvol | source/arxiv_version.tex#cor:gauss-measure-proof@L957-L957 | volume of m balls
+TOPOLOGY_STATUS: PROPOSED
+EXTRACTOR: orchestrator-session-01R5qLAp
+REVIEWER: -
+LEAN_STATUS: NOT_STARTED
+LEAN_REF: -
+LEAN_NOTE: -
+NOTE: Proof is 'verbatim' that of cor:gauss-measure (L952-L958) with eps_0 = (c/(2(m+1)))^{1/2}; constants quantified as in ruling R11.
+
+NODE: prop:counting-covering
+KIND: proposition
+TITLE: Proposition 4.8: N_{d,f}(m) is the least K with uniform K-ball covers of E_eps
+STATEMENT_SOURCE: source/arxiv_version.tex#prop:counting-covering@L1047-L1049
+PROOF_SOURCE: source/arxiv_version.tex#prop:counting-covering-proof@L1051-L1103
+CONTRACT_ID: paper.prop:counting-covering
+CONTRACT_VERSION: 1
+SOURCE_HYPOTHESES: ||f|| = 1; m >= 1
+SOURCE_QUANTIFIERS: f, m
+SOURCE_CONCLUSION: N_{d,f}(m) = min{K >= 1 : for all delta exists eps, all V with dim <= m, E_eps covered by K delta-balls}
+CONSTANT_SCOPE: none
+FROZEN_FILE: HRTLean/Frozen/Prop48.lean
+FROZEN_DECL: HRT.countingFn_eq_least_cover
+FROZEN_ANCHOR_ID: countingFn_eq_least_cover_v1
+FROZEN_ABI_SHA256: 90248d767b05a86031cf28c2857b76e3dddb0558938d3bcf421a8afebeb37e84
+DEPS: lem:kyfan, lem:blocks, prop:superadd, sec3#N1, thm:count, sec4#packing
+ROUTES: -
+ROUTE_FOR: -
+EDGE: lem:kyfan | source/arxiv_version.tex#prop:counting-covering-proof@L1059-L1063 | lambda_{m+1} <= (K+1) eps_k^2 -> 0
+EDGE: lem:blocks | source/arxiv_version.tex#prop:counting-covering-proof@L1067-L1075 | block-diagonal limit with rank <= m
+EDGE: prop:superadd | source/arxiv_version.tex#prop:counting-covering-proof@L1089-L1094 | superadditivity of N_{d,f}
+EDGE: sec3#N1 | source/arxiv_version.tex#prop:counting-covering-proof@L1089-L1089 | monotonicity of N_{d,f}, from superadditivity and N(1) >= 1
+EDGE: thm:count | source/arxiv_version.tex#prop:counting-covering-proof@L1098-L1100 | N_{d,f}(m) finite, so attained by some V
+EDGE: sec4#packing | source/arxiv_version.tex#prop:counting-covering-proof@L1052-L1055 | non-coverable E_eps contains K+1 delta-separated points
+TOPOLOGY_STATUS: PROPOSED
+EXTRACTOR: orchestrator-session-01R5qLAp
+REVIEWER: -
+LEAN_STATUS: NOT_STARTED
+LEAN_REF: -
+LEAN_NOTE: -
+NOTE: -
+
+NODE: cor:quant#hs
+KIND: step
+TITLE: dist_HS(P_z, End(V))^2 <= 2 dist(pi(z)f, V)^2 and <P_{z_j}, P_{z_i}>_HS = a_ij
+STATEMENT_SOURCE: source/arxiv_version.tex#cor:quant-proof@L1119-L1123
+PROOF_SOURCE: source/arxiv_version.tex#cor:quant-proof@L1119-L1123
+CONTRACT_ID: src.cor:quant#hs
+CONTRACT_VERSION: 1
+SOURCE_HYPOTHESES: ||f|| = 1; V a subspace with dim <= m
+SOURCE_QUANTIFIERS: for all z
+SOURCE_CONCLUSION: ||P_z - P_V P_z P_V||_HS^2 = 1 - ||P_V pi(z)f||^4 <= 2 dist(pi(z)f,V)^2; dim End(V) <= m^2
+CONSTANT_SCOPE: none
+FROZEN_FILE: -
+FROZEN_DECL: -
+FROZEN_ANCHOR_ID: -
+FROZEN_ABI_SHA256: -
+DEPS: -
+ROUTES: -
+ROUTE_FOR: -
+TOPOLOGY_STATUS: PROPOSED
+EXTRACTOR: orchestrator-session-01R5qLAp
+REVIEWER: -
+LEAN_STATUS: NOT_STARTED
+LEAN_REF: -
+LEAN_NOTE: -
+NOTE: The HS model of the source is replaced in Lean by any finite-dimensional Hilbert space carrying the rank-one operators with HS inner product (route to be recorded when proved).
+
+NODE: cor:quant.dist-sum
+KIND: corollary
+TITLE: Corollary 4.9 (4.3): sum_i dist(pi(z_i)f,V)^2 >= (N - m^2) beta / 2
+STATEMENT_SOURCE: source/arxiv_version.tex#cor:quant@L1110-L1114
+PROOF_SOURCE: source/arxiv_version.tex#cor:quant-proof@L1118-L1127
+CONTRACT_ID: paper.cor:quant.dist-sum
+CONTRACT_VERSION: 1
+SOURCE_HYPOTHESES: f, kappa, r as in Thm 3.3; N >= 2; delta > 0; Z delta-separated; dim V <= m; m^2 < N
+SOURCE_QUANTIFIERS: f, kappa, r, N, delta, Z, V, m
+SOURCE_CONCLUSION: sum_i dist(pi(z_i)f,V)^2 >= (N - m^2) beta(d,N,r,kappa,delta)/2
+CONSTANT_SCOPE: none
+FROZEN_FILE: HRTLean/Frozen/Cor49Ineq.lean
+FROZEN_DECL: HRT.sum_infDist_sq_ge_gramBeta
+FROZEN_ANCHOR_ID: sum_infDist_sq_ge_gramBeta_v1
+FROZEN_ABI_SHA256: 857e969f41a9e6567e1cdd48e3e09e667bd9af60bdffa41073badc85f6ab1c8c
+DEPS: thm:gram-projections, lem:kyfan, cor:quant#hs
+ROUTES: -
+ROUTE_FOR: -
+EDGE: thm:gram-projections | source/arxiv_version.tex#cor:quant-proof@L1119-L1119 | A >= beta I_N, so lambda_i(A) >= beta
+EDGE: lem:kyfan | source/arxiv_version.tex#cor:quant-proof@L1124-L1125 | Ky Fan in the HS space with subspace End(V) of dim <= m^2
+EDGE: cor:quant#hs | source/arxiv_version.tex#cor:quant-proof@L1121-L1123 | per-shift HS distance bound
+TOPOLOGY_STATUS: PROPOSED
+EXTRACTOR: orchestrator-session-01R5qLAp
+REVIEWER: -
+LEAN_STATUS: NOT_STARTED
+LEAN_REF: -
+LEAN_NOTE: -
+NOTE: -
+
+NODE: cor:quant.in-particular
+KIND: corollary
+TITLE: Corollary 4.9 (second part): delta-separated subsets of E_eps have at most m^2 points
+STATEMENT_SOURCE: source/arxiv_version.tex#cor:quant@L1115-L1115
+PROOF_SOURCE: source/arxiv_version.tex#cor:quant-proof@L1129-L1129
+CONTRACT_ID: paper.cor:quant.in-particular
+CONTRACT_VERSION: 1
+SOURCE_HYPOTHESES: f, kappa, r as in Thm 3.3; m >= 1; delta > 0; N = m^2 + 1
+SOURCE_QUANTIFIERS: m, kappa, r, delta; then f, V, S
+SOURCE_CONCLUSION: exists eps = eps(d,N,r,kappa,delta) > 0: every delta-separated subset of E_eps(f,V) has <= m^2 points
+CONSTANT_SCOPE: none
+FROZEN_FILE: HRTLean/Frozen/Cor49Card.lean
+FROZEN_DECL: HRT.card_le_of_separated_subset_effExceptionalSet
+FROZEN_ANCHOR_ID: card_le_of_separated_subset_effExceptionalSet_v1
+FROZEN_ABI_SHA256: c392462aab97daf7fac1280bded439cea5f15e307e07f1390fbe2477df204e8a
+DEPS: cor:quant.dist-sum, thm:gram-projections
+ROUTES: -
+ROUTE_FOR: -
+EDGE: cor:quant.dist-sum | source/arxiv_version.tex#cor:quant-proof@L1129-L1129 | dist-sum with N = m^2 + 1 contradicts N eps^2 = beta/4
+EDGE: thm:gram-projections | source/arxiv_version.tex#cor:quant-proof@L1129-L1129 | beta > 0, so eps = sqrt(beta/(4N)) > 0
+TOPOLOGY_STATUS: PROPOSED
+EXTRACTOR: orchestrator-session-01R5qLAp
+REVIEWER: -
+LEAN_STATUS: NOT_STARTED
+LEAN_REF: -
+LEAN_NOTE: -
+NOTE: Split from cor:quant by ruling R12 (INDEPENDENT_BY_AUTHOR); eps uniform in f and V.
+
+NODE: cor:measure#beta
+KIND: step
+TITLE: beta(delta) >= beta(1) delta^{2 m^2} for 0 < delta <= 1 (N = m^2 + 1)
+STATEMENT_SOURCE: source/arxiv_version.tex#cor:measure-proof@L1142-L1145
+PROOF_SOURCE: source/arxiv_version.tex#cor:measure-proof@L1142-L1145
+CONTRACT_ID: src.cor:measure#beta
+CONTRACT_VERSION: 1
+SOURCE_HYPOTHESES: N = m^2 + 1; r, kappa > 0
+SOURCE_QUANTIFIERS: for all delta in (0,1]
+SOURCE_CONCLUSION: beta(d,N,r,kappa,delta) >= beta(d,N,r,kappa,1) delta^{2 m^2}
+CONSTANT_SCOPE: none
+FROZEN_FILE: -
+FROZEN_DECL: -
+FROZEN_ANCHOR_ID: -
+FROZEN_ABI_SHA256: -
+DEPS: -
+ROUTES: -
+ROUTE_FOR: -
+TOPOLOGY_STATUS: PROPOSED
+EXTRACTOR: orchestrator-session-01R5qLAp
+REVIEWER: -
+LEAN_STATUS: NOT_STARTED
+LEAN_REF: -
+LEAN_NOTE: -
+NOTE: -
+
+NODE: cor:measure
+KIND: theorem
+TITLE: Theorem 4.10 (Theorem B): E_eps(f,V) covered by m^2 balls of radius (eps/eps_0)^{1/m^2}; |E_eps| <= C eps^{2d/m^2}
+STATEMENT_SOURCE: source/arxiv_version.tex#cor:measure@L1134-L1139
+PROOF_SOURCE: source/arxiv_version.tex#cor:measure-proof@L1141-L1164
+CONTRACT_ID: paper.cor:measure
+CONTRACT_VERSION: 1
+SOURCE_HYPOTHESES: kappa, r as in (eq:radius); dim V <= m; m >= 2
+SOURCE_QUANTIFIERS: d, m, r, kappa; then f, V, eps
+SOURCE_CONCLUSION: covering by <= m^2 balls of radius (eps/eps_0)^{1/m^2}; |E_eps(f,V)| <= C eps^{2d/m^2}
+CONSTANT_SCOPE: none
+FROZEN_FILE: HRTLean/Frozen/Thm410.lean
+FROZEN_DECL: HRT.effExceptionalSet_cover_volume
+FROZEN_ANCHOR_ID: effExceptionalSet_cover_volume_v1
+FROZEN_ABI_SHA256: d8553681227ad5cb17025e01a656bd95a0433a3a3fa11960861321f27cc4a9b1
+DEPS: cor:quant.dist-sum, cor:measure#beta, sec4#packing, sec4#ballvol
+ROUTES: -
+ROUTE_FOR: -
+EDGE: cor:quant.dist-sum | source/arxiv_version.tex#cor:measure-proof@L1155-L1157 | sum dist^2 >= beta(delta)/2
+EDGE: cor:measure#beta | source/arxiv_version.tex#cor:measure-proof@L1146-L1148 | beta(delta) >= 4 N eps^2 for delta = (eps/eps_0)^{1/m^2}
+EDGE: sec4#packing | source/arxiv_version.tex#cor:measure-proof@L1161-L1161 | maximal separated subset has <= m^2 points
+EDGE: sec4#ballvol | source/arxiv_version.tex#cor:measure-proof@L1161-L1164 | volume of m^2 balls
+TOPOLOGY_STATUS: PROPOSED
+EXTRACTOR: orchestrator-session-01R5qLAp
+REVIEWER: -
+LEAN_STATUS: NOT_STARTED
+LEAN_REF: -
+LEAN_NOTE: -
+NOTE: Theorem B (L179-L184) is this statement at kappa = 1/2 (ruling R12); not a separate anchor.
+
 ## Append-only structural amendments
 
 <!-- BEGIN PROOF DEPGRAPH GENERATED -->
@@ -584,16 +1304,16 @@ Regenerated by `proof_depgraph.py`; do not hand-edit.
 
 ### Dashboard
 
-* Total nodes: **20**
-* Frozen anchors: **5**
-* Versioned statement contracts: **20**
-* Total edges: **40**
-* Root-closure nodes: **20**
-* Dependency leaves in root closure: **5**
+* Total nodes: **46**
+* Frozen anchors: **16**
+* Versioned statement contracts: **46**
+* Total edges: **84**
+* Root-closure nodes: **46**
+* Dependency leaves in root closure: **15**
 * Assumption boundary leaves: **0**
-* External boundary leaves: **2**
+* External boundary leaves: **5**
 * Alternative routes: **0**
-* Topology review queue: **20**
+* Topology review queue: **46**
 * Explicit source gaps: **0**
 
 ### Roots
@@ -603,37 +1323,82 @@ Regenerated by `proof_depgraph.py`; do not hand-edit.
 * `cor:ae` [PROPOSED; frozen] — contract `paper.cor:ae@1`
 * `cor:rank` [PROPOSED; frozen] — contract `paper.cor:rank@1`
 * `prop:superadd` [PROPOSED; frozen] — contract `paper.prop:superadd@1`
+* `lem:kyfan` [PROPOSED; frozen] — contract `paper.lem:kyfan@1`
+* `thm:gram-projections` [PROPOSED; frozen] — contract `paper.thm:gram-projections@1`
+* `prop:localization` [PROPOSED; frozen] — contract `paper.prop:localization@1`
+* `prop:hrt-equiv` [PROPOSED; frozen] — contract `paper.prop:hrt-equiv@1`
+* `thm:hrt-volume` [PROPOSED; frozen] — contract `paper.thm:hrt-volume@1`
+* `prop:counting-covering` [PROPOSED; frozen] — contract `paper.prop:counting-covering@1`
+* `cor:quant.dist-sum` [PROPOSED; frozen] — contract `paper.cor:quant.dist-sum@1`
+* `cor:quant.in-particular` [PROPOSED; frozen] — contract `paper.cor:quant.in-particular@1`
+* `cor:measure` [PROPOSED; frozen] — contract `paper.cor:measure@1`
 
 ### Topology review queue
 
 * `cor:ae` [PROPOSED] — D_N(f) is closed and null
+* `cor:measure` [PROPOSED] — Theorem 4.10 (Theorem B): E_eps(f,V) covered by m^2 balls of radius (eps/eps_0)^{1/m^2}; |E_eps| <= C eps^{2d/m^2}
+* `cor:measure#beta` [PROPOSED] — beta(delta) >= beta(1) delta^{2 m^2} for 0 < delta <= 1 (N = m^2 + 1)
+* `cor:quant#hs` [PROPOSED] — dist_HS(P_z, End(V))^2 <= 2 dist(pi(z)f, V)^2 and <P_{z_j}, P_{z_i}>_HS = a_ij
+* `cor:quant.dist-sum` [PROPOSED] — Corollary 4.9 (4.3): sum_i dist(pi(z_i)f,V)^2 >= (N - m^2) beta / 2
+* `cor:quant.in-particular` [PROPOSED] — Corollary 4.9 (second part): delta-separated subsets of E_eps have at most m^2 points
 * `cor:rank` [PROPOSED] — dim span G(f,Lambda) >= ceil(sqrt(N+1))
+* `eq:fwp` [PROPOSED] — Fourier-Wigner Plancherel identity int |S X|^2 = ||X||_HS^2
 * `eq:modulus` [PROPOSED] — |<pi(z)f, pi(w)f>| = |V_f f(w - z)|
+* `ext:eig-continuity` [PROPOSED] — Eigenvalues of Hermitian matrices depend continuously on the entries
+* `ext:kyfan` [PROPOSED] — Ky Fan maximum principle
+* `ext:moyal` [PROPOSED] — Moyal's identity for the short-time Fourier transform
 * `ext:reciprocal-exppoly` [PROPOSED] — Reciprocal exponential polynomials are monomials
 * `ext:strong-continuity` [PROPOSED] — Strong continuity of z -> pi(z)f in L^2
+* `lem:blocks` [PROPOSED] — Lemma 4.5: Gram matrices of delta-separated configurations converge to block-diagonal limits
 * `lem:chi.1` [PROPOSED] — V_f f(0) = 1
 * `lem:chi.2` [PROPOSED] — |V_f f(w)| <= 1 with equality iff w = 0
+* `lem:chi.3` [PROPOSED] — |V_f f(-w)| = |V_f f(w)|
 * `lem:chi.4` [PROPOSED] — V_g f in C_0(R^{2d})
+* `lem:kyfan` [PROPOSED] — Lemma 2.2: lambda_{m+1}(G) <= sum_{i>m} lambda_i(G) <= sum_j dist(v_j,V)^2
+* `prop:counting-covering` [PROPOSED] — Proposition 4.8: N_{d,f}(m) is the least K with uniform K-ball covers of E_eps
+* `prop:hrt-equiv` [PROPOSED] — Proposition 4.6: (m+1)-independence <=> sigma_f(m,delta) > 0 <=> uniform m-ball covering of E_eps
 * `prop:indep` [PROPOSED] — Rank-one projections onto distinct shifts are linearly independent
 * `prop:indep#expsum` [PROPOSED] — Exponential sums with distinct frequencies vanishing near 0 have zero coefficients
 * `prop:indep#trace` [PROPOSED] — tr(P_z pi(w)) = e^{2 pi i omega(z,w)} conj V_ff(w)
+* `prop:localization` [PROPOSED] — Proposition 4.1: E_eps(f,V) lies in m balls around Lambda of radius R_f(sqrt((1-eps^2) lambda_min/m))
+* `prop:localization#proj` [PROPOSED] — ||P_V pi(z)f||^2 <= ||b||^2 / lambda_min(G), b_k = <pi(z)f, pi(z_k)f>
 * `prop:superadd` [PROPOSED] — Superadditivity of N_{d,f}
 * `prop:superadd#decay` [PROPOSED] — |<u, pi(z)v>| -> 0 as |z| -> infinity
 * `sec2.1#weyl` [PROPOSED] — Composition law of time-frequency shifts
+* `sec2.3#gram-eig` [PROPOSED] — Gram matrix is Hermitian PSD with nonincreasing eigenvalues lambda_1 >= ... >= lambda_N >= 0
 * `sec3#N1` [PROPOSED] — N_{d,f}(1) = 1 and N_{d,f}(m) >= m
+* `sec4#Rf` [PROPOSED] — Decay radius R_f(t) is finite: {|V_ff| >= t} nonempty and compact
+* `sec4#ballvol` [PROPOSED] — |union of k balls of radius delta| <= k omega_{2d} delta^{2d}
+* `sec4#packing` [PROPOSED] — Maximal delta-separated subsets: at most k points cover by k closed delta-balls
 * `thm:count` [PROPOSED] — Theorem A: #E(f,V) <= m^2 - 1
 * `thm:count#analytic` [PROPOSED] — p(w)q(w+z') = 1 for all w
 * `thm:count#le-msq` [PROPOSED] — #E(f,V) <= m^2 via End(V)
 * `thm:count#pq` [PROPOSED] — V_ff(w+z') = p(w)V_ff(w) and V_ff(w-z') = q(w)V_ff(w)
 * `thm:count#translate` [PROPOSED] — E(f, pi(z)V) = z + E(f,V)
+* `thm:gram-projections` [PROPOSED] — Theorem 3.3: A = (|<pi(z_i)f, pi(z_j)f>|^2) >= beta I_N with explicit beta
+* `thm:gram-projections#cAc` [PROPOSED] — <Ac,c> = int |V_ff(w)|^2 |sum_j c_j e^{2 pi i omega(z_j,w)}|^2 dw
+* `thm:gram-projections#dual` [PROPOSED] — |c_i| int phi <= ||F||_{L^2(Q)} ||psi_i||_{L^2}
+* `thm:gram-projections#intphi` [PROPOSED] — Cutoff phi = prod cos^N on Q: C^{N-1}, derivatives vanish on dQ, int phi >= (2s/(N+1))^{2d}
+* `thm:gram-projections#psinorm` [PROPOSED] — ||psi_i||_2^2 <= (2s)^{2d} (1 + dN/(2 r delta))^{2(N-1)}
+* `thm:hrt-volume` [PROPOSED] — Theorem 4.7: sigma_f(m,delta) >= c delta^{2q} gives m-ball covers of radius (eps/eps_0)^{1/q} and |E_eps| <= C eps^{2d/q}
 
 ### Dependency leaves in root closure
 
+* `cor:measure#beta` [PROPOSED] — beta(delta) >= beta(1) delta^{2 m^2} for 0 < delta <= 1 (N = m^2 + 1)
+* `cor:quant#hs` [PROPOSED] — dist_HS(P_z, End(V))^2 <= 2 dist(pi(z)f, V)^2 and <P_{z_j}, P_{z_i}>_HS = a_ij
+* `ext:eig-continuity` [PROPOSED] — Eigenvalues of Hermitian matrices depend continuously on the entries
+* `ext:kyfan` [PROPOSED] — Ky Fan maximum principle
+* `ext:moyal` [PROPOSED] — Moyal's identity for the short-time Fourier transform
 * `ext:reciprocal-exppoly` [PROPOSED] — Reciprocal exponential polynomials are monomials
 * `ext:strong-continuity` [PROPOSED] — Strong continuity of z -> pi(z)f in L^2
 * `lem:chi.1` [PROPOSED] — V_f f(0) = 1
 * `prop:indep#expsum` [PROPOSED] — Exponential sums with distinct frequencies vanishing near 0 have zero coefficients
 * `sec2.1#weyl` [PROPOSED] — Composition law of time-frequency shifts
+* `sec2.3#gram-eig` [PROPOSED] — Gram matrix is Hermitian PSD with nonincreasing eigenvalues lambda_1 >= ... >= lambda_N >= 0
+* `sec4#ballvol` [PROPOSED] — |union of k balls of radius delta| <= k omega_{2d} delta^{2d}
+* `sec4#packing` [PROPOSED] — Maximal delta-separated subsets: at most k points cover by k closed delta-balls
+* `thm:gram-projections#intphi` [PROPOSED] — Cutoff phi = prod cos^N on Q: C^{N-1}, derivatives vanish on dQ, int phi >= (2s/(N+1))^{2d}
+* `thm:gram-projections#psinorm` [PROPOSED] — ||psi_i||_2^2 <= (2s)^{2d} (1 + dN/(2 r delta))^{2(N-1)}
 
 ### Assumption boundary leaves
 
@@ -641,31 +1406,60 @@ Regenerated by `proof_depgraph.py`; do not hand-edit.
 
 ### External boundary leaves
 
+* `ext:eig-continuity` [PROPOSED] — Eigenvalues of Hermitian matrices depend continuously on the entries
+* `ext:kyfan` [PROPOSED] — Ky Fan maximum principle
+* `ext:moyal` [PROPOSED] — Moyal's identity for the short-time Fourier transform
 * `ext:reciprocal-exppoly` [PROPOSED] — Reciprocal exponential polynomials are monomials
 * `ext:strong-continuity` [PROPOSED] — Strong continuity of z -> pi(z)f in L^2
 
 ### Uncovered graph nodes
 
 * `cor:ae` [PROPOSED] — D_N(f) is closed and null
+* `cor:measure` [PROPOSED] — Theorem 4.10 (Theorem B): E_eps(f,V) covered by m^2 balls of radius (eps/eps_0)^{1/m^2}; |E_eps| <= C eps^{2d/m^2}
+* `cor:measure#beta` [PROPOSED] — beta(delta) >= beta(1) delta^{2 m^2} for 0 < delta <= 1 (N = m^2 + 1)
+* `cor:quant#hs` [PROPOSED] — dist_HS(P_z, End(V))^2 <= 2 dist(pi(z)f, V)^2 and <P_{z_j}, P_{z_i}>_HS = a_ij
+* `cor:quant.dist-sum` [PROPOSED] — Corollary 4.9 (4.3): sum_i dist(pi(z_i)f,V)^2 >= (N - m^2) beta / 2
+* `cor:quant.in-particular` [PROPOSED] — Corollary 4.9 (second part): delta-separated subsets of E_eps have at most m^2 points
 * `cor:rank` [PROPOSED] — dim span G(f,Lambda) >= ceil(sqrt(N+1))
+* `eq:fwp` [PROPOSED] — Fourier-Wigner Plancherel identity int |S X|^2 = ||X||_HS^2
 * `eq:modulus` [PROPOSED] — |<pi(z)f, pi(w)f>| = |V_f f(w - z)|
+* `ext:eig-continuity` [PROPOSED] — Eigenvalues of Hermitian matrices depend continuously on the entries
+* `ext:kyfan` [PROPOSED] — Ky Fan maximum principle
+* `ext:moyal` [PROPOSED] — Moyal's identity for the short-time Fourier transform
 * `ext:reciprocal-exppoly` [PROPOSED] — Reciprocal exponential polynomials are monomials
 * `ext:strong-continuity` [PROPOSED] — Strong continuity of z -> pi(z)f in L^2
+* `lem:blocks` [PROPOSED] — Lemma 4.5: Gram matrices of delta-separated configurations converge to block-diagonal limits
 * `lem:chi.1` [PROPOSED] — V_f f(0) = 1
 * `lem:chi.2` [PROPOSED] — |V_f f(w)| <= 1 with equality iff w = 0
+* `lem:chi.3` [PROPOSED] — |V_f f(-w)| = |V_f f(w)|
 * `lem:chi.4` [PROPOSED] — V_g f in C_0(R^{2d})
+* `lem:kyfan` [PROPOSED] — Lemma 2.2: lambda_{m+1}(G) <= sum_{i>m} lambda_i(G) <= sum_j dist(v_j,V)^2
+* `prop:counting-covering` [PROPOSED] — Proposition 4.8: N_{d,f}(m) is the least K with uniform K-ball covers of E_eps
+* `prop:hrt-equiv` [PROPOSED] — Proposition 4.6: (m+1)-independence <=> sigma_f(m,delta) > 0 <=> uniform m-ball covering of E_eps
 * `prop:indep` [PROPOSED] — Rank-one projections onto distinct shifts are linearly independent
 * `prop:indep#expsum` [PROPOSED] — Exponential sums with distinct frequencies vanishing near 0 have zero coefficients
 * `prop:indep#trace` [PROPOSED] — tr(P_z pi(w)) = e^{2 pi i omega(z,w)} conj V_ff(w)
+* `prop:localization` [PROPOSED] — Proposition 4.1: E_eps(f,V) lies in m balls around Lambda of radius R_f(sqrt((1-eps^2) lambda_min/m))
+* `prop:localization#proj` [PROPOSED] — ||P_V pi(z)f||^2 <= ||b||^2 / lambda_min(G), b_k = <pi(z)f, pi(z_k)f>
 * `prop:superadd` [PROPOSED] — Superadditivity of N_{d,f}
 * `prop:superadd#decay` [PROPOSED] — |<u, pi(z)v>| -> 0 as |z| -> infinity
 * `sec2.1#weyl` [PROPOSED] — Composition law of time-frequency shifts
+* `sec2.3#gram-eig` [PROPOSED] — Gram matrix is Hermitian PSD with nonincreasing eigenvalues lambda_1 >= ... >= lambda_N >= 0
 * `sec3#N1` [PROPOSED] — N_{d,f}(1) = 1 and N_{d,f}(m) >= m
+* `sec4#Rf` [PROPOSED] — Decay radius R_f(t) is finite: {|V_ff| >= t} nonempty and compact
+* `sec4#ballvol` [PROPOSED] — |union of k balls of radius delta| <= k omega_{2d} delta^{2d}
+* `sec4#packing` [PROPOSED] — Maximal delta-separated subsets: at most k points cover by k closed delta-balls
 * `thm:count` [PROPOSED] — Theorem A: #E(f,V) <= m^2 - 1
 * `thm:count#analytic` [PROPOSED] — p(w)q(w+z') = 1 for all w
 * `thm:count#le-msq` [PROPOSED] — #E(f,V) <= m^2 via End(V)
 * `thm:count#pq` [PROPOSED] — V_ff(w+z') = p(w)V_ff(w) and V_ff(w-z') = q(w)V_ff(w)
 * `thm:count#translate` [PROPOSED] — E(f, pi(z)V) = z + E(f,V)
+* `thm:gram-projections` [PROPOSED] — Theorem 3.3: A = (|<pi(z_i)f, pi(z_j)f>|^2) >= beta I_N with explicit beta
+* `thm:gram-projections#cAc` [PROPOSED] — <Ac,c> = int |V_ff(w)|^2 |sum_j c_j e^{2 pi i omega(z_j,w)}|^2 dw
+* `thm:gram-projections#dual` [PROPOSED] — |c_i| int phi <= ||F||_{L^2(Q)} ||psi_i||_{L^2}
+* `thm:gram-projections#intphi` [PROPOSED] — Cutoff phi = prod cos^N on Q: C^{N-1}, derivatives vanish on dQ, int phi >= (2s/(N+1))^{2d}
+* `thm:gram-projections#psinorm` [PROPOSED] — ||psi_i||_2^2 <= (2s)^{2d} (1 + dN/(2 r delta))^{2(N-1)}
+* `thm:hrt-volume` [PROPOSED] — Theorem 4.7: sigma_f(m,delta) >= c delta^{2q} gives m-ball covers of radius (eps/eps_0)^{1/q} and |E_eps| <= C eps^{2d/q}
 
 ### Nodes outside every root closure
 
