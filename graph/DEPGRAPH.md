@@ -1295,10 +1295,10 @@ ROUTE_FOR: -
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: orchestrator-session-01R5qLAp
 REVIEWER: -
-LEAN_STATUS: NOT_STARTED
-LEAN_REF: -
-LEAN_NOTE: -
-NOTE: The HS model of the source is replaced in Lean by any finite-dimensional Hilbert space carrying the rank-one operators with HS inner product (route to be recorded when proved).
+LEAN_STATUS: PROVED_HELPER
+LEAN_REF: HRT.Provider.infDist_rankOneCoord_sq_le
+LEAN_NOTE: route PR-13: rank-one operators as matrices in an orthonormal basis of W = V + span(pi(z_j)f) (rankOneCoord, inner_rankOneCoord gives the HS inner product |<x,y>|^2); End(V) = span of b_s (x) b_t* over an orthonormal basis of V, dim <= (dim V)^2
+NOTE: The HS model of the source is replaced in Lean by coordinates in a finite-dimensional space (PR-13).
 
 NODE: cor:quant.dist-sum
 KIND: corollary
@@ -1324,9 +1324,9 @@ EDGE: cor:quant#hs | source/arxiv_version.tex#cor:quant-proof@L1121-L1123 | per-
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: orchestrator-session-01R5qLAp
 REVIEWER: -
-LEAN_STATUS: NOT_STARTED
-LEAN_REF: -
-LEAN_NOTE: -
+LEAN_STATUS: PARTIAL
+LEAN_REF: HRT.Provider.sum_infDist_sq_ge_of_posSemidef
+LEAN_NOTE: proof complete given A >= beta I (sum_infDist_sq_ge_of_posSemidef, standard axioms); the export applying thm:gram-projections (DRAFT_SORRY, quarantined) is added and sealed after Thm 3.3
 NOTE: -
 
 NODE: cor:quant.in-particular
@@ -1352,9 +1352,9 @@ EDGE: thm:gram-projections | source/arxiv_version.tex#cor:quant-proof@L1129-L112
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: orchestrator-session-01R5qLAp
 REVIEWER: -
-LEAN_STATUS: NOT_STARTED
-LEAN_REF: -
-LEAN_NOTE: -
+LEAN_STATUS: PARTIAL
+LEAN_REF: HRT.Provider.card_le_of_separated_subset_aux
+LEAN_NOTE: source route, eps = sqrt(beta/(4N)); beta > 0 proved directly (gramBeta_pos); card_le_of_separated_subset_aux takes dist-sum as a hypothesis; the export using the frozen cor:quant.dist-sum is added and sealed after Thm 3.3
 NOTE: Split from cor:quant by ruling R12 (INDEPENDENT_BY_AUTHOR); eps uniform in f and V.
 
 NODE: cor:measure#beta
