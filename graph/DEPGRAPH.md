@@ -983,7 +983,7 @@ REVIEWER: -
 LEAN_STATUS: REPLACED_BY_ROUTE
 LEAN_REF: -
 LEAN_NOTE: no Lean declaration; used only by lem:blocks, which the Lean routes PR-11 and PR-12 avoid
-NOTE: Used without citation at L996 ('eigenvalues depend continuously on the matrix entries'); Weyl's inequality |lambda_j(A) - lambda_j(B)| <= ||A - B||. Must be proved in Lean.
+NOTE: Used without citation at L996 ('eigenvalues depend continuously on the matrix entries'); Weyl's inequality |lambda_j(A) - lambda_j(B)| <= ||A - B||. Not needed in Lean: its only consumer lem:blocks is avoided by routes PR-11 and PR-12.
 
 NODE: lem:blocks
 KIND: lemma
@@ -1014,7 +1014,7 @@ REVIEWER: -
 LEAN_STATUS: REPLACED_BY_ROUTE
 LEAN_REF: -
 LEAN_NOTE: no Lean declaration; feeds only the source routes prop:hrt-equiv#blocks and prop:counting-covering#blocks, which the Lean proofs replace (PR-11, PR-12)
-NOTE: Not frozen (ruling R12); proved as an internal helper.
+NOTE: Not frozen (ruling R12). Not formalized: routes PR-11 and PR-12 prove Props 4.6 and 4.8 without it (ledger S-2).
 
 NODE: sec4#packing
 KIND: step
@@ -1253,7 +1253,7 @@ CONTRACT_ID: src.prop:counting-covering#riesz
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: d >= 1; f != 0
 SOURCE_QUANTIFIERS: for all delta > 0, n; exists eta > 0; for all delta-separated z_1..z_n
-SOURCE_CONCLUSION: some S in {1..n} has eta sum_S abs(c_i)^2 <= norm(sum_S c_i pi(z_i)f)^2 for all c and n <= N_{d,f}(#S)
+SOURCE_CONCLUSION: some nonempty S subset of {1..n} has eta sum_S abs(c_i)^2 <= norm(sum_S c_i pi(z_i)f)^2 for all c and n <= N_{d,f}(#S)
 CONSTANT_SCOPE: eta depends on f, n, delta
 FROZEN_FILE: -
 FROZEN_DECL: -

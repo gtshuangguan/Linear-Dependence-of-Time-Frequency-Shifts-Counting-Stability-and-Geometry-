@@ -170,8 +170,9 @@ theorem eventually_riesz {ι : Type*} [Fintype ι] (S : Finset ι) (f : L2 d) (Z
   have hτT : T * τ Z ≤ T * (η / 4) := mul_le_mul_of_nonneg_left hZ.le hT
   nlinarith
 
-/-- At one configuration: a subset `S ⊆ A` whose shifts are independent and span those of `A`,
-so `#A ≤ N_{d,f}(#S)` (the points of `A` lie in `E(f, span)`). -/
+/-- At one configuration: a subset `S ⊆ A` whose shifts are independent, with `#A ≤ N_{d,f}(#S)`.
+In the proof `S` is a maximal independent subset, so its shifts span those of `A` and the points of
+`A` lie in `E(f, span)`; the conclusion records only independence and the counting bound. -/
 theorem exists_spanning_subset {ι : Type*} (f : L2 d) (hf : f ≠ 0) (A : Finset ι)
     (Z : ι → Phase d) (hZ : Set.InjOn Z A) :
     ∃ S ⊆ A, (A.Nonempty → S.Nonempty) ∧
@@ -245,7 +246,9 @@ theorem exists_spanning_subset {ι : Type*} (f : L2 d) (hf : f ≠ 0) (A : Finse
             (exceptionalSet f (gaborSpan f Λ)).encard) Λ hrank
 
 /-- The bounded case, by compactness: a uniform `η` such that every separated configuration on `A`
-inside `closedBall 0 R` has a subset `S` as in `exists_spanning_subset` with Riesz constant `η`. -/
+inside `closedBall 0 R` has a nonempty subset `S ⊆ A` (when `A` is nonempty) with Riesz constant
+`η` and `#A ≤ N_{d,f}(#S)`. `S` comes from `exists_spanning_subset` at a nearby configuration, so it
+need not span at `Z` itself. -/
 theorem exists_spanning_riesz_bounded {ι : Type*} [Fintype ι] (f : L2 d) (hf : f ≠ 0)
     (A : Finset ι) {δ : ℝ} (hδ : 0 < δ) (R : ℝ) :
     ∃ η > 0, ∀ Z : ι → Phase d, (∀ i ∈ A, ∀ j ∈ A, i ≠ j → δ ≤ dist (Z i) (Z j)) →
