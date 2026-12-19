@@ -7,7 +7,7 @@ CONVENTIONS: inner product linear in the first slot (source L249; Lean `inner` i
 STANDING_ASSUMPTIONS: -
 EXTERNAL_POLICY: cited results are EXTERNAL nodes; each must be proved in Lean (no axioms) before any dependent node is credited
 FROZEN_ANCHORS: prop:indep, thm:count, cor:ae, cor:rank, prop:superadd
-FROZEN_MANIFEST: manifest/frozen-anchors.json | sha256:b5b98b9f3a8efc499bc17d10ae446788ccc1430d7bb2afc47f82321955e145ef
+FROZEN_MANIFEST: manifest/frozen-anchors.json | sha256:3c0c45be49b62d9ff0bc155c531eb7e697ad667e5dd8950bd188d29d743922e3
 WRITER: orchestrator-session-01R5qLAp
 GLOBAL_REVIEWER: -
 GLOBAL_REVIEW_REF: -
@@ -39,8 +39,8 @@ TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: orchestrator-session-01R5qLAp
 REVIEWER: -
 LEAN_STATUS: PARTIAL
-LEAN_REF: HRT.tfShift_comm
-LEAN_NOTE: commutation law proved (Infra/TFShift); the rho(z) relation is not yet needed or formalized
+LEAN_REF: HRT.tfShift_comm, HRT.tfShift_tfShift
+LEAN_NOTE: commutation law and the pi composition law pi(w)pi(z) = e^{-2 pi i <b_z, a_w>} pi(w+z) proved (Infra/TFShift, Infra/StftDecay); the rho(z) relation is not formalized
 NOTE: Displayed identities stated without proof ("satisfies the relation"); a direct computation from the definition of pi.
 
 NODE: eq:modulus
@@ -144,9 +144,9 @@ EDGE: ext:strong-continuity | source/arxiv_version.tex#lem:chi@L300-L300 | conti
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: orchestrator-session-01R5qLAp
 REVIEWER: -
-LEAN_STATUS: PARTIAL
-LEAN_REF: HRT.continuous_stft
-LEAN_NOTE: continuity only; vanishing at infinity (C_0) not yet formalized, so this node is not PROVED
+LEAN_STATUS: PROVED_HELPER_BY_ROUTE
+LEAN_REF: HRT.continuous_stft, HRT.tendsto_stft_cocompact
+LEAN_NOTE: route PR-5 (docs/DEVIATIONS.md): vanishing at infinity by a half-period trick, w = (2||z||^2)^{-1} J z gives sigma(z,w) = 1/2, so 2|V_gf(z)| <= ||g - pi(w)g|| ||f|| + ||g|| ||f - pi(w)f|| -> 0 by strong continuity; no density argument
 NOTE: Cited to [Gr01, Ch.3]/[BAKO20, Ch.1]. Mathlib gap: needs density of C_c in L^2 plus Riemann-Lebesgue type decay.
 
 NODE: lem:chi.2
@@ -172,9 +172,9 @@ EDGE: lem:chi.4 | source/arxiv_version.tex#lem:chi-proof@L303-L303 | abs V_ff(nw
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: orchestrator-session-01R5qLAp
 REVIEWER: -
-LEAN_STATUS: NOT_STARTED
-LEAN_REF: -
-LEAN_NOTE: -
+LEAN_STATUS: PROVED_HELPER
+LEAN_REF: HRT.norm_inner_tfShift_le, HRT.eq_zero_of_norm_inner_tfShift_eq, HRT.stft_self_zero
+LEAN_NOTE: stated for S(w) = <f, pi(w)f> = conj V_ff(w) (same modulus) without normalizing f: |S(w)| <= ||f||^2, equality forces w = 0 for f != 0; the converse is stft_self_zero. Same idea as the source: pi(w)f = r f gives |S(nw)| = ||f||^2 for all n, contradicting lem:chi.4
 NOTE: -
 
 NODE: prop:indep#trace
@@ -282,9 +282,9 @@ EDGE: prop:indep | source/arxiv_version.tex#thm:count-proof@L527-L527 | P_z for 
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: orchestrator-session-01R5qLAp
 REVIEWER: -
-LEAN_STATUS: NOT_STARTED
-LEAN_REF: -
-LEAN_NOTE: -
+LEAN_STATUS: PROVED_HELPER
+LEAN_REF: HRT.Provider.projTF_linearIndependent_subtype, HRT.Provider.exceptionalSet_encard_le
+LEAN_NOTE: inline steps hli and hcard_le of HRT.Provider.exceptionalSet_encard_le: the restrictions x -> <pi(z)f, x> pi(z)f in End(V) are independent (from the sealed frozen export HRT.projTF_linearIndependent), so E is finite with #E <= m^2
 NOTE: -
 
 NODE: thm:count#translate
@@ -309,9 +309,9 @@ EDGE: sec2.1#weyl | source/arxiv_version.tex#thm:count-proof@L530-L530 | pi(z)pi
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: orchestrator-session-01R5qLAp
 REVIEWER: -
-LEAN_STATUS: NOT_STARTED
+LEAN_STATUS: REPLACED_BY_ROUTE
 LEAN_REF: -
-LEAN_NOTE: -
+LEAN_NOTE: not used: route PR-3 (docs/DEVIATIONS.md) works with arbitrary distinct z0, z1 in E instead of translating so that 0 is in E
 NOTE: -
 
 NODE: thm:count#pq
@@ -339,9 +339,9 @@ EDGE: sec2.1#weyl | source/arxiv_version.tex#thm:count-proof@L548-L549 | traces 
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: orchestrator-session-01R5qLAp
 REVIEWER: -
-LEAN_STATUS: NOT_STARTED
-LEAN_REF: -
-LEAN_NOTE: -
+LEAN_STATUS: PROVED_HELPER_BY_ROUTE
+LEAN_REF: HRT.Provider.sum_mul_inner_apply_eq, HRT.inner_tfShift_tfShift_eq_shift, HRT.Provider.false_of_card_eq_finrank
+LEAN_NOTE: route PR-3: inline step hrel of HRT.Provider.false_of_card_eq_finrank; S(w + (z1 - z0)) = p(w) S(w) for S(w) = <f, pi(w)f>, both relations from the same rank-one expansion with independent coefficients (R^* not used), trace step on a finite span as in PR-2
 NOTE: -
 
 NODE: thm:count#analytic
@@ -368,9 +368,9 @@ EDGE: lem:chi.4 | source/arxiv_version.tex#thm:count-proof@L577-L577 | continuit
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: orchestrator-session-01R5qLAp
 REVIEWER: -
-LEAN_STATUS: NOT_STARTED
-LEAN_REF: -
-LEAN_NOTE: -
+LEAN_STATUS: PROVED_HELPER_BY_ROUTE
+LEAN_REF: HRT.eq_zero_of_evalExp_eventually_zero, HRT.exists_evalExp_add
+LEAN_NOTE: q'p = 1 in the group algebra AddMonoidAlgebra C (Phase d ->L[R] R), from q'(w)p(w) = 1 near 0 by the identity theorem and Dedekind independence of characters (as PR-1)
 NOTE: -
 
 NODE: ext:reciprocal-exppoly
@@ -394,9 +394,9 @@ ROUTE_FOR: -
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: orchestrator-session-01R5qLAp
 REVIEWER: -
-LEAN_STATUS: EXTERNAL
-LEAN_REF: -
-LEAN_NOTE: -
+LEAN_STATUS: PROVED_HELPER_BY_ROUTE
+LEAN_REF: HRT.exists_single_of_mul_eq_one
+LEAN_NOTE: route PR-4: proved in Lean, not assumed; units of the group algebra of a torsion-free abelian group (a Q-vector space) are single terms, via Mathlib TwoUniqueSums; replaces the source extreme-frequency argument
 NOTE: The source gives a self-contained extreme-frequency argument at L581; it will be proved in Lean, not assumed.
 
 NODE: thm:count
@@ -427,9 +427,9 @@ EDGE: lem:chi.4 | source/arxiv_version.tex#thm:count-proof@L589-L589 | vanishing
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: orchestrator-session-01R5qLAp
 REVIEWER: -
-LEAN_STATUS: NOT_STARTED
-LEAN_REF: -
-LEAN_NOTE: -
+LEAN_STATUS: PROVED
+LEAN_REF: HRT.exceptionalSet_encard_le
+LEAN_NOTE: sealed 2026-12-19 (by exact HRT.Provider.exceptionalSet_encard_le hd f hf V hm hV); independent seal audit pending
 NOTE: -
 
 NODE: cor:ae
