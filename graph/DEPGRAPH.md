@@ -601,7 +601,7 @@ REVIEWER: -
 LEAN_STATUS: PROVED_HELPER
 LEAN_REF: HRT.Moyal.integral_conj_V_mul_V, HRT.Moyal.integrable_norm_V_sq
 LEAN_NOTE: proved in Infra/Moyal (Mathlib convention: int conj(V_{g2}f2) V_{g1}f1 = <f2,f1> <g1,g2>) from Mathlib's L2 Plancherel (Lp.fourierTransformₗᵢ): the L2 transform agrees a.e. with the Fourier integral on L1 ∩ L2 (fourier_toLp_ae, via tempered distributions), V_g f(x,.) is the Fourier transform of t -> conj(g(t-x)) f(t), Parseval for a.e. x, Tonelli/Fubini on R^d x R^d; standard axioms
-NOTE: Cited at L311-L313 as [Gr01, Theorem 3.2.1]. Must be proved in Lean (EXTERNAL_POLICY); Mathlib has no STFT, so this needs Plancherel on L^2(R^d).
+NOTE: Cited at L311-L313 as [Gr01, Theorem 3.2.1]. Proved in Lean (EXTERNAL_POLICY satisfied, Infra/Moyal); Mathlib has no STFT, so the proof goes through Plancherel on L^2(R^d).
 
 NODE: eq:fwp
 KIND: display
@@ -628,7 +628,7 @@ REVIEWER: -
 LEAN_STATUS: REPLACED_BY_ROUTE
 LEAN_REF: -
 LEAN_NOTE: no Lean declaration; feeds only the source route thm:gram-projections#hs, which the Lean proof replaces (thm:gram-projections#moyal, PR-14)
-NOTE: Only finite-rank X = sum_j c_j P_{z_j} is consumed (thm:gram-projections#cAc), where sesquilinearity alone suffices; no density argument is needed downstream.
+NOTE: In the source only finite-rank X = sum_j c_j P_{z_j} is consumed (by the source route thm:gram-projections#hs). The Lean proof takes route thm:gram-projections#moyal (PR-14), so this identity is not formalized.
 
 NODE: lem:chi.3
 KIND: claim

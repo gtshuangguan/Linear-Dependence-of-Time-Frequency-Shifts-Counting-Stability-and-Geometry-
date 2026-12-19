@@ -20,7 +20,7 @@ Fourier integral and derives what the source uses as (eq:fwp) and Moyal's identi
 * `stft_toLp_eq_fourier`: `V_g f(x, ξ) = 𝓕(t ↦ conj(g(t - x)) f(t))(ξ)`.
 * `integrable_norm_V_sq`, `integral_conj_V_mul_V`: Moyal's identity
   `∫ conj(V_{g₂} f₂) V_{g₁} f₁ = ⟪f₂, f₁⟫ ⟪g₁, g₂⟫` on `ℝ^d × ℝ^d`, by Tonelli/Fubini in `(x, t)`
-  and Parseval in `t` for a.e. `x`.
+  and, for a.e. `x`, Parseval between the frequency `ξ` and the time variable `t`.
 * `integral_norm_V_sq_mul_ech`: `∫ |V_f f(w)|² e^{2πi σ(z,w)} dw = |V_f f(z)|²`, from Moyal's
   identity with windows `f` and `π(z) f` and the covariance `stft_eq_conj_mul_stft`.
 * `sum_conj_mul_norm_stft_sq`: the quadratic form identity (source eq:cAc)
