@@ -35,7 +35,7 @@ theorem tfae_linearIndependent_sigmaSep_cover (hd : 1 ≤ d) (f : L2 d) (hf : �
           Module.finrank ℂ V ≤ m → ∃ s : Finset (Phase d), s.card ≤ m ∧
             effExceptionalSet f V ε ⊆ ⋃ x ∈ s, closedBall x δ] :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact HRT.Provider.tfae_linearIndependent_sigmaSep_cover hd f hf hm
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

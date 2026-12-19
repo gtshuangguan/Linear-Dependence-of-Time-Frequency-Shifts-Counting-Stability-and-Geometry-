@@ -7,7 +7,7 @@ CONVENTIONS: inner product linear in the first slot (source L249; Lean `inner` i
 STANDING_ASSUMPTIONS: -
 EXTERNAL_POLICY: cited results are EXTERNAL nodes; each must be proved in Lean (no axioms) before any dependent node is credited
 FROZEN_ANCHORS: prop:indep, thm:count, cor:ae, cor:rank, prop:superadd, lem:kyfan, thm:gram-projections, prop:localization, prop:hrt-equiv, thm:hrt-volume, prop:counting-covering, cor:quant.dist-sum, cor:quant.in-particular, cor:measure, sec2.3#gram-eig, sec4#Rf
-FROZEN_MANIFEST: manifest/frozen-anchors.json | sha256:599dd95734f6e5e101f37fe13953d58b48ad30abb42212f9346bdb4f8c8063af
+FROZEN_MANIFEST: manifest/frozen-anchors.json | sha256:8942d1ba4b3814d29f63e3e23234122264fab30b0c1c45f242e53905761dfdbf
 WRITER: orchestrator-session-01R5qLAp
 GLOBAL_REVIEWER: -
 GLOBAL_REVIEW_REF: -
@@ -1092,9 +1092,9 @@ EDGE: sec4#packing | source/arxiv_version.tex#prop:hrt-equiv-proof@L1021-L1021 |
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: orchestrator-session-01R5qLAp
 REVIEWER: -
-LEAN_STATUS: NOT_STARTED
-LEAN_REF: -
-LEAN_NOTE: -
+LEAN_STATUS: PROVED
+LEAN_REF: HRT.tfae_linearIndependent_sigmaSep_cover
+LEAN_NOTE: sealed 2026-12-19 (by exact HRT.Provider.tfae_linearIndependent_sigmaSep_cover hd f hf hm); route PR-11 for (1)=>(2): uniform Riesz bound on delta-separated configurations (HRT.Provider.exists_riesz, strong induction: compactness after translation for bounded configurations, a gap split plus decay of V_ff for unbounded ones) and HRT.Provider.le_gramEig_last_of_riesz; lem:blocks and ext:eig-continuity are not used; (2)=>(3) and (3)=>(1) follow the source; norm f = 1 unused
 NOTE: -
 
 NODE: thm:hrt-volume
