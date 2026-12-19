@@ -111,7 +111,9 @@ theorem continuous_modulation_apply (g : L2 d) : Continuous fun b : Rd d => modu
   have := (Real.continuous_sqrt.tendsto 0).comp hlim
   simpa only [Function.comp_def, Real.sqrt_sq (norm_nonneg _), Real.sqrt_zero] using this
 
-instance : Fact ((2 : ℝ≥0∞) ≠ ∞) := ⟨ENNReal.ofNat_ne_top⟩
+/-- Needed by Mathlib's continuous `DomAddAct` action on `Lp`; local so that it never enters a
+later elaborated statement. -/
+local instance : Fact ((2 : ℝ≥0∞) ≠ ∞) := ⟨ENNReal.ofNat_ne_top⟩
 
 /-- Translation agrees with the domain action of `Rd d` on `L²`. -/
 theorem translation_eq_vadd (a : Rd d) (f : L2 d) :

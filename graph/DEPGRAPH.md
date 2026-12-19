@@ -7,7 +7,7 @@ CONVENTIONS: inner product linear in the first slot (source L249; Lean `inner` i
 STANDING_ASSUMPTIONS: -
 EXTERNAL_POLICY: cited results are EXTERNAL nodes; each must be proved in Lean (no axioms) before any dependent node is credited
 FROZEN_ANCHORS: prop:indep, thm:count, cor:ae, cor:rank, prop:superadd
-FROZEN_MANIFEST: manifest/frozen-anchors.json | sha256:63a6190e16938244e344b7de0b4097ed0e0bd75d01a970f8d7ed0948f75d9654
+FROZEN_MANIFEST: manifest/frozen-anchors.json | sha256:b5b98b9f3a8efc499bc17d10ae446788ccc1430d7bb2afc47f82321955e145ef
 WRITER: orchestrator-session-01R5qLAp
 GLOBAL_REVIEWER: -
 GLOBAL_REVIEW_REF: -
@@ -38,9 +38,9 @@ ROUTE_FOR: -
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: orchestrator-session-01R5qLAp
 REVIEWER: -
-LEAN_STATUS: NOT_STARTED
-LEAN_REF: -
-LEAN_NOTE: -
+LEAN_STATUS: PARTIAL
+LEAN_REF: HRT.tfShift_comm
+LEAN_NOTE: commutation law proved (Infra/TFShift); the rho(z) relation is not yet needed or formalized
 NOTE: Displayed identities stated without proof ("satisfies the relation"); a direct computation from the definition of pi.
 
 NODE: eq:modulus
@@ -91,9 +91,9 @@ ROUTE_FOR: -
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: orchestrator-session-01R5qLAp
 REVIEWER: -
-LEAN_STATUS: EXTERNAL
-LEAN_REF: -
-LEAN_NOTE: -
+LEAN_STATUS: PROVED_HELPER
+LEAN_REF: HRT.continuous_tfShift_apply
+LEAN_NOTE: proved in Infra/TFShift via Mathlib's continuous DomAddAct action on Lp (translation) and dominated convergence (modulation); no axioms
 NOTE: Used at cor:ae (L604) and implicitly for continuity in lem:chi(4). Standard; must be proved in Lean (Mathlib gap).
 
 NODE: lem:chi.1
@@ -117,9 +117,9 @@ ROUTE_FOR: -
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: orchestrator-session-01R5qLAp
 REVIEWER: -
-LEAN_STATUS: NOT_STARTED
-LEAN_REF: -
-LEAN_NOTE: -
+LEAN_STATUS: PROVED_HELPER
+LEAN_REF: HRT.stft_self_zero
+LEAN_NOTE: general form V_f f(0) = ||f||^2; equals 1 under ||f|| = 1
 NOTE: Cited to [Gr01, Ch.3]; immediate from pi(0) = id and ||f|| = 1.
 
 NODE: lem:chi.4
@@ -144,9 +144,9 @@ EDGE: ext:strong-continuity | source/arxiv_version.tex#lem:chi@L300-L300 | conti
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: orchestrator-session-01R5qLAp
 REVIEWER: -
-LEAN_STATUS: NOT_STARTED
-LEAN_REF: -
-LEAN_NOTE: -
+LEAN_STATUS: PARTIAL
+LEAN_REF: HRT.continuous_stft
+LEAN_NOTE: continuity only; vanishing at infinity (C_0) not yet formalized, so this node is not PROVED
 NOTE: Cited to [Gr01, Ch.3]/[BAKO20, Ch.1]. Mathlib gap: needs density of C_c in L^2 plus Riemann-Lebesgue type decay.
 
 NODE: lem:chi.2
@@ -199,10 +199,10 @@ EDGE: sec2.1#weyl | source/arxiv_version.tex#prop:indep-proof@L364-L364 | pi(z)^
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: orchestrator-session-01R5qLAp
 REVIEWER: -
-LEAN_STATUS: NOT_STARTED
-LEAN_REF: -
-LEAN_NOTE: -
-NOTE: Lean route: replace the trace by the finite sum over an orthonormal basis of span{pi(z_i)f}; same value on these rank-one operators.
+LEAN_STATUS: PROVED_HELPER_BY_ROUTE
+LEAN_REF: HRT.Provider.sum_mul_inner_apply_eq_zero, HRT.inner_tfShift_tfShift_tfShift
+LEAN_NOTE: route PR-2 (docs/DEVIATIONS.md): LinearMap.trace on span{v_i, pi(w) v_i}; Lean has no trace on L^2, the per-z trace formula exists only as the inner-product identity
+NOTE: Lean route: LinearMap.trace on the finite-dimensional span of the pi(z_i)f and pi(w)pi(z_i)f (PR-2); same value on these rank-one operators. thm:count#pq reuses this node and must use the same route or a new one.
 
 NODE: prop:indep#expsum
 KIND: step
@@ -225,10 +225,10 @@ ROUTE_FOR: -
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: orchestrator-session-01R5qLAp
 REVIEWER: -
-LEAN_STATUS: NOT_STARTED
-LEAN_REF: -
-LEAN_NOTE: -
-NOTE: Source route: derivatives at 0 and an invertible Vandermonde matrix. Possible Lean route: analytic continuation plus Dedekind independence of characters (proof-route deviation, to be recorded if used).
+LEAN_STATUS: REPLACED_BY_ROUTE
+LEAN_REF: HRT.Provider.coeffs_eq_zero_of_sum_sympChar
+LEAN_NOTE: the Lean lemma is the multi-dimensional statement (sigma(z_i, w), z injective), not this node's one-dimensional conclusion; credited to prop:indep through route PR-1 only
+NOTE: Source route: derivatives at 0 and an invertible Vandermonde matrix. Lean route PR-1 (docs/DEVIATIONS.md): identity theorem for real-analytic functions on the connected phase space, then Dedekind independence of the distinct characters w -> e^{2 pi i sigma(z_i,w)}.
 
 NODE: prop:indep
 KIND: proposition
@@ -255,9 +255,9 @@ EDGE: lem:chi.4 | source/arxiv_version.tex#prop:indep-proof@L370-L370 | V_ff con
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: orchestrator-session-01R5qLAp
 REVIEWER: -
-LEAN_STATUS: NOT_STARTED
-LEAN_REF: -
-LEAN_NOTE: -
+LEAN_STATUS: PROVED
+LEAN_REF: HRT.projTF_linearIndependent
+LEAN_NOTE: sealed 2026-12-19 (by exact HRT.Provider.projTF_linearIndependent hd f hf z hz); independent seal audit PASS, docs/audits/2026-12-19-prop31-seal-audit.md
 NOTE: -
 
 NODE: thm:count#le-msq

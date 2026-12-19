@@ -14,9 +14,10 @@ Proof route (source `prop:indep-proof`, L353–L383):
   gives `∑ cᵢ ⟪vᵢ, π(w) vᵢ⟫ = 0`. The source takes a trace on `L²`; here the trace is
   `LinearMap.trace` on the finite-dimensional span of the `vᵢ` and `π(w) vᵢ`, which has the same
   value on these rank-one operators.
-* commutation law (`inner_tfShift_tfShift_tfShift`): `⟪vᵢ, π(w) vᵢ⟫ = e^{2πi σ(zᵢ,w)} conj V_f f(w)`.
-* Lemma 2.1 (1) and (4) (`stft_self_zero`, `continuous_stft`): `V_f f` is continuous with
-  `V_f f(0) = 1`, so `∑ cᵢ e^{2πi σ(zᵢ,w)} = 0` for `w` near `0`.
+* commutation law (`inner_tfShift_tfShift_tfShift`):
+  `⟪vᵢ, π(w) vᵢ⟫ = e^{2πi σ(zᵢ,w)} conj V_f f(w)`.
+* Lemma 2.1 (1) and the continuity part of (4) (`stft_self_zero`, `continuous_stft`):
+  `V_f f` is continuous with `V_f f(0) = 1`, so `∑ cᵢ e^{2πi σ(zᵢ,w)} = 0` for `w` near `0`.
 * `prop:indep#expsum` (`coeffs_eq_zero_of_sum_sympChar`): proof-route deviation PR-1 (see
   `docs/DEVIATIONS.md`). The source restricts to a generic line and uses derivatives at `0` and a
   Vandermonde matrix. Here: the exponential sum is real-analytic on the connected phase space, so
@@ -132,8 +133,8 @@ theorem coeffs_eq_zero_of_sum_sympChar {N : ℕ} (z : Fin N → Phase d)
     ∑ i, c i * Complex.exp (2 * Real.pi * Complex.I * (symp (z i) w : ℂ)) with hF
   have hFa : AnalyticOnNhd ℝ F Set.univ := by
     intro w _
-    have hterm : ∀ i, AnalyticAt ℝ
-        (fun w : Phase d => c i * Complex.exp (2 * Real.pi * Complex.I * (symp (z i) w : ℂ))) w := by
+    have hterm : ∀ i, AnalyticAt ℝ (fun w : Phase d =>
+        c i * Complex.exp (2 * Real.pi * Complex.I * (symp (z i) w : ℂ))) w := by
       intro i
       have h1 : AnalyticAt ℂ (fun u : ℂ => c i * Complex.exp (2 * Real.pi * Complex.I * u))
           (symp (z i) w : ℂ) := by
@@ -177,7 +178,8 @@ theorem projTF_linearIndependent (_hd : 1 ≤ d) (f : L2 d) (hf : ‖f‖ = 1) {
     simp only [v, LinearIsometry.coe_toLinearMap, inner_tfShift_tfShift_tfShift, stft,
       inner_conj_symm]
     ring
-  -- Lemma 2.1 (1) and (4): `V_f f` is continuous with `V_f f(0) = 1`, so it is nonzero near `0`.
+  -- Lemma 2.1 (1) and the continuity part of (4): `V_f f` is continuous with `V_f f(0) = 1`,
+  -- so it is nonzero near `0`.
   have hS : ∀ᶠ w in 𝓝 (0 : Phase d), starRingEnd ℂ (stft f f w) ≠ 0 := by
     have h0 : stft f f 0 ≠ 0 := by
       rw [stft_self_zero, hf]

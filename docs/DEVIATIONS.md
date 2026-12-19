@@ -4,7 +4,8 @@ Deliberate differences between the Lean development and the printed source that
 are not defects of the source (errata candidates are in `ERRATA.md`). At release
 the two ledgers become `docs/ERRATA-AND-DEVIATIONS.md`. Only the orchestrator
 edits this file. Status: RULED (author approval recorded), INTERPRETED, SCOPE,
-HARMLESS WEAKENING or HARMLESS STRENGTHENING.
+HARMLESS WEAKENING, HARMLESS STRENGTHENING, SOURCE CONVENTION, or ROUTE (a different
+proof of an unchanged frozen statement; no author ruling needed).
 
 Author rulings R1–R6 were approved by Shuang Guan in the project thread on
 2026-12-19 ("I agree with the 6 rulings").
