@@ -37,7 +37,7 @@ theorem effExceptionalSet_subset_iUnion_closedEBall (hd : 1 ≤ d) (f : L2 d) (h
       infEDist z₀ (Set.range z) ≤ decayRadius f (Real.sqrt
         (gramEig (fun k => tfShift (z k) f) ⟨m - 1, by omega⟩ / m)) :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact HRT.Provider.effExceptionalSet_subset_iUnion_closedEBall hd f hf hm z hz
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

@@ -26,6 +26,7 @@ public import HRTLean.Frozen.GramEigUnique
 public import HRTLean.Frozen.Lemma22
 public import HRTLean.Frozen.Prop31
 public import HRTLean.Frozen.Prop39
+public import HRTLean.Frozen.Prop41
 public import HRTLean.Frozen.TfShiftApplyAe
 public import HRTLean.Frozen.Thm35
 public import HRTLean.Infra.Character
@@ -42,5 +43,6 @@ public import HRTLean.Provider.GramEigUnique
 public import HRTLean.Provider.Lemma22
 public import HRTLean.Provider.Prop31
 public import HRTLean.Provider.Prop39
+public import HRTLean.Provider.Prop41
 public import HRTLean.Provider.TfShiftApplyAe
 public import HRTLean.Provider.Thm35

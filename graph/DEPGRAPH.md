@@ -7,7 +7,7 @@ CONVENTIONS: inner product linear in the first slot (source L249; Lean `inner` i
 STANDING_ASSUMPTIONS: -
 EXTERNAL_POLICY: cited results are EXTERNAL nodes; each must be proved in Lean (no axioms) before any dependent node is credited
 FROZEN_ANCHORS: prop:indep, thm:count, cor:ae, cor:rank, prop:superadd, lem:kyfan, thm:gram-projections, prop:localization, prop:hrt-equiv, thm:hrt-volume, prop:counting-covering, cor:quant.dist-sum, cor:quant.in-particular, cor:measure, sec2.3#gram-eig, sec4#Rf
-FROZEN_MANIFEST: manifest/frozen-anchors.json | sha256:d19794e72cc4ce2dae480e07d94f38b38967593c0f8689ba83db8a39b127d0aa
+FROZEN_MANIFEST: manifest/frozen-anchors.json | sha256:e39bc735ee140d3638c0c30f90797e76d63bc27847cdd74e9cfe70035b25a6a4
 WRITER: orchestrator-session-01R5qLAp
 GLOBAL_REVIEWER: -
 GLOBAL_REVIEW_REF: -
@@ -652,9 +652,9 @@ EDGE: sec2.1#weyl | source/arxiv_version.tex#lem:chi@L299-L299 | pi(-w) is a uni
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: orchestrator-session-01R5qLAp
 REVIEWER: -
-LEAN_STATUS: NOT_STARTED
-LEAN_REF: -
-LEAN_NOTE: -
+LEAN_STATUS: REPLACED_BY_ROUTE
+LEAN_REF: HRT.norm_inner_tfShift_tfShift_eq
+LEAN_NOTE: not needed in Lean (route PR-10): abs(<pi(z_k)f, pi(z)f>) = abs(V_ff(z - z_k)) directly from the Phase 1 modulus identity and norm_inner_symm
 NOTE: Deferred from Phase 1 (scope note S-1); consumed only in Section 4 (prop:localization, L845).
 
 NODE: sec2.3#gram-eig
@@ -924,9 +924,9 @@ EDGE: sec2.3#gram-eig | source/arxiv_version.tex#prop:localization-proof@L850-L8
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: orchestrator-session-01R5qLAp
 REVIEWER: -
-LEAN_STATUS: NOT_STARTED
-LEAN_REF: -
-LEAN_NOTE: -
+LEAN_STATUS: PROVED_HELPER_BY_ROUTE
+LEAN_REF: HRT.Provider.gramEig_last_mul_sub_infDist_sq_le, HRT.Provider.gramEig_last_mul_le
+LEAN_NOTE: route PR-10: stated as lambda_min (norm(x)^2 - dist(x,V)^2) <= sum_k abs(<w_k, x>)^2, which avoids inverting G
 NOTE: -
 
 NODE: prop:localization
@@ -954,9 +954,9 @@ EDGE: sec4#Rf | source/arxiv_version.tex#prop:localization-proof@L857-L857 | def
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: orchestrator-session-01R5qLAp
 REVIEWER: -
-LEAN_STATUS: NOT_STARTED
-LEAN_REF: -
-LEAN_NOTE: -
+LEAN_STATUS: PROVED
+LEAN_REF: HRT.effExceptionalSet_subset_iUnion_closedEBall
+LEAN_NOTE: sealed 2026-12-19 (by exact HRT.Provider.effExceptionalSet_subset_iUnion_closedEBall hd f hf hm z hz); route PR-10: lambda_min (1 - dist^2) <= sum abs(b_k)^2 by Cauchy-Schwarz and the Rayleigh bound, no G^{-1}; uses only the definition of R_f (le_iSup2), not sec4#Rf finiteness; independence and d >= 1 unused
 NOTE: -
 
 NODE: ext:eig-continuity
