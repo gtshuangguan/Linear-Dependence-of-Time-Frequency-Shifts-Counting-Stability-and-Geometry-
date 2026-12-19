@@ -31,7 +31,8 @@ theorem exists_finset_cover_of_separated_card_le {X : Type*} [PseudoMetricSpace 
   let P : ℕ → Prop := fun n => ∃ t : Finset X, (t : Set X) ⊆ S ∧
     (t : Set X).Pairwise (fun x y => δ ≤ dist x y) ∧ t.card = n
   have hP0 : P 0 := ⟨∅, by simp, by simp, rfl⟩
-  obtain ⟨t, htS, htsep, htcard⟩ : P (Nat.findGreatest P k) := Nat.findGreatest_spec (Nat.zero_le k) hP0
+  obtain ⟨t, htS, htsep, htcard⟩ : P (Nat.findGreatest P k) :=
+    Nat.findGreatest_spec (Nat.zero_le k) hP0
   refine ⟨t, htcard ▸ Nat.findGreatest_le k, htS, fun y hy => ?_⟩
   by_contra hcov
   simp only [Set.mem_iUnion, mem_closedBall, not_exists, not_le] at hcov

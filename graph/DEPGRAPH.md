@@ -653,8 +653,8 @@ TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: orchestrator-session-01R5qLAp
 REVIEWER: -
 LEAN_STATUS: REPLACED_BY_ROUTE
-LEAN_REF: HRT.norm_inner_tfShift_tfShift_eq
-LEAN_NOTE: not needed in Lean (route PR-10): abs(<pi(z_k)f, pi(z)f>) = abs(V_ff(z - z_k)) directly from the Phase 1 modulus identity and norm_inner_symm
+LEAN_REF: -
+LEAN_NOTE: no Lean declaration; not needed in Lean (route PR-10): abs(<pi(z_k)f, pi(z)f>) = abs(V_ff(z - z_k)) directly from the eq:modulus lemma HRT.norm_inner_tfShift_tfShift_eq and norm_inner_symm
 NOTE: Deferred from Phase 1 (scope note S-1); consumed only in Section 4 (prop:localization, L845).
 
 NODE: sec2.3#gram-eig
@@ -956,7 +956,7 @@ EXTRACTOR: orchestrator-session-01R5qLAp
 REVIEWER: -
 LEAN_STATUS: PROVED
 LEAN_REF: HRT.effExceptionalSet_subset_iUnion_closedEBall
-LEAN_NOTE: sealed 2026-12-19 (by exact HRT.Provider.effExceptionalSet_subset_iUnion_closedEBall hd f hf hm z hz); route PR-10: lambda_min (1 - dist^2) <= sum abs(b_k)^2 by Cauchy-Schwarz and the Rayleigh bound, no G^{-1}; uses only the definition of R_f (le_iSup2), not sec4#Rf finiteness; independence and d >= 1 unused
+LEAN_NOTE: sealed 2026-12-19 (by exact HRT.Provider.effExceptionalSet_subset_iUnion_closedEBall hd f hf hm z hz); route PR-10: lambda_min (1 - dist^2) <= sum abs(b_k)^2 by Cauchy-Schwarz and the Rayleigh bound, no G^{-1}; uses only the definition of R_f (le_iSup2), not sec4#Rf finiteness; independence and d >= 1 unused; independent seal audit PASS (docs/audits/2026-12-19-prop41-thm47-seal-audit.md); the EDGE list records the source proof, the Lean route is narrower
 NOTE: -
 
 NODE: ext:eig-continuity
@@ -1123,7 +1123,7 @@ EXTRACTOR: orchestrator-session-01R5qLAp
 REVIEWER: -
 LEAN_STATUS: PROVED
 LEAN_REF: HRT.effExceptionalSet_cover_volume_of_sigmaSep
-LEAN_NOTE: sealed 2026-12-19 (by exact HRT.Provider.effExceptionalSet_cover_volume_of_sigmaSep m hm c hc); source route with eps_0 = (c/(2(m+1)))^{1/2}, C = m abs(B(0,1)) eps_0^{-2d/q}; separation step HRT.Provider.card_le_of_sigmaSep consumes the sealed Lemma 2.2 export
+LEAN_NOTE: sealed 2026-12-19 (by exact HRT.Provider.effExceptionalSet_cover_volume_of_sigmaSep m hm c hc); source route with eps_0 = (c/(2(m+1)))^{1/2}, C = m abs(B(0,1)) eps_0^{-2d/q}; separation step HRT.Provider.card_le_of_sigmaSep consumes the sealed Lemma 2.2 export; norm f = 1 and d >= 1 unused; independent seal audit PASS (docs/audits/2026-12-19-prop41-thm47-seal-audit.md)
 NOTE: Proof is 'verbatim' that of cor:gauss-measure (L952-L958) with eps_0 = (c/(2(m+1)))^{1/2}; constants quantified as in ruling R11.
 
 NODE: prop:counting-covering

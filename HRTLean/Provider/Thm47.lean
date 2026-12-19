@@ -84,7 +84,8 @@ theorem effExceptionalSet_cover_volume_of_sigmaSep (m : ℕ) (hm : 1 ≤ m) (c :
   have hpack : ∀ t : Finset (Phase d), (t : Set (Phase d)) ⊆ effExceptionalSet f V ε →
       (t : Set (Phase d)).Pairwise (fun x y => δ ≤ dist x y) → t.card ≤ m := by
     intro t ht hsep
-    exact card_le_of_sigmaSep f m V hV (hσ δ hδ0 hδ1) (by rw [hcδ]; nlinarith [sq_pos_of_pos hε]) t ht hsep
+    exact card_le_of_sigmaSep f m V hV (hσ δ hδ0 hδ1)
+      (by rw [hcδ]; nlinarith [sq_pos_of_pos hε]) t ht hsep
   obtain ⟨s, hs, -, hcover⟩ := exists_finset_cover_of_separated_card_le _ hδ0.le m hpack
   refine ⟨⟨s, hs, hcover⟩, ?_⟩
   calc volume (effExceptionalSet f V ε) ≤ volume (⋃ x ∈ s, closedBall x δ) := measure_mono hcover

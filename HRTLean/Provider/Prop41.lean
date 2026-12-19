@@ -120,11 +120,13 @@ theorem gramEig_last_mul_sub_infDist_sq_le {N : ℕ} (w : Fin N → H) (hN : 0 <
       _ = inner ℂ y (V.starProjection x) := Submodule.inner_starProjection_left_eq_right _ _ _
       _ = ((‖y‖ ^ 2 : ℝ) : ℂ) := by rw [← hy, inner_self_eq_norm_sq_to_K]; push_cast; rfl
   have hCS : ‖y‖ ^ 2 ≤ ∑ k, ‖c k‖ * ‖inner ℂ (w k) x‖ := by
-    have : ‖y‖ ^ 2 = ‖inner ℂ y x‖ := by rw [hyx, Complex.norm_real, Real.norm_of_nonneg (by positivity)]
+    have : ‖y‖ ^ 2 = ‖inner ℂ y x‖ := by
+      rw [hyx, Complex.norm_real, Real.norm_of_nonneg (by positivity)]
     rw [this, ← hc, sum_inner]
     refine (norm_sum_le _ _).trans (le_of_eq (Finset.sum_congr rfl fun k _ => ?_))
     rw [inner_smul_left, norm_mul, RCLike.norm_conj]
-  have hCS2 := Finset.sum_mul_sq_le_sq_mul_sq Finset.univ (fun k => ‖c k‖) (fun k => ‖inner ℂ (w k) x‖)
+  have hCS2 :=
+    Finset.sum_mul_sq_le_sq_mul_sq Finset.univ (fun k => ‖c k‖) (fun k => ‖inner ℂ (w k) x‖)
   have hR := gramEig_last_mul_le w hN c
   rw [hc] at hR
   set lam := gramEig w ⟨N - 1, by omega⟩
