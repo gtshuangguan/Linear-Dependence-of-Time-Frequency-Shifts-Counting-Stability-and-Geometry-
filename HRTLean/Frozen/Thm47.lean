@@ -34,7 +34,7 @@ theorem effExceptionalSet_cover_volume_of_sigmaSep (m : ℕ) (hm : 1 ≤ m) (c :
           effExceptionalSet f V ε ⊆ ⋃ x ∈ s, closedBall x ((ε / ε₀) ^ (1 / q))) ∧
         volume (effExceptionalSet f V ε) ≤ ENNReal.ofReal (C * ε ^ (2 * d / q)) :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact HRT.Provider.effExceptionalSet_cover_volume_of_sigmaSep m hm c hc
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

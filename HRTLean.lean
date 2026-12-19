@@ -29,10 +29,12 @@ public import HRTLean.Frozen.Prop39
 public import HRTLean.Frozen.Prop41
 public import HRTLean.Frozen.TfShiftApplyAe
 public import HRTLean.Frozen.Thm35
+public import HRTLean.Frozen.Thm47
 public import HRTLean.Infra.Character
 public import HRTLean.Infra.CountingFn
 public import HRTLean.Infra.ExpPoly
 public import HRTLean.Infra.Gabor
+public import HRTLean.Infra.Packing
 public import HRTLean.Infra.StftDecay
 public import HRTLean.Infra.TFShift
 public import HRTLean.Provider.Cor36
@@ -46,3 +48,4 @@ public import HRTLean.Provider.Prop39
 public import HRTLean.Provider.Prop41
 public import HRTLean.Provider.TfShiftApplyAe
 public import HRTLean.Provider.Thm35
+public import HRTLean.Provider.Thm47

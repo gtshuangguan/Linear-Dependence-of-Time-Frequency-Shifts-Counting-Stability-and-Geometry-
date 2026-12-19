@@ -36,7 +36,7 @@ Phase 1 is closed: every Phase 1 anchor is sealed and the whole-phase closure au
 | Thm 3.3 | `HRT.posSemidef_projGram_sub_gramBeta` | FROZEN (statement only) |
 | Prop 4.1 | `HRT.effExceptionalSet_subset_iUnion_closedEBall` | PROVED (sealed; seal audit pending) |
 | Prop 4.6 | `HRT.tfae_linearIndependent_sigmaSep_cover` | FROZEN (statement only) |
-| Thm 4.7 | `HRT.effExceptionalSet_cover_volume_of_sigmaSep` | FROZEN (statement only) |
+| Thm 4.7 | `HRT.effExceptionalSet_cover_volume_of_sigmaSep` | PROVED (sealed; seal audit pending) |
 | Prop 4.8 | `HRT.countingFn_eq_least_cover` | FROZEN (statement only) |
 | Cor 4.9 | `HRT.sum_infDist_sq_ge_gramBeta`, `HRT.card_le_of_separated_subset_effExceptionalSet` | FROZEN (statement only) |
 | Thm 4.10 (Theorem B) | `HRT.effExceptionalSet_cover_volume` | FROZEN (statement only) |

@@ -7,7 +7,7 @@ CONVENTIONS: inner product linear in the first slot (source L249; Lean `inner` i
 STANDING_ASSUMPTIONS: -
 EXTERNAL_POLICY: cited results are EXTERNAL nodes; each must be proved in Lean (no axioms) before any dependent node is credited
 FROZEN_ANCHORS: prop:indep, thm:count, cor:ae, cor:rank, prop:superadd, lem:kyfan, thm:gram-projections, prop:localization, prop:hrt-equiv, thm:hrt-volume, prop:counting-covering, cor:quant.dist-sum, cor:quant.in-particular, cor:measure, sec2.3#gram-eig, sec4#Rf
-FROZEN_MANIFEST: manifest/frozen-anchors.json | sha256:e39bc735ee140d3638c0c30f90797e76d63bc27847cdd74e9cfe70035b25a6a4
+FROZEN_MANIFEST: manifest/frozen-anchors.json | sha256:599dd95734f6e5e101f37fe13953d58b48ad30abb42212f9346bdb4f8c8063af
 WRITER: orchestrator-session-01R5qLAp
 GLOBAL_REVIEWER: -
 GLOBAL_REVIEW_REF: -
@@ -1037,9 +1037,9 @@ ROUTE_FOR: -
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: orchestrator-session-01R5qLAp
 REVIEWER: -
-LEAN_STATUS: NOT_STARTED
-LEAN_REF: -
-LEAN_NOTE: -
+LEAN_STATUS: PROVED_HELPER
+LEAN_REF: HRT.exists_finset_cover_of_separated_card_le, HRT.exists_injective_fin_of_le_card
+LEAN_NOTE: Infra/Packing.lean: a separated finite subset of maximal size (Nat.findGreatest) gives the cover by closed delta-balls; general pseudometric space, needs delta >= 0
 NOTE: Same step at L957 (cor:gauss-measure-proof) and L1161 (cor:measure-proof). delta-separated means pairwise dist >= delta (R9).
 
 NODE: sec4#ballvol
@@ -1063,9 +1063,9 @@ ROUTE_FOR: -
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: orchestrator-session-01R5qLAp
 REVIEWER: -
-LEAN_STATUS: NOT_STARTED
-LEAN_REF: -
-LEAN_NOTE: -
+LEAN_STATUS: PROVED_HELPER
+LEAN_REF: HRT.volume_biUnion_closedBall_le, HRT.finrank_phase
+LEAN_NOTE: Infra/Packing.lean: abs(union of closed r-balls over s) <= card s * r^{2d} * abs(B(0,1)) from Measure.addHaar_closedBall; omega_{2d} kept as the Lebesgue measure of the unit ball
 NOTE: Euclidean ball volume on the phase space (Euclidean norm, ruling R1).
 
 NODE: prop:hrt-equiv
@@ -1121,9 +1121,9 @@ EDGE: sec4#ballvol | source/arxiv_version.tex#cor:gauss-measure-proof@L957-L957 
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: orchestrator-session-01R5qLAp
 REVIEWER: -
-LEAN_STATUS: NOT_STARTED
-LEAN_REF: -
-LEAN_NOTE: -
+LEAN_STATUS: PROVED
+LEAN_REF: HRT.effExceptionalSet_cover_volume_of_sigmaSep
+LEAN_NOTE: sealed 2026-12-19 (by exact HRT.Provider.effExceptionalSet_cover_volume_of_sigmaSep m hm c hc); source route with eps_0 = (c/(2(m+1)))^{1/2}, C = m abs(B(0,1)) eps_0^{-2d/q}; separation step HRT.Provider.card_le_of_sigmaSep consumes the sealed Lemma 2.2 export
 NOTE: Proof is 'verbatim' that of cor:gauss-measure (L952-L958) with eps_0 = (c/(2(m+1)))^{1/2}; constants quantified as in ruling R11.
 
 NODE: prop:counting-covering
