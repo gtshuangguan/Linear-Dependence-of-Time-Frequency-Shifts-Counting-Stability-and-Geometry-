@@ -7,7 +7,7 @@ CONVENTIONS: inner product linear in the first slot (source L249; Lean `inner` i
 STANDING_ASSUMPTIONS: -
 EXTERNAL_POLICY: cited results are EXTERNAL nodes; each must be proved in Lean (no axioms) before any dependent node is credited
 FROZEN_ANCHORS: prop:indep, thm:count, cor:ae, cor:rank, prop:superadd, lem:kyfan, thm:gram-projections, prop:localization, prop:hrt-equiv, thm:hrt-volume, prop:counting-covering, cor:quant.dist-sum, cor:quant.in-particular, cor:measure, sec2.3#gram-eig, sec4#Rf
-FROZEN_MANIFEST: manifest/frozen-anchors.json | sha256:8942d1ba4b3814d29f63e3e23234122264fab30b0c1c45f242e53905761dfdbf
+FROZEN_MANIFEST: manifest/frozen-anchors.json | sha256:0cabc9542da03c8e3674cc12f6372765f52cc8c971493692f1fac4e656a2a55a
 WRITER: orchestrator-session-01R5qLAp
 GLOBAL_REVIEWER: -
 GLOBAL_REVIEW_REF: -
@@ -980,9 +980,9 @@ ROUTE_FOR: -
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: orchestrator-session-01R5qLAp
 REVIEWER: -
-LEAN_STATUS: EXTERNAL
+LEAN_STATUS: REPLACED_BY_ROUTE
 LEAN_REF: -
-LEAN_NOTE: -
+LEAN_NOTE: no Lean declaration; used only by lem:blocks, which the Lean routes PR-11 and PR-12 avoid
 NOTE: Used without citation at L996 ('eigenvalues depend continuously on the matrix entries'); Weyl's inequality |lambda_j(A) - lambda_j(B)| <= ||A - B||. Must be proved in Lean.
 
 NODE: lem:blocks
@@ -1011,9 +1011,9 @@ EDGE: ext:eig-continuity | source/arxiv_version.tex#lem:blocks-proof@L996-L996 |
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: orchestrator-session-01R5qLAp
 REVIEWER: -
-LEAN_STATUS: NOT_STARTED
+LEAN_STATUS: REPLACED_BY_ROUTE
 LEAN_REF: -
-LEAN_NOTE: -
+LEAN_NOTE: no Lean declaration; feeds only the source routes prop:hrt-equiv#blocks and prop:counting-covering#blocks, which the Lean proofs replace (PR-11, PR-12)
 NOTE: Not frozen (ruling R12); proved as an internal helper.
 
 NODE: sec4#packing
@@ -1199,11 +1199,11 @@ FROZEN_FILE: HRTLean/Frozen/Prop48.lean
 FROZEN_DECL: HRT.countingFn_eq_least_cover
 FROZEN_ANCHOR_ID: countingFn_eq_least_cover_v1
 FROZEN_ABI_SHA256: 90248d767b05a86031cf28c2857b76e3dddb0558938d3bcf421a8afebeb37e84
-DEPS: lem:kyfan, lem:blocks, prop:superadd, sec3#N1, thm:count, sec4#packing
-ROUTES: -
+DEPS: prop:superadd, sec3#N1, thm:count, sec4#packing
+ROUTES: prop:counting-covering#blocks, prop:counting-covering#riesz
 ROUTE_FOR: -
-EDGE: lem:kyfan | source/arxiv_version.tex#prop:counting-covering-proof@L1059-L1063 | lambda_{m+1} <= (K+1) eps_k^2 -> 0
-EDGE: lem:blocks | source/arxiv_version.tex#prop:counting-covering-proof@L1067-L1075 | block-diagonal limit with rank <= m
+EDGE: prop:counting-covering#blocks | source/arxiv_version.tex#prop:counting-covering-proof@L1059-L1087 | covering part, source route: lambda_{m+1} -> 0 and block-diagonal limit of rank <= m
+EDGE: prop:counting-covering#riesz | external:HRTLean-DEVIATIONS#PR-12 | covering part, Lean route: spanning subsets with a uniform Riesz bound
 EDGE: prop:superadd | source/arxiv_version.tex#prop:counting-covering-proof@L1089-L1094 | superadditivity of N_{d,f}
 EDGE: sec3#N1 | source/arxiv_version.tex#prop:counting-covering-proof@L1089-L1089 | monotonicity of N_{d,f}, from superadditivity and N(1) >= 1
 EDGE: thm:count | source/arxiv_version.tex#prop:counting-covering-proof@L1098-L1100 | N_{d,f}(m) finite, so attained by some V
@@ -1211,10 +1211,68 @@ EDGE: sec4#packing | source/arxiv_version.tex#prop:counting-covering-proof@L1052
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: orchestrator-session-01R5qLAp
 REVIEWER: -
+LEAN_STATUS: PROVED
+LEAN_REF: HRT.countingFn_eq_least_cover
+LEAN_NOTE: sealed 2026-12-19 (by exact HRT.Provider.countingFn_eq_least_cover hd f hf hm); route PR-12 for the covering part (prop:counting-covering#riesz); finiteness of N_{d,f}(m) from thm:count (HRT.Provider.countingFn_ne_top), monotonicity from prop:superadd (HRT.Provider.countingFn_mono); minimality uses lt_iSup on the definition of N_{d,f}, so attainment is not needed
+NOTE: -
+
+NODE: prop:counting-covering#blocks
+KIND: route
+TITLE: Proposition 4.8 covering part, source route through Lemma 2.2 and the compactness Lemma 4.5
+STATEMENT_SOURCE: source/arxiv_version.tex#prop:counting-covering@L1047-L1049
+PROOF_SOURCE: source/arxiv_version.tex#prop:counting-covering-proof@L1052-L1096
+CONTRACT_ID: src.prop:counting-covering#blocks
+CONTRACT_VERSION: 1
+SOURCE_HYPOTHESES: ||f|| = 1; m >= 1; K = N_{d,f}(m)
+SOURCE_QUANTIFIERS: for all delta > 0, exists eps > 0, for all V with dim V <= m
+SOURCE_CONCLUSION: E_eps(f,V) is covered by K balls of radius delta
+CONSTANT_SCOPE: eps depends on f, m, delta
+FROZEN_FILE: -
+FROZEN_DECL: -
+FROZEN_ANCHOR_ID: -
+FROZEN_ABI_SHA256: -
+DEPS: lem:kyfan, lem:blocks
+ROUTES: -
+ROUTE_FOR: prop:counting-covering
+EDGE: lem:kyfan | source/arxiv_version.tex#prop:counting-covering-proof@L1059-L1063 | lambda_{m+1} <= (K+1) eps_k^2 -> 0
+EDGE: lem:blocks | source/arxiv_version.tex#prop:counting-covering-proof@L1067-L1075 | block-diagonal limit with rank <= m
+TOPOLOGY_STATUS: PROPOSED
+EXTRACTOR: orchestrator-session-01R5qLAp
+REVIEWER: -
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
-LEAN_NOTE: -
-NOTE: -
+LEAN_NOTE: not used for Proposition 4.8 in Lean (the Lean proof takes prop:counting-covering#riesz)
+NOTE: The printed argument for the covering part.
+
+NODE: prop:counting-covering#riesz
+KIND: route
+TITLE: Proposition 4.8 covering part, Lean route PR-12: spanning subsets of separated configurations with a uniform Riesz bound
+STATEMENT_SOURCE: source/arxiv_version.tex#prop:counting-covering@L1047-L1049
+PROOF_SOURCE: external:HRTLean-DEVIATIONS#PR-12
+CONTRACT_ID: src.prop:counting-covering#riesz
+CONTRACT_VERSION: 1
+SOURCE_HYPOTHESES: d >= 1; f != 0
+SOURCE_QUANTIFIERS: for all delta > 0, n; exists eta > 0; for all delta-separated z_1..z_n
+SOURCE_CONCLUSION: some S in {1..n} has eta sum_S abs(c_i)^2 <= norm(sum_S c_i pi(z_i)f)^2 for all c and n <= N_{d,f}(#S)
+CONSTANT_SCOPE: eta depends on f, n, delta
+FROZEN_FILE: -
+FROZEN_DECL: -
+FROZEN_ANCHOR_ID: -
+FROZEN_ABI_SHA256: -
+DEPS: lem:chi.4, sec2.1#weyl, ext:strong-continuity, eq:modulus
+ROUTES: -
+ROUTE_FOR: prop:counting-covering
+EDGE: lem:chi.4 | external:HRTLean-DEVIATIONS#PR-12 | decay of V_ff makes cross terms between far groups small
+EDGE: sec2.1#weyl | external:HRTLean-DEVIATIONS#PR-12 | translating a configuration multiplies coefficients by unimodular phases
+EDGE: ext:strong-continuity | external:HRTLean-DEVIATIONS#PR-12 | Riesz bounds persist near a configuration
+EDGE: eq:modulus | external:HRTLean-DEVIATIONS#PR-12 | abs(<pi(z_i)f, pi(z_j)f>) = abs(V_ff(z_j - z_i))
+TOPOLOGY_STATUS: PROPOSED
+EXTRACTOR: orchestrator-session-01R5qLAp
+REVIEWER: -
+LEAN_STATUS: PROVED_HELPER_BY_ROUTE
+LEAN_REF: HRT.Provider.exists_spanning_riesz
+LEAN_NOTE: strong induction on the index set (as PR-11); bounded configurations by compactness with a finite subcover (HRT.Provider.exists_spanning_riesz_bounded, exists_spanning_subset, eventually_riesz); far groups by riesz_of_split and superadditivity of N_{d,f}
+NOTE: Not in the source; added for the Lean proof (ledger row PR-12). Superadditivity (prop:superadd) enters through the owner's DEPS.
 
 NODE: cor:quant#hs
 KIND: step
@@ -1362,16 +1420,16 @@ Regenerated by `proof_depgraph.py`; do not hand-edit.
 
 ### Dashboard
 
-* Total nodes: **48**
+* Total nodes: **50**
 * Frozen anchors: **16**
-* Versioned statement contracts: **48**
-* Total edges: **90**
-* Root-closure nodes: **48**
+* Versioned statement contracts: **50**
+* Total edges: **96**
+* Root-closure nodes: **50**
 * Dependency leaves in root closure: **15**
 * Assumption boundary leaves: **0**
 * External boundary leaves: **5**
-* Alternative routes: **2**
-* Topology review queue: **48**
+* Alternative routes: **4**
+* Topology review queue: **50**
 * Explicit source gaps: **0**
 
 ### Roots
@@ -1414,6 +1472,8 @@ Regenerated by `proof_depgraph.py`; do not hand-edit.
 * `lem:chi.4` [PROPOSED] — V_g f in C_0(R^{2d})
 * `lem:kyfan` [PROPOSED] — Lemma 2.2: lambda_{m+1}(G) <= sum_{i>m} lambda_i(G) <= sum_j dist(v_j,V)^2
 * `prop:counting-covering` [PROPOSED] — Proposition 4.8: N_{d,f}(m) is the least K with uniform K-ball covers of E_eps
+* `prop:counting-covering#blocks` [PROPOSED] — Proposition 4.8 covering part, source route through Lemma 2.2 and the compactness Lemma 4.5
+* `prop:counting-covering#riesz` [PROPOSED] — Proposition 4.8 covering part, Lean route PR-12: spanning subsets of separated configurations with a uniform Riesz bound
 * `prop:hrt-equiv` [PROPOSED] — Proposition 4.6: (m+1)-independence <=> sigma_f(m,delta) > 0 <=> uniform m-ball covering of E_eps
 * `prop:hrt-equiv#blocks` [PROPOSED] — Proposition 4.6 (1)=>(2), source route through the compactness Lemma 4.5
 * `prop:hrt-equiv#riesz` [PROPOSED] — Proposition 4.6 (1)=>(2), Lean route PR-11: uniform Riesz bound on delta-separated configurations
@@ -1495,6 +1555,8 @@ Regenerated by `proof_depgraph.py`; do not hand-edit.
 * `lem:chi.4` [PROPOSED] — V_g f in C_0(R^{2d})
 * `lem:kyfan` [PROPOSED] — Lemma 2.2: lambda_{m+1}(G) <= sum_{i>m} lambda_i(G) <= sum_j dist(v_j,V)^2
 * `prop:counting-covering` [PROPOSED] — Proposition 4.8: N_{d,f}(m) is the least K with uniform K-ball covers of E_eps
+* `prop:counting-covering#blocks` [PROPOSED] — Proposition 4.8 covering part, source route through Lemma 2.2 and the compactness Lemma 4.5
+* `prop:counting-covering#riesz` [PROPOSED] — Proposition 4.8 covering part, Lean route PR-12: spanning subsets of separated configurations with a uniform Riesz bound
 * `prop:hrt-equiv` [PROPOSED] — Proposition 4.6: (m+1)-independence <=> sigma_f(m,delta) > 0 <=> uniform m-ball covering of E_eps
 * `prop:hrt-equiv#blocks` [PROPOSED] — Proposition 4.6 (1)=>(2), source route through the compactness Lemma 4.5
 * `prop:hrt-equiv#riesz` [PROPOSED] — Proposition 4.6 (1)=>(2), Lean route PR-11: uniform Riesz bound on delta-separated configurations

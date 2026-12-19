@@ -32,7 +32,7 @@ theorem countingFn_eq_least_cover (hd : 1 ≤ d) (f : L2 d) (hf : ‖f‖ = 1) {
         FiniteDimensional ℂ V → Module.finrank ℂ V ≤ m → ∃ s : Finset (Phase d), s.card ≤ K' ∧
           effExceptionalSet f V ε ⊆ ⋃ x ∈ s, closedBall x δ} K :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact HRT.Provider.countingFn_eq_least_cover hd f hf hm
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

@@ -1860,7 +1860,7 @@
           "sha256": "d04a424a4000536229bfd2237aaab2f68602844e33750acad0ad376c74d0518d"
         }
       ],
-      "state": "DRAFT_SORRY",
+      "state": "SEALED",
       "prefix_sha256": "a6439defefd55f5859183bbb3e37dcb5bbe98d98e171c97d2bb2199b4d5619be",
       "suffix_sha256": "0c7ddba2a5d4ea659cdf6b9cc0cd6e6d22c4651feb8d5210a05c485699939df9",
       "draft_allowlist": {
