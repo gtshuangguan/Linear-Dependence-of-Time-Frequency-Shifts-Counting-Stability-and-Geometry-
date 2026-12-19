@@ -33,7 +33,7 @@ theorem card_le_of_separated_subset_effExceptionalSet (hd : 1 ≤ d) {m : ℕ} (
       ∀ S : Finset (Phase d), (S : Set (Phase d)) ⊆ effExceptionalSet f V ε →
         (S : Set (Phase d)).Pairwise (fun x y => δ ≤ dist x y) → S.card ≤ m ^ 2 :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact HRT.Provider.card_le_of_separated_subset_effExceptionalSet hd hm hκ0 hκ1 hr hδ
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

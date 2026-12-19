@@ -1,8 +1,11 @@
 module
 
 public import Mathlib
+public import HRTLean.Frozen.Defs.GramBeta
+public import HRTLean.Frozen.Defs.Stft
 import HRTLean.Frozen.GramEigSpec
 import HRTLean.Frozen.Lemma22
+import HRTLean.Frozen.Thm33
 import HRTLean.Provider.Prop46
 
 /-!
@@ -23,8 +26,7 @@ of the rank-one projections. `End(V)` is the span of the `b_s ⊗ b_t*` over an 
 (`riesz_of_posSemidef`, `le_gramEig_last_of_riesz`) and the ordering of `gramEig`.
 
 The export `sum_infDist_sq_ge_gramBeta` applies `sum_infDist_sq_ge_of_posSemidef` to the conclusion
-of Theorem 3.3 (`HRT.posSemidef_projGram_sub_gramBeta`). It is added when Theorem 3.3 is sealed:
-until then that anchor is DRAFT_SORRY and the quarantine guard forbids importing it here.
+of the sealed Theorem 3.3 (`HRT.posSemidef_projGram_sub_gramBeta`).
 -/
 
 public section
@@ -227,6 +229,24 @@ theorem sum_infDist_sq_ge_of_posSemidef {N : ℕ} (u : Fin N → E) (hu : ∀ i,
   linarith
 
 end RankOne
+
+section Export
+
+variable {d : ℕ}
+
+/-- Corollary 4.9, inequality (eq:dist-sum). -/
+theorem sum_infDist_sq_ge_gramBeta (hd : 1 ≤ d) (f : L2 d) (hf : ‖f‖ = 1) {κ r : ℝ}
+    (hκ0 : 0 < κ) (hκ1 : κ < 1) (hr : 0 < r) (hfr : ∀ w : Phase d, ‖w‖ ≤ r → κ ≤ ‖stft f f w‖)
+    {N : ℕ} (hN : 2 ≤ N) {δ : ℝ} (hδ : 0 < δ) (Z : Fin N → Phase d)
+    (hZ : ∀ i j, i ≠ j → δ ≤ dist (Z i) (Z j)) (V : Submodule ℂ (L2 d)) [FiniteDimensional ℂ V]
+    {m : ℕ} (hV : Module.finrank ℂ V ≤ m) (hmN : m ^ 2 < N) :
+    ((N : ℝ) - m ^ 2) / 2 * gramBeta d N r κ δ ≤
+      ∑ i, infDist (tfShift (Z i) f) (V : Set (L2 d)) ^ 2 :=
+  sum_infDist_sq_ge_of_posSemidef (fun i => tfShift (Z i) f)
+    (fun i => by rw [LinearIsometry.norm_map, hf])
+    (HRT.posSemidef_projGram_sub_gramBeta hd f hf hκ0 hκ1 hr hfr hN hδ Z hZ).2 V hV hmN
+
+end Export
 
 end HRT.Provider
 

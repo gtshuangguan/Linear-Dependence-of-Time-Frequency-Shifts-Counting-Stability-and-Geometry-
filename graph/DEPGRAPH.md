@@ -7,7 +7,7 @@ CONVENTIONS: inner product linear in the first slot (source L249; Lean `inner` i
 STANDING_ASSUMPTIONS: -
 EXTERNAL_POLICY: cited results are EXTERNAL nodes; each must be proved in Lean (no axioms) before any dependent node is credited
 FROZEN_ANCHORS: prop:indep, thm:count, cor:ae, cor:rank, prop:superadd, lem:kyfan, thm:gram-projections, prop:localization, prop:hrt-equiv, thm:hrt-volume, prop:counting-covering, cor:quant.dist-sum, cor:quant.in-particular, cor:measure, sec2.3#gram-eig, sec4#Rf
-FROZEN_MANIFEST: manifest/frozen-anchors.json | sha256:0cabc9542da03c8e3674cc12f6372765f52cc8c971493692f1fac4e656a2a55a
+FROZEN_MANIFEST: manifest/frozen-anchors.json | sha256:88ecf2ba5fe50c0b3f21f0b3fb4c81a84789e2a0437caf9314de19e824a90094
 WRITER: orchestrator-session-01R5qLAp
 GLOBAL_REVIEWER: -
 GLOBAL_REVIEW_REF: -
@@ -598,9 +598,9 @@ ROUTE_FOR: -
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: orchestrator-session-01R5qLAp
 REVIEWER: -
-LEAN_STATUS: EXTERNAL
-LEAN_REF: -
-LEAN_NOTE: -
+LEAN_STATUS: PROVED_HELPER
+LEAN_REF: HRT.Moyal.integral_conj_V_mul_V, HRT.Moyal.integrable_norm_V_sq
+LEAN_NOTE: proved in Infra/Moyal (Mathlib convention: int conj(V_{g2}f2) V_{g1}f1 = <f2,f1> <g1,g2>) from Mathlib's L2 Plancherel (Lp.fourierTransformₗᵢ): the L2 transform agrees a.e. with the Fourier integral on L1 ∩ L2 (fourier_toLp_ae, via tempered distributions), V_g f(x,.) is the Fourier transform of t -> conj(g(t-x)) f(t), Parseval for a.e. x, Tonelli/Fubini on R^d x R^d; standard axioms
 NOTE: Cited at L311-L313 as [Gr01, Theorem 3.2.1]. Must be proved in Lean (EXTERNAL_POLICY); Mathlib has no STFT, so this needs Plancherel on L^2(R^d).
 
 NODE: eq:fwp
@@ -625,9 +625,9 @@ EDGE: ext:moyal | source/arxiv_version.tex#sec2.2-fourier-wigner@L311-L315 | Moy
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: orchestrator-session-01R5qLAp
 REVIEWER: -
-LEAN_STATUS: NOT_STARTED
+LEAN_STATUS: REPLACED_BY_ROUTE
 LEAN_REF: -
-LEAN_NOTE: -
+LEAN_NOTE: no Lean declaration; feeds only the source route thm:gram-projections#hs, which the Lean proof replaces (thm:gram-projections#moyal, PR-14)
 NOTE: Only finite-rank X = sum_j c_j P_{z_j} is consumed (thm:gram-projections#cAc), where sesquilinearity alone suffices; no density argument is needed downstream.
 
 NODE: lem:chi.3
@@ -752,9 +752,37 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
+DEPS: -
+ROUTES: thm:gram-projections#hs, thm:gram-projections#moyal
+ROUTE_FOR: -
+EDGE: thm:gram-projections#hs | source/arxiv_version.tex#thm:gram-projections-proof@L415-L417 | source route: <Ac,c> = HS-norm(T)^2 and the Fourier-Wigner Plancherel identity
+EDGE: thm:gram-projections#moyal | external:HRTLean-DEVIATIONS#PR-14 | Lean route: expand the quadratic form and integrate int abs(V_ff)^2 e^{2 pi i omega(z,.)} = abs(V_ff(z))^2
+TOPOLOGY_STATUS: PROPOSED
+EXTRACTOR: orchestrator-session-01R5qLAp
+REVIEWER: -
+LEAN_STATUS: PROVED_HELPER
+LEAN_REF: HRT.Moyal.sum_conj_mul_norm_stft_sq
+LEAN_NOTE: stated as sum_{i,j} conj(c_i) c_j abs(V_ff(z_j - z_i))^2 = int_{R^d x R^d} abs(V_ff)^2 abs(sum_j c_j e^{2 pi i omega(z_j,.)})^2; the entries a_ij = abs(V_ff(z_j - z_i))^2 by eq:modulus (HRT.norm_inner_tfShift_tfShift_eq); route thm:gram-projections#moyal; does not use norm(f) = 1
+NOTE: Equivalent pointwise form: int |V_ff(w)|^2 e^{2 pi i omega(z,w)} dw = |V_ff(z)|^2 (up to the sign convention of omega), which is Moyal with f1 = g1 = f, f2 = g2 = pi(z)f.
+
+NODE: thm:gram-projections#hs
+KIND: route
+TITLE: Theorem 3.3 (eq:cAc), source route through the Hilbert-Schmidt Plancherel identity
+STATEMENT_SOURCE: source/arxiv_version.tex#thm:gram-projections-proof@L415-L418
+PROOF_SOURCE: source/arxiv_version.tex#thm:gram-projections-proof@L415-L418
+CONTRACT_ID: src.thm:gram-projections#hs
+CONTRACT_VERSION: 1
+SOURCE_HYPOTHESES: ||f|| = 1
+SOURCE_QUANTIFIERS: for all z_1..z_N, c in C^N
+SOURCE_CONCLUSION: <Ac,c> = int |V_ff(w)|^2 |sum_j c_j e^{2 pi i omega(z_j,w)}|^2 dw
+CONSTANT_SCOPE: none
+FROZEN_FILE: -
+FROZEN_DECL: -
+FROZEN_ANCHOR_ID: -
+FROZEN_ABI_SHA256: -
 DEPS: prop:indep#trace, eq:fwp
 ROUTES: -
-ROUTE_FOR: -
+ROUTE_FOR: thm:gram-projections#cAc
 EDGE: prop:indep#trace | source/arxiv_version.tex#thm:gram-projections-proof@L415-L415 | S P_z(w) = e^{2 pi i omega(z,w)} conj V_ff(w)
 EDGE: eq:fwp | source/arxiv_version.tex#thm:gram-projections-proof@L415-L417 | <Ac,c> = HS-norm(sum_j c_j P_{z_j})^2 = int abs(S T)^2
 TOPOLOGY_STATUS: PROPOSED
@@ -762,8 +790,38 @@ EXTRACTOR: orchestrator-session-01R5qLAp
 REVIEWER: -
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
-LEAN_NOTE: -
-NOTE: Equivalent pointwise form: int |V_ff(w)|^2 e^{2 pi i omega(z,w)} dw = |V_ff(z)|^2 (up to the sign convention of omega), which is Moyal with f1 = g1 = f, f2 = g2 = pi(z)f.
+LEAN_NOTE: not used for Theorem 3.3 in Lean (the Lean proof takes thm:gram-projections#moyal)
+NOTE: The printed argument for (eq:cAc).
+
+NODE: thm:gram-projections#moyal
+KIND: route
+TITLE: Theorem 3.3 (eq:cAc), Lean route PR-14: Moyal's identity gives int |V_ff(w)|^2 e^{2 pi i omega(z,w)} dw = |V_ff(z)|^2
+STATEMENT_SOURCE: source/arxiv_version.tex#thm:gram-projections-proof@L415-L418
+PROOF_SOURCE: external:HRTLean-DEVIATIONS#PR-14
+CONTRACT_ID: src.thm:gram-projections#moyal
+CONTRACT_VERSION: 1
+SOURCE_HYPOTHESES: f in L^2(R^d)
+SOURCE_QUANTIFIERS: for all z_1..z_N, c in C^N
+SOURCE_CONCLUSION: <Ac,c> = int |V_ff(w)|^2 |sum_j c_j e^{2 pi i omega(z_j,w)}|^2 dw
+CONSTANT_SCOPE: none
+FROZEN_FILE: -
+FROZEN_DECL: -
+FROZEN_ANCHOR_ID: -
+FROZEN_ABI_SHA256: -
+DEPS: ext:moyal, sec2.1#weyl, eq:modulus
+ROUTES: -
+ROUTE_FOR: thm:gram-projections#cAc
+EDGE: ext:moyal | external:HRTLean-DEVIATIONS#PR-14 | Moyal with windows f and pi(z)f gives int conj(V_{pi(z)f} pi(z)f) V_ff = abs(V_ff(z))^2
+EDGE: sec2.1#weyl | external:HRTLean-DEVIATIONS#PR-14 | covariance V_{pi(z)f} pi(z)f (w) = e^{2 pi i omega(w,z)} V_ff(w) from the commutation law
+EDGE: eq:modulus | external:HRTLean-DEVIATIONS#PR-14 | a_ij = abs(<pi(z_i)f, pi(z_j)f>)^2 = abs(V_ff(z_j - z_i))^2
+TOPOLOGY_STATUS: PROPOSED
+EXTRACTOR: orchestrator-session-01R5qLAp
+REVIEWER: -
+LEAN_STATUS: PROVED_HELPER_BY_ROUTE
+LEAN_REF: HRT.Moyal.integral_norm_V_sq_mul_ech, HRT.Moyal.sum_conj_mul_norm_stft_sq
+LEAN_NOTE: integral_norm_V_sq_mul_ech is the pointwise identity; the quadratic form is expanded with e(omega(z_j - z_i, w)) = conj e(omega(z_i, w)) e(omega(z_j, w)) and integrated term by term (abs(V_ff)^2 integrable by ext:moyal)
+NOTE: Not in the source; added for the Lean proof (ledger row PR-14). No Hilbert-Schmidt operators are used.
+
 
 NODE: thm:gram-projections#intphi
 KIND: step
@@ -786,9 +844,9 @@ ROUTE_FOR: -
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: orchestrator-session-01R5qLAp
 REVIEWER: -
-LEAN_STATUS: NOT_STARTED
-LEAN_REF: -
-LEAN_NOTE: -
+LEAN_STATUS: PROVED_HELPER_BY_ROUTE
+LEAN_REF: HRT.ExpSum.integral_cos_pow_ge, HRT.ExpSum.Lam_zero_one
+LEAN_NOTE: only int_Q phi >= (2s/(N+1))^n is proved (via cos(pi t/(2s)) >= 1 - |t|/s, as in the source); smoothness of phi and vanishing derivatives on dQ are not needed by route PR-14 (the duality is proved from the cosine expansion of phi)
 NOTE: Concavity bound cos(pi t/(2s)) >= 1 - |t|/s on [-s,s] (L439).
 
 NODE: thm:gram-projections#dual
@@ -813,9 +871,9 @@ EDGE: thm:gram-projections#intphi | source/arxiv_version.tex#thm:gram-projection
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: orchestrator-session-01R5qLAp
 REVIEWER: -
-LEAN_STATUS: NOT_STARTED
-LEAN_REF: -
-LEAN_NOTE: -
+LEAN_STATUS: PROVED_HELPER_BY_ROUTE
+LEAN_REF: HRT.ExpSum.integral_Fsum_mul_psibar, HRT.ExpSum.lam1_succ, HRT.ExpSum.alternating_sum_choose_pow
+LEAN_NOTE: route PR-14: conj psi_i on Q is defined by its expansion psibar = e_{-nu_i} sum_q A_q m_i(Xi_q) e_{-Xi_q}; int_Q F psibar_i = c_i int_Q phi reduces to the one-variable identity lam_eta(k+1) = eta lam_eta(k) (fundamental theorem of calculus on [-s,s], boundary terms vanish by finite differences) instead of integration by parts in 2d variables; Cauchy-Schwarz is in HRT.ExpSum.expSum_lower_bound
 NOTE: -
 
 NODE: thm:gram-projections#psinorm
@@ -839,9 +897,9 @@ ROUTE_FOR: -
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: orchestrator-session-01R5qLAp
 REVIEWER: -
-LEAN_STATUS: NOT_STARTED
-LEAN_REF: -
-LEAN_NOTE: -
+LEAN_STATUS: PROVED_HELPER
+LEAN_REF: HRT.ExpSum.norm_psibar_le
+LEAN_NOTE: pointwise bound abs(psibar_i) <= (1 + sqrt(n) N/(4 s delta))^{N-1} on Q, which is (1 + dN/(2 r delta))^{N-1} for n = 2d, s = r/sqrt(2d); the L^2 bound is taken inside HRT.ExpSum.expSum_lower_bound
 NOTE: Uses the cosine expansion of phi with nonnegative weights a_q summing to 1 and |xi_q| <= dN/(2r) (L466-L482).
 
 NODE: thm:gram-projections
@@ -869,9 +927,9 @@ EDGE: thm:gram-projections#psinorm | source/arxiv_version.tex#thm:gram-projectio
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: orchestrator-session-01R5qLAp
 REVIEWER: -
-LEAN_STATUS: NOT_STARTED
-LEAN_REF: -
-LEAN_NOTE: -
+LEAN_STATUS: PROVED
+LEAN_REF: HRT.posSemidef_projGram_sub_gramBeta
+LEAN_NOTE: sealed 2026-12-19 (by exact HRT.Provider.posSemidef_projGram_sub_gramBeta hd f hf hκ0 hκ1 hr hfr hN hδ Z hZ); route PR-14 for thm:gram-projections#cAc and the test functions; Q is the preimage of [-s,s]^{d+d} under the measure-preserving isometry R^d x R^d = R^{d+d} (HRT.Moyal.phaseEuclid) with nu_j = J z_j; beta matched by HRT.gramBeta_eq; the hypotheses norm(f) = 1 and kappa < 1 are not used by the proof
 NOTE: beta fixed explicitly by (eq:beta) (ruling R10, D-10).
 
 NODE: sec4#Rf
@@ -1324,9 +1382,9 @@ EDGE: cor:quant#hs | source/arxiv_version.tex#cor:quant-proof@L1121-L1123 | per-
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: orchestrator-session-01R5qLAp
 REVIEWER: -
-LEAN_STATUS: PARTIAL
-LEAN_REF: HRT.Provider.sum_infDist_sq_ge_of_posSemidef
-LEAN_NOTE: proof complete given A >= beta I (sum_infDist_sq_ge_of_posSemidef, standard axioms); the export applying thm:gram-projections (DRAFT_SORRY, quarantined) is added and sealed after Thm 3.3
+LEAN_STATUS: PROVED
+LEAN_REF: HRT.sum_infDist_sq_ge_gramBeta
+LEAN_NOTE: sealed 2026-12-19 (by exact HRT.Provider.sum_infDist_sq_ge_gramBeta hd f hf hκ0 hκ1 hr hfr hN hδ Z hZ V hV hmN); HRT.Provider.sum_infDist_sq_ge_of_posSemidef applied to the frozen thm:gram-projections; route PR-13 for cor:quant#hs
 NOTE: -
 
 NODE: cor:quant.in-particular
@@ -1352,9 +1410,9 @@ EDGE: thm:gram-projections | source/arxiv_version.tex#cor:quant-proof@L1129-L112
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: orchestrator-session-01R5qLAp
 REVIEWER: -
-LEAN_STATUS: PARTIAL
-LEAN_REF: HRT.Provider.card_le_of_separated_subset_aux
-LEAN_NOTE: source route, eps = sqrt(beta/(4N)); beta > 0 proved directly (gramBeta_pos); card_le_of_separated_subset_aux takes dist-sum as a hypothesis; the export using the frozen cor:quant.dist-sum is added and sealed after Thm 3.3
+LEAN_STATUS: PROVED
+LEAN_REF: HRT.card_le_of_separated_subset_effExceptionalSet
+LEAN_NOTE: sealed 2026-12-19 (by exact HRT.Provider.card_le_of_separated_subset_effExceptionalSet hd hm hκ0 hκ1 hr hδ); source route, eps = sqrt(beta/(4N)); beta > 0 by HRT.gramBeta_pos; uses the frozen cor:quant.dist-sum at N = m^2 + 1
 NOTE: Split from cor:quant by ruling R12 (INDEPENDENT_BY_AUTHOR); eps uniform in f and V.
 
 NODE: cor:measure#beta
@@ -1420,16 +1478,16 @@ Regenerated by `proof_depgraph.py`; do not hand-edit.
 
 ### Dashboard
 
-* Total nodes: **50**
+* Total nodes: **52**
 * Frozen anchors: **16**
-* Versioned statement contracts: **50**
-* Total edges: **96**
-* Root-closure nodes: **50**
+* Versioned statement contracts: **52**
+* Total edges: **101**
+* Root-closure nodes: **52**
 * Dependency leaves in root closure: **15**
 * Assumption boundary leaves: **0**
 * External boundary leaves: **5**
-* Alternative routes: **4**
-* Topology review queue: **50**
+* Alternative routes: **6**
+* Topology review queue: **52**
 * Explicit source gaps: **0**
 
 ### Roots
@@ -1498,7 +1556,9 @@ Regenerated by `proof_depgraph.py`; do not hand-edit.
 * `thm:gram-projections` [PROPOSED] — Theorem 3.3: A = (|<pi(z_i)f, pi(z_j)f>|^2) >= beta I_N with explicit beta
 * `thm:gram-projections#cAc` [PROPOSED] — <Ac,c> = int |V_ff(w)|^2 |sum_j c_j e^{2 pi i omega(z_j,w)}|^2 dw
 * `thm:gram-projections#dual` [PROPOSED] — |c_i| int phi <= ||F||_{L^2(Q)} ||psi_i||_{L^2}
+* `thm:gram-projections#hs` [PROPOSED] — Theorem 3.3 (eq:cAc), source route through the Hilbert-Schmidt Plancherel identity
 * `thm:gram-projections#intphi` [PROPOSED] — Cutoff phi = prod cos^N on Q: C^{N-1}, derivatives vanish on dQ, int phi >= (2s/(N+1))^{2d}
+* `thm:gram-projections#moyal` [PROPOSED] — Theorem 3.3 (eq:cAc), Lean route PR-14: Moyal's identity gives int |V_ff(w)|^2 e^{2 pi i omega(z,w)} dw = |V_ff(z)|^2
 * `thm:gram-projections#psinorm` [PROPOSED] — ||psi_i||_2^2 <= (2s)^{2d} (1 + dN/(2 r delta))^{2(N-1)}
 * `thm:hrt-volume` [PROPOSED] — Theorem 4.7: sigma_f(m,delta) >= c delta^{2q} gives m-ball covers of radius (eps/eps_0)^{1/q} and |E_eps| <= C eps^{2d/q}
 
@@ -1581,7 +1641,9 @@ Regenerated by `proof_depgraph.py`; do not hand-edit.
 * `thm:gram-projections` [PROPOSED] — Theorem 3.3: A = (|<pi(z_i)f, pi(z_j)f>|^2) >= beta I_N with explicit beta
 * `thm:gram-projections#cAc` [PROPOSED] — <Ac,c> = int |V_ff(w)|^2 |sum_j c_j e^{2 pi i omega(z_j,w)}|^2 dw
 * `thm:gram-projections#dual` [PROPOSED] — |c_i| int phi <= ||F||_{L^2(Q)} ||psi_i||_{L^2}
+* `thm:gram-projections#hs` [PROPOSED] — Theorem 3.3 (eq:cAc), source route through the Hilbert-Schmidt Plancherel identity
 * `thm:gram-projections#intphi` [PROPOSED] — Cutoff phi = prod cos^N on Q: C^{N-1}, derivatives vanish on dQ, int phi >= (2s/(N+1))^{2d}
+* `thm:gram-projections#moyal` [PROPOSED] — Theorem 3.3 (eq:cAc), Lean route PR-14: Moyal's identity gives int |V_ff(w)|^2 e^{2 pi i omega(z,w)} dw = |V_ff(z)|^2
 * `thm:gram-projections#psinorm` [PROPOSED] — ||psi_i||_2^2 <= (2s)^{2d} (1 + dN/(2 r delta))^{2(N-1)}
 * `thm:hrt-volume` [PROPOSED] — Theorem 4.7: sigma_f(m,delta) >= c delta^{2q} gives m-ball covers of radius (eps/eps_0)^{1/q} and |E_eps| <= C eps^{2d/q}
 

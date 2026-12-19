@@ -32,7 +32,7 @@ theorem sum_infDist_sq_ge_gramBeta (hd : 1 ≤ d) (f : L2 d) (hf : ‖f‖ = 1) 
     ((N : ℝ) - m ^ 2) / 2 * gramBeta d N r κ δ ≤
       ∑ i, infDist (tfShift (Z i) f) (V : Set (L2 d)) ^ 2 :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact HRT.Provider.sum_infDist_sq_ge_gramBeta hd f hf hκ0 hκ1 hr hfr hN hδ Z hZ V hV hmN
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

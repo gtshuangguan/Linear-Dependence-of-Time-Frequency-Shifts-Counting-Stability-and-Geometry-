@@ -4,6 +4,8 @@ public import Mathlib
 public import HRTLean.Frozen.Defs.EffExceptionalSet
 public import HRTLean.Frozen.Defs.GramBeta
 public import HRTLean.Frozen.Defs.Stft
+import HRTLean.Frozen.Cor49Ineq
+import HRTLean.Infra.GramBeta
 import HRTLean.Infra.Packing
 
 /-!
@@ -14,8 +16,7 @@ subset of `E_ε(f,V)` existed, the left side of (eq:dist-sum) would be at most `
 contradicting (eq:dist-sum), whose right side is `β/2`. `ε` depends only on `d, m, r, κ, δ`.
 
 `card_le_of_separated_subset_aux` takes (eq:dist-sum) at `N = m² + 1` as a hypothesis. The export
-applies it to the frozen `HRT.sum_infDist_sq_ge_gramBeta` and is added when that anchor is sealed
-(it is DRAFT_SORRY until Theorem 3.3 is proved, and the quarantine guard forbids importing it).
+applies it to the sealed frozen `HRT.sum_infDist_sq_ge_gramBeta`.
 -/
 
 public section
@@ -30,17 +31,6 @@ open HRT
 
 variable {d : ℕ}
 
-/-- `β(d,N,r,κ,δ) > 0` (every factor of (eq:beta) is positive). -/
-theorem gramBeta_pos {d N : ℕ} (hd : 1 ≤ d) (hN : 1 ≤ N) {r κ δ : ℝ} (hκ0 : 0 < κ) (hr : 0 < r)
-    (hδ : 0 < δ) : 0 < gramBeta d N r κ δ := by
-  unfold gramBeta
-  have hd' : (0 : ℝ) < d := by exact_mod_cast hd
-  have hN' : (0 : ℝ) < N := by exact_mod_cast hN
-  have hs : 0 < Real.sqrt (2 * d) := Real.sqrt_pos.mpr (by positivity)
-  have h1 : 0 < 1 + d * N / (2 * r * δ) := by positivity
-  have h2 : 0 < 2 * r / (Real.sqrt (2 * d) * ((N : ℝ) + 1) ^ 2) := by positivity
-  have h3 := zpow_pos h1 (-(2 * ((N : ℤ) - 1)))
-  positivity
 
 /-- Corollary 4.9 "in particular" from (eq:dist-sum) at `N = m² + 1`: with `ε = √(β/(4N))`,
 `N` points of a `δ`-separated subset of `E_ε(f,V)` would give `β/2 ≤ ∑ dist² ≤ N ε² = β/4`. -/
@@ -81,6 +71,16 @@ theorem card_le_of_separated_subset_aux (hd : 1 ≤ d) {m : ℕ}
   rw [hN1] at h
   have : (N : ℝ) * (β / (4 * N)) = β / 4 := by field_simp
   linarith
+
+/-- Corollary 4.9 (`cor:quant`), "in particular" (`N = m² + 1`). -/
+theorem card_le_of_separated_subset_effExceptionalSet (hd : 1 ≤ d) {m : ℕ} (hm : 1 ≤ m)
+    {κ r δ : ℝ} (hκ0 : 0 < κ) (hκ1 : κ < 1) (hr : 0 < r) (hδ : 0 < δ) :
+    ∃ ε > 0, ∀ f : L2 d, ‖f‖ = 1 → (∀ w : Phase d, ‖w‖ ≤ r → κ ≤ ‖stft f f w‖) →
+      ∀ V : Submodule ℂ (L2 d), FiniteDimensional ℂ V → Module.finrank ℂ V ≤ m →
+      ∀ S : Finset (Phase d), (S : Set (Phase d)) ⊆ effExceptionalSet f V ε →
+        (S : Set (Phase d)).Pairwise (fun x y => δ ≤ dist x y) → S.card ≤ m ^ 2 :=
+  card_le_of_separated_subset_aux hd hκ0 hr hδ fun f hf hfr Z hZ V _ hV =>
+    HRT.sum_infDist_sq_ge_gramBeta hd f hf hκ0 hκ1 hr hfr (by nlinarith) hδ Z hZ V hV (by omega)
 
 end HRT.Provider
 

@@ -2,6 +2,8 @@ module
 
 public import HRTLean.Frozen.Cor36
 public import HRTLean.Frozen.Cor38
+public import HRTLean.Frozen.Cor49Card
+public import HRTLean.Frozen.Cor49Ineq
 public import HRTLean.Frozen.DecayRadiusLtTop
 public import HRTLean.Frozen.Defs.Character
 public import HRTLean.Frozen.Defs.CountingFn
@@ -30,6 +32,7 @@ public import HRTLean.Frozen.Prop41
 public import HRTLean.Frozen.Prop46
 public import HRTLean.Frozen.Prop48
 public import HRTLean.Frozen.TfShiftApplyAe
+public import HRTLean.Frozen.Thm33
 public import HRTLean.Frozen.Thm35
 public import HRTLean.Frozen.Thm47
 public import HRTLean.Infra.Character
@@ -37,11 +40,15 @@ public import HRTLean.Infra.CountingFn
 public import HRTLean.Infra.ExpPoly
 public import HRTLean.Infra.ExpSum
 public import HRTLean.Infra.Gabor
+public import HRTLean.Infra.GramBeta
+public import HRTLean.Infra.Moyal
 public import HRTLean.Infra.Packing
 public import HRTLean.Infra.StftDecay
 public import HRTLean.Infra.TFShift
 public import HRTLean.Provider.Cor36
 public import HRTLean.Provider.Cor38
+public import HRTLean.Provider.Cor49Card
+public import HRTLean.Provider.Cor49Ineq
 public import HRTLean.Provider.DecayRadiusLtTop
 public import HRTLean.Provider.GramEigSpec
 public import HRTLean.Provider.GramEigUnique
@@ -52,5 +59,6 @@ public import HRTLean.Provider.Prop41
 public import HRTLean.Provider.Prop46
 public import HRTLean.Provider.Prop48
 public import HRTLean.Provider.TfShiftApplyAe
+public import HRTLean.Provider.Thm33
 public import HRTLean.Provider.Thm35
 public import HRTLean.Provider.Thm47

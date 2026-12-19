@@ -23,7 +23,8 @@ one-variable identity `λ_η(k+1) = η λ_η(k)` (`lam1_succ`): the fundamental 
 on `[-s, s]`, with vanishing boundary terms because `∑_q (-1)^q C(N,q) p(q) = 0` for `deg p < N`
 (`alternating_sum_choose_pow`). The bounds `∫ φ ≥ (2s/(N+1))^n` (`integral_cos_pow_ge`, via
 `cos(πt/(2s)) ≥ 1 - |t|/s`) and `|psibar_i| ≤ (1 + √n N/(4sδ))^{N-1}` (`norm_psibar_le`) are the
-source's, and Cauchy–Schwarz on `Q` finishes as in the source.
+source's, and Cauchy–Schwarz on `Q` finishes as in the source. This formulation of the test
+functions is part (b) of route PR-14 in `docs/DEVIATIONS.md`.
 -/
 
 public section

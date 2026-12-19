@@ -34,7 +34,7 @@ theorem posSemidef_projGram_sub_gramBeta (hd : 1 ≤ d) (f : L2 d) (hf : ‖f‖
       (Matrix.of (fun i j => ((‖inner ℂ (tfShift (Z i) f) (tfShift (Z j) f)‖ ^ 2 : ℝ) : ℂ)) -
         ((gramBeta d N r κ δ : ℝ) : ℂ) • (1 : Matrix (Fin N) (Fin N) ℂ)).PosSemidef :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact HRT.Provider.posSemidef_projGram_sub_gramBeta hd f hf hκ0 hκ1 hr hfr hN hδ Z hZ
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 
