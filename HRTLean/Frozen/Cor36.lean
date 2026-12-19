@@ -29,7 +29,7 @@ theorem dependentTuples_isClosed_measure_zero (hd : 1 ≤ d) (f : L2 d) (hf : f 
       ∀ᵐ zs ∂(volume : Measure (Fin N → Phase d)),
         LinearIndependent ℂ (fun i => tfShift (zs i) f) :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact HRT.Provider.dependentTuples_isClosed_measure_zero hd f hf hN
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

@@ -899,7 +899,7 @@
           "sha256": "d04a424a4000536229bfd2237aaab2f68602844e33750acad0ad376c74d0518d"
         }
       ],
-      "state": "DRAFT_SORRY",
+      "state": "SEALED",
       "prefix_sha256": "35689e7a9241353a985136739c0d28c373c8891409ba8cb573e68418c695a136",
       "suffix_sha256": "0c7ddba2a5d4ea659cdf6b9cc0cd6e6d22c4651feb8d5210a05c485699939df9",
       "draft_allowlist": {

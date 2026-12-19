@@ -1,5 +1,6 @@
 module
 
+public import HRTLean.Frozen.Cor36
 public import HRTLean.Frozen.Cor38
 public import HRTLean.Frozen.Defs.Character
 public import HRTLean.Frozen.Defs.CountingFn
@@ -24,6 +25,7 @@ public import HRTLean.Infra.ExpPoly
 public import HRTLean.Infra.Gabor
 public import HRTLean.Infra.StftDecay
 public import HRTLean.Infra.TFShift
+public import HRTLean.Provider.Cor36
 public import HRTLean.Provider.Cor38
 public import HRTLean.Provider.Prop31
 public import HRTLean.Provider.Prop39

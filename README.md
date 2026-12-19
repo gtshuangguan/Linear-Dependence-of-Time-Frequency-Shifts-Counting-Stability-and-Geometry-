@@ -14,7 +14,7 @@ Scott Armstrong's LeanAutoformalizationSkills (`lean-orchestrator`, `lean-statem
 | π(z) characterization | `HRT.tfShift_apply_ae` | PROVED (sealed) |
 | Prop 3.1 | `HRT.projTF_linearIndependent` | PROVED (sealed, independent seal audit PASS) |
 | Thm 3.5 (Theorem A) | `HRT.exceptionalSet_encard_le` | PROVED (sealed, independent seal audit PASS) |
-| Cor 3.6 | `HRT.dependentTuples_isClosed_measure_zero` | FROZEN_UNPROVED |
+| Cor 3.6 | `HRT.dependentTuples_isClosed_measure_zero` | PROVED (sealed; seal audit pending) |
 | Cor 3.8 | `HRT.ceil_sqrt_le_finrank_gaborSpan` | PROVED (sealed, independent seal audit PASS) |
 | Prop 3.9 | `HRT.countingFn_superadditive` | PROVED (sealed, independent seal audit PASS) |
 

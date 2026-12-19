@@ -7,7 +7,7 @@ CONVENTIONS: inner product linear in the first slot (source L249; Lean `inner` i
 STANDING_ASSUMPTIONS: -
 EXTERNAL_POLICY: cited results are EXTERNAL nodes; each must be proved in Lean (no axioms) before any dependent node is credited
 FROZEN_ANCHORS: prop:indep, thm:count, cor:ae, cor:rank, prop:superadd
-FROZEN_MANIFEST: manifest/frozen-anchors.json | sha256:be5f8d80f89c5d4d7267ebd297932cb65c2e13609a5544c3f4c4b923224ee687
+FROZEN_MANIFEST: manifest/frozen-anchors.json | sha256:11a7b4d48561f1b3ff80529656f0e1cf54ed483734e514b1e19079d4b2e41d8e
 WRITER: orchestrator-session-01R5qLAp
 GLOBAL_REVIEWER: -
 GLOBAL_REVIEW_REF: -
@@ -450,16 +450,16 @@ FROZEN_ABI_SHA256: cd319e2460ef96d7b238cce53c54c0fcee7498ff55446228692765f3de696
 DEPS: ext:strong-continuity, lem:chi.2, eq:modulus, thm:count
 ROUTES: -
 ROUTE_FOR: -
-EDGE: ext:strong-continuity | source/arxiv_version.tex#cor:ae-proof@L604-L604 | Gram determinant continuous
-EDGE: lem:chi.2 | source/arxiv_version.tex#cor:ae-proof@L610-L610 | N = 2 case: D_2 is the diagonal
+EDGE: ext:strong-continuity | source/arxiv_version.tex#cor:ae-proof@L604-L604 | Gram determinant continuous (Lean: openness of independent tuples, route PR-8)
+EDGE: lem:chi.2 | source/arxiv_version.tex#cor:ae-proof@L610-L610 | N = 2 case: D_2 is the diagonal (Lean: covered by the general step, route PR-8)
 EDGE: eq:modulus | source/arxiv_version.tex#cor:ae-proof@L610-L610 | abs <pi(z_1)f,pi(z_2)f>abs  = abs V_ff(z_2-z_1)abs 
 EDGE: thm:count | source/arxiv_version.tex#cor:ae-proof@L612-L612 | fibres are finite; Tonelli
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: orchestrator-session-01R5qLAp
 REVIEWER: -
-LEAN_STATUS: NOT_STARTED
-LEAN_REF: -
-LEAN_NOTE: -
+LEAN_STATUS: PROVED
+LEAN_REF: HRT.dependentTuples_isClosed_measure_zero
+LEAN_NOTE: sealed 2026-12-19 (by exact HRT.Provider.dependentTuples_isClosed_measure_zero hd f hf hN); route PR-8: closed because independent tuples form an open set (no Gram determinant); null by induction from N = 0 splitting off the first point, slices finite by HRT.Provider.finite_exceptionalSet (Theorem 3.5, or at most one point in dimension 1), Tonelli via Measure.prod_apply_symm; independent seal audit pending
 NOTE: -
 
 NODE: cor:rank
