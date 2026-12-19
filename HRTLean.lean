@@ -2,19 +2,27 @@ module
 
 public import HRTLean.Frozen.Cor36
 public import HRTLean.Frozen.Cor38
+public import HRTLean.Frozen.DecayRadiusLtTop
 public import HRTLean.Frozen.Defs.Character
 public import HRTLean.Frozen.Defs.CountingFn
+public import HRTLean.Frozen.Defs.DecayRadius
 public import HRTLean.Frozen.Defs.DependentTuples
+public import HRTLean.Frozen.Defs.EffExceptionalSet
 public import HRTLean.Frozen.Defs.ExceptionalSet
 public import HRTLean.Frozen.Defs.GaborSpan
+public import HRTLean.Frozen.Defs.GramBeta
+public import HRTLean.Frozen.Defs.GramEig
 public import HRTLean.Frozen.Defs.L2
 public import HRTLean.Frozen.Defs.Modulation
 public import HRTLean.Frozen.Defs.Phase
 public import HRTLean.Frozen.Defs.ProjTF
 public import HRTLean.Frozen.Defs.Rd
+public import HRTLean.Frozen.Defs.SigmaSep
 public import HRTLean.Frozen.Defs.Stft
 public import HRTLean.Frozen.Defs.TfShift
 public import HRTLean.Frozen.Defs.Translation
+public import HRTLean.Frozen.GramEigSpec
+public import HRTLean.Frozen.GramEigUnique
 public import HRTLean.Frozen.Prop31
 public import HRTLean.Frozen.Prop39
 public import HRTLean.Frozen.TfShiftApplyAe
@@ -27,6 +35,9 @@ public import HRTLean.Infra.StftDecay
 public import HRTLean.Infra.TFShift
 public import HRTLean.Provider.Cor36
 public import HRTLean.Provider.Cor38
+public import HRTLean.Provider.DecayRadiusLtTop
+public import HRTLean.Provider.GramEigSpec
+public import HRTLean.Provider.GramEigUnique
 public import HRTLean.Provider.Prop31
 public import HRTLean.Provider.Prop39
 public import HRTLean.Provider.TfShiftApplyAe

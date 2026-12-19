@@ -9,6 +9,8 @@ Scott Armstrong's LeanAutoformalizationSkills (`lean-orchestrator`, `lean-statem
 
 ## Status (2026-12-19)
 
+### Phase 1 (counting): closed
+
 | Paper | Lean export | State |
 |---|---|---|
 | π(z) characterization | `HRT.tfShift_apply_ae` | PROVED (sealed) |
@@ -20,10 +22,27 @@ Scott Armstrong's LeanAutoformalizationSkills (`lean-orchestrator`, `lean-statem
 
 Cor 3.7 is the same statement as Thm 3.5 (ruling R5, finding E-1).
 
-Phase 1 is closed: every frozen anchor is sealed, the library has no `sorry`, and the
-whole-phase closure audit passed (`docs/audits/2026-12-19-cor36-phase1-seal-audit.md`).
-Phase 1 scope is the anchor set above (ledger entry S-1). Theorem 3.3, Remarks 3.2 and 3.4,
-Lemma 2.1(3) and Lemma 2.2 are in §2–3 but are used only in §4–5 and are deferred to Phase 2.
+Phase 1 is closed: every Phase 1 anchor is sealed and the whole-phase closure audit passed
+(`docs/audits/2026-12-19-cor36-phase1-seal-audit.md`). Phase 1 scope is the anchor set above
+(ledger entry S-1).
+
+### Phase 2 (stability, Theorem B): frozen 2026-12-19, proofs in progress
+
+| Paper | Lean export | State |
+|---|---|---|
+| λ_k of a Gram matrix: characterization | `HRT.gramEig_spec`, `HRT.gramEig_unique` | PROVED (sealed) |
+| R_f(t) < ∞ | `HRT.decayRadius_lt_top` | PROVED (sealed) |
+| Lemma 2.2 | `HRT.gramEig_le_sum_infDist_sq` | FROZEN (statement only) |
+| Thm 3.3 | `HRT.posSemidef_projGram_sub_gramBeta` | FROZEN (statement only) |
+| Prop 4.1 | `HRT.effExceptionalSet_subset_iUnion_closedEBall` | FROZEN (statement only) |
+| Prop 4.6 | `HRT.tfae_linearIndependent_sigmaSep_cover` | FROZEN (statement only) |
+| Thm 4.7 | `HRT.effExceptionalSet_cover_volume_of_sigmaSep` | FROZEN (statement only) |
+| Prop 4.8 | `HRT.countingFn_eq_least_cover` | FROZEN (statement only) |
+| Cor 4.9 | `HRT.sum_infDist_sq_ge_gramBeta`, `HRT.card_le_of_separated_subset_effExceptionalSet` | FROZEN (statement only) |
+| Thm 4.10 (Theorem B) | `HRT.effExceptionalSet_cover_volume` | FROZEN (statement only) |
+
+Theorem B is Thm 4.10 at κ = 1/2; Lemma 4.5 is proved inside Props 4.6 and 4.8, not frozen
+(ledger S-2). Rulings R7–R12: `docs/approvals/2026-12-19-phase2.md`, `docs/DEVIATIONS.md`.
 
 ## Layout
 

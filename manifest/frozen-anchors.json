@@ -1056,6 +1056,1030 @@
         "frozen_paths": [],
         "audit_paths": []
       }
+    },
+    {
+      "id": "gramEig_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "Shuang Guan",
+        "approved_at": "2026-12-19",
+        "approval_ref": "docs/approvals/2026-12-19-phase2.md",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "sha256:365cb4a30e5d1f7148eb60503bce438b2a5b906d9ad3297bbef05c856be2dc18",
+        "range": "source/arxiv_version.tex:321-323"
+      },
+      "contract": {
+        "id": "paper.def.gramEigenvalues",
+        "version": "1"
+      },
+      "path": "HRTLean/Frozen/Defs/GramEig.lean",
+      "export": "HRT.gramEig",
+      "split_policy": {
+        "source_group": "paper.def.gramEigenvalues",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "docs/approvals/2026-12-19-phase2.md"
+      },
+      "abi_sha256": "123ff69694cc53064e90ad7336a816b52dbf7d59fed263ca84a635c046ca39d1",
+      "definition_closure": [],
+      "state": "SEALED",
+      "full_file_sha256": "f01d2b13e5da63b82ee2e05c75347e7f1fae9ba8d827b5ec15e8eebb89680ba6"
+    },
+    {
+      "id": "effExceptionalSet_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "Shuang Guan",
+        "approved_at": "2026-12-19",
+        "approval_ref": "docs/approvals/2026-12-19-phase2.md",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "sha256:365cb4a30e5d1f7148eb60503bce438b2a5b906d9ad3297bbef05c856be2dc18",
+        "range": "source/arxiv_version.tex:816-818"
+      },
+      "contract": {
+        "id": "paper.def.E_eps",
+        "version": "1"
+      },
+      "path": "HRTLean/Frozen/Defs/EffExceptionalSet.lean",
+      "export": "HRT.effExceptionalSet",
+      "split_policy": {
+        "source_group": "paper.def.E_eps",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "docs/approvals/2026-12-19-phase2.md"
+      },
+      "abi_sha256": "73f7e8b73917be1a52774647072ccdc88a9e459229cf949181e0827b59ed37e3",
+      "definition_closure": [
+        {
+          "path": "HRTLean/Frozen/Defs/L2.lean",
+          "sha256": "74a99b8d13f0d161051935a6a8519e23f65dd78713c65ce40523965d7b786e75"
+        },
+        {
+          "path": "HRTLean/Frozen/Defs/Modulation.lean",
+          "sha256": "5be56cf3faa31353ac1c89b8f6a0e21ba95ceb30000c4294d8cf23e92376d9d1"
+        },
+        {
+          "path": "HRTLean/Frozen/Defs/Phase.lean",
+          "sha256": "bb7869a115bb32ba4e58faa3fb50f2d8fe602730ae511aad8f74196693131a7d"
+        },
+        {
+          "path": "HRTLean/Frozen/Defs/Rd.lean",
+          "sha256": "a65bf2cc0e8fa78774301b35784662b0566b2497a975a55eb04f3cc0d9f0e35b"
+        },
+        {
+          "path": "HRTLean/Frozen/Defs/TfShift.lean",
+          "sha256": "ed84f49135c21c73abbbd3f2b0fd26c145a44f8aa319a1f39319d0c2224ddb01"
+        },
+        {
+          "path": "HRTLean/Frozen/Defs/Translation.lean",
+          "sha256": "d04a424a4000536229bfd2237aaab2f68602844e33750acad0ad376c74d0518d"
+        }
+      ],
+      "state": "SEALED",
+      "full_file_sha256": "af0a81397fde217b2fb85ae1fe9c0df29ac35e20c5a49d5442cf0795e4183400"
+    },
+    {
+      "id": "decayRadius_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "Shuang Guan",
+        "approved_at": "2026-12-19",
+        "approval_ref": "docs/approvals/2026-12-19-phase2.md",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "sha256:365cb4a30e5d1f7148eb60503bce438b2a5b906d9ad3297bbef05c856be2dc18",
+        "range": "source/arxiv_version.tex:825-829"
+      },
+      "contract": {
+        "id": "paper.def.R_f",
+        "version": "1"
+      },
+      "path": "HRTLean/Frozen/Defs/DecayRadius.lean",
+      "export": "HRT.decayRadius",
+      "split_policy": {
+        "source_group": "paper.def.R_f",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "docs/approvals/2026-12-19-phase2.md"
+      },
+      "abi_sha256": "b25ab8a01736f4aa03031b754a6a06434136fdb75f33e9e012352e24c3de6802",
+      "definition_closure": [
+        {
+          "path": "HRTLean/Frozen/Defs/L2.lean",
+          "sha256": "74a99b8d13f0d161051935a6a8519e23f65dd78713c65ce40523965d7b786e75"
+        },
+        {
+          "path": "HRTLean/Frozen/Defs/Modulation.lean",
+          "sha256": "5be56cf3faa31353ac1c89b8f6a0e21ba95ceb30000c4294d8cf23e92376d9d1"
+        },
+        {
+          "path": "HRTLean/Frozen/Defs/Phase.lean",
+          "sha256": "bb7869a115bb32ba4e58faa3fb50f2d8fe602730ae511aad8f74196693131a7d"
+        },
+        {
+          "path": "HRTLean/Frozen/Defs/Rd.lean",
+          "sha256": "a65bf2cc0e8fa78774301b35784662b0566b2497a975a55eb04f3cc0d9f0e35b"
+        },
+        {
+          "path": "HRTLean/Frozen/Defs/Stft.lean",
+          "sha256": "cd9e33a87fee7dbb6d95920919919734592d13b3d610b2ed41a87c76845c4b45"
+        },
+        {
+          "path": "HRTLean/Frozen/Defs/TfShift.lean",
+          "sha256": "ed84f49135c21c73abbbd3f2b0fd26c145a44f8aa319a1f39319d0c2224ddb01"
+        },
+        {
+          "path": "HRTLean/Frozen/Defs/Translation.lean",
+          "sha256": "d04a424a4000536229bfd2237aaab2f68602844e33750acad0ad376c74d0518d"
+        }
+      ],
+      "state": "SEALED",
+      "full_file_sha256": "7c4d3dc14b4b266395c38022c4116d6090c8212888df0d1ebbd401c12120cea4"
+    },
+    {
+      "id": "sigmaSep_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "Shuang Guan",
+        "approved_at": "2026-12-19",
+        "approval_ref": "docs/approvals/2026-12-19-phase2.md",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "sha256:365cb4a30e5d1f7148eb60503bce438b2a5b906d9ad3297bbef05c856be2dc18",
+        "range": "source/arxiv_version.tex:999-1002"
+      },
+      "contract": {
+        "id": "paper.def.sigma_f",
+        "version": "1"
+      },
+      "path": "HRTLean/Frozen/Defs/SigmaSep.lean",
+      "export": "HRT.sigmaSep",
+      "split_policy": {
+        "source_group": "paper.def.sigma_f",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "docs/approvals/2026-12-19-phase2.md"
+      },
+      "abi_sha256": "665f0e0d6c48ea34de763f415b81b5023862be6449f8fa4369a30e7ae17a57f0",
+      "definition_closure": [
+        {
+          "path": "HRTLean/Frozen/Defs/GramEig.lean",
+          "sha256": "f01d2b13e5da63b82ee2e05c75347e7f1fae9ba8d827b5ec15e8eebb89680ba6"
+        },
+        {
+          "path": "HRTLean/Frozen/Defs/L2.lean",
+          "sha256": "74a99b8d13f0d161051935a6a8519e23f65dd78713c65ce40523965d7b786e75"
+        },
+        {
+          "path": "HRTLean/Frozen/Defs/Modulation.lean",
+          "sha256": "5be56cf3faa31353ac1c89b8f6a0e21ba95ceb30000c4294d8cf23e92376d9d1"
+        },
+        {
+          "path": "HRTLean/Frozen/Defs/Phase.lean",
+          "sha256": "bb7869a115bb32ba4e58faa3fb50f2d8fe602730ae511aad8f74196693131a7d"
+        },
+        {
+          "path": "HRTLean/Frozen/Defs/Rd.lean",
+          "sha256": "a65bf2cc0e8fa78774301b35784662b0566b2497a975a55eb04f3cc0d9f0e35b"
+        },
+        {
+          "path": "HRTLean/Frozen/Defs/TfShift.lean",
+          "sha256": "ed84f49135c21c73abbbd3f2b0fd26c145a44f8aa319a1f39319d0c2224ddb01"
+        },
+        {
+          "path": "HRTLean/Frozen/Defs/Translation.lean",
+          "sha256": "d04a424a4000536229bfd2237aaab2f68602844e33750acad0ad376c74d0518d"
+        }
+      ],
+      "state": "SEALED",
+      "full_file_sha256": "663fffcca01298a8c0fb56db1d35e4fea596e82cb95ee123b11d3884ac2762bb"
+    },
+    {
+      "id": "gramBeta_v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "Shuang Guan",
+        "approved_at": "2026-12-19",
+        "approval_ref": "docs/approvals/2026-12-19-phase2.md",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "sha256:365cb4a30e5d1f7148eb60503bce438b2a5b906d9ad3297bbef05c856be2dc18",
+        "range": "source/arxiv_version.tex:408-411"
+      },
+      "contract": {
+        "id": "paper.eq:beta",
+        "version": "1"
+      },
+      "path": "HRTLean/Frozen/Defs/GramBeta.lean",
+      "export": "HRT.gramBeta",
+      "split_policy": {
+        "source_group": "paper.eq:beta",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "docs/approvals/2026-12-19-phase2.md"
+      },
+      "abi_sha256": "3eac600813af256a0b30395739c0f7f32041a1b9001806875156af50416eaf59",
+      "definition_closure": [],
+      "state": "SEALED",
+      "full_file_sha256": "083a829d9b2f89362bddec12f7980e069172957c53ad4fe8f4057f28e6fd6342"
+    },
+    {
+      "id": "gramEig_spec_v1",
+      "kind": "theorem",
+      "author_approval": {
+        "approved_by": "Shuang Guan",
+        "approved_at": "2026-12-19",
+        "approval_ref": "docs/approvals/2026-12-19-phase2.md",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "sha256:365cb4a30e5d1f7148eb60503bce438b2a5b906d9ad3297bbef05c856be2dc18",
+        "range": "source/arxiv_version.tex:321-323"
+      },
+      "contract": {
+        "id": "paper.def.gramEigenvalues.characterization",
+        "version": "1"
+      },
+      "path": "HRTLean/Frozen/GramEigSpec.lean",
+      "export": "HRT.gramEig_spec",
+      "implementation": {
+        "module": "HRTLean.Provider.GramEigSpec",
+        "export": "HRT.Provider.gramEig_spec"
+      },
+      "split_policy": {
+        "source_group": "paper.def.gramEigenvalues.characterization",
+        "mode": "INDEPENDENT_BY_AUTHOR",
+        "ruling_ref": "docs/approvals/2026-12-19-phase2.md"
+      },
+      "abi_sha256": "c411e3d965402c7ba6beb76ea21f3b608987cc335f43d26628f043a985f15352",
+      "definition_closure": [
+        {
+          "path": "HRTLean/Frozen/Defs/GramEig.lean",
+          "sha256": "f01d2b13e5da63b82ee2e05c75347e7f1fae9ba8d827b5ec15e8eebb89680ba6"
+        }
+      ],
+      "state": "SEALED",
+      "prefix_sha256": "4f942bd316dbb151bf02acce4ac94e9345bf90e101b945b1f0360c5bd8fe9624",
+      "suffix_sha256": "0c7ddba2a5d4ea659cdf6b9cc0cd6e6d22c4651feb8d5210a05c485699939df9",
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      }
+    },
+    {
+      "id": "gramEig_unique_v1",
+      "kind": "theorem",
+      "author_approval": {
+        "approved_by": "Shuang Guan",
+        "approved_at": "2026-12-19",
+        "approval_ref": "docs/approvals/2026-12-19-phase2.md",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "sha256:365cb4a30e5d1f7148eb60503bce438b2a5b906d9ad3297bbef05c856be2dc18",
+        "range": "source/arxiv_version.tex:321-323"
+      },
+      "contract": {
+        "id": "paper.def.gramEigenvalues.uniqueness",
+        "version": "1"
+      },
+      "path": "HRTLean/Frozen/GramEigUnique.lean",
+      "export": "HRT.gramEig_unique",
+      "implementation": {
+        "module": "HRTLean.Provider.GramEigUnique",
+        "export": "HRT.Provider.gramEig_unique"
+      },
+      "split_policy": {
+        "source_group": "paper.def.gramEigenvalues.characterization",
+        "mode": "INDEPENDENT_BY_AUTHOR",
+        "ruling_ref": "docs/approvals/2026-12-19-phase2.md"
+      },
+      "abi_sha256": "034b5d763e266ac4676a4fd0772095c0bc93aa3a393cc211adb05870b56f159a",
+      "definition_closure": [
+        {
+          "path": "HRTLean/Frozen/Defs/GramEig.lean",
+          "sha256": "f01d2b13e5da63b82ee2e05c75347e7f1fae9ba8d827b5ec15e8eebb89680ba6"
+        }
+      ],
+      "state": "SEALED",
+      "prefix_sha256": "b06e297553488e8050a2b27b684b93be3822faf950d0b6aeb12e5c4bc891821e",
+      "suffix_sha256": "0c7ddba2a5d4ea659cdf6b9cc0cd6e6d22c4651feb8d5210a05c485699939df9",
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      }
+    },
+    {
+      "id": "decayRadius_lt_top_v1",
+      "kind": "theorem",
+      "author_approval": {
+        "approved_by": "Shuang Guan",
+        "approved_at": "2026-12-19",
+        "approval_ref": "docs/approvals/2026-12-19-phase2.md",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "sha256:365cb4a30e5d1f7148eb60503bce438b2a5b906d9ad3297bbef05c856be2dc18",
+        "range": "source/arxiv_version.tex:825-829"
+      },
+      "contract": {
+        "id": "paper.def.R_f.finite",
+        "version": "1"
+      },
+      "path": "HRTLean/Frozen/DecayRadiusLtTop.lean",
+      "export": "HRT.decayRadius_lt_top",
+      "implementation": {
+        "module": "HRTLean.Provider.DecayRadiusLtTop",
+        "export": "HRT.Provider.decayRadius_lt_top"
+      },
+      "split_policy": {
+        "source_group": "paper.def.R_f.finite",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "docs/approvals/2026-12-19-phase2.md"
+      },
+      "abi_sha256": "745514db37866bfe6e0a57c2ab166d8c6da4312236858550139537bdc0ecac92",
+      "definition_closure": [
+        {
+          "path": "HRTLean/Frozen/Defs/DecayRadius.lean",
+          "sha256": "7c4d3dc14b4b266395c38022c4116d6090c8212888df0d1ebbd401c12120cea4"
+        },
+        {
+          "path": "HRTLean/Frozen/Defs/L2.lean",
+          "sha256": "74a99b8d13f0d161051935a6a8519e23f65dd78713c65ce40523965d7b786e75"
+        },
+        {
+          "path": "HRTLean/Frozen/Defs/Modulation.lean",
+          "sha256": "5be56cf3faa31353ac1c89b8f6a0e21ba95ceb30000c4294d8cf23e92376d9d1"
+        },
+        {
+          "path": "HRTLean/Frozen/Defs/Phase.lean",
+          "sha256": "bb7869a115bb32ba4e58faa3fb50f2d8fe602730ae511aad8f74196693131a7d"
+        },
+        {
+          "path": "HRTLean/Frozen/Defs/Rd.lean",
+          "sha256": "a65bf2cc0e8fa78774301b35784662b0566b2497a975a55eb04f3cc0d9f0e35b"
+        },
+        {
+          "path": "HRTLean/Frozen/Defs/Stft.lean",
+          "sha256": "cd9e33a87fee7dbb6d95920919919734592d13b3d610b2ed41a87c76845c4b45"
+        },
+        {
+          "path": "HRTLean/Frozen/Defs/TfShift.lean",
+          "sha256": "ed84f49135c21c73abbbd3f2b0fd26c145a44f8aa319a1f39319d0c2224ddb01"
+        },
+        {
+          "path": "HRTLean/Frozen/Defs/Translation.lean",
+          "sha256": "d04a424a4000536229bfd2237aaab2f68602844e33750acad0ad376c74d0518d"
+        }
+      ],
+      "state": "SEALED",
+      "prefix_sha256": "416765843df0dbe9577fbba437c139e17df6dba6c5e0d3d8927d3a3810183310",
+      "suffix_sha256": "0c7ddba2a5d4ea659cdf6b9cc0cd6e6d22c4651feb8d5210a05c485699939df9",
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      }
+    },
+    {
+      "id": "gramEig_le_sum_infDist_sq_v1",
+      "kind": "theorem",
+      "author_approval": {
+        "approved_by": "Shuang Guan",
+        "approved_at": "2026-12-19",
+        "approval_ref": "docs/approvals/2026-12-19-phase2.md",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "sha256:365cb4a30e5d1f7148eb60503bce438b2a5b906d9ad3297bbef05c856be2dc18",
+        "range": "source/arxiv_version.tex:325-330"
+      },
+      "contract": {
+        "id": "paper.lem:kyfan",
+        "version": "1"
+      },
+      "path": "HRTLean/Frozen/Lemma22.lean",
+      "export": "HRT.gramEig_le_sum_infDist_sq",
+      "implementation": {
+        "module": "HRTLean.Provider.Lemma22",
+        "export": "HRT.Provider.gramEig_le_sum_infDist_sq"
+      },
+      "split_policy": {
+        "source_group": "paper.lem:kyfan",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "docs/approvals/2026-12-19-phase2.md"
+      },
+      "abi_sha256": "78af0ca8534357681058704b03214640a9c12f880a9af1d91838eda91e12f8a7",
+      "definition_closure": [
+        {
+          "path": "HRTLean/Frozen/Defs/GramEig.lean",
+          "sha256": "f01d2b13e5da63b82ee2e05c75347e7f1fae9ba8d827b5ec15e8eebb89680ba6"
+        }
+      ],
+      "state": "DRAFT_SORRY",
+      "prefix_sha256": "a4e3399083fa6a5d4eb117d83f25ebb10ffefa1bd51ce15c2cb0d6de426d7fb9",
+      "suffix_sha256": "0c7ddba2a5d4ea659cdf6b9cc0cd6e6d22c4651feb8d5210a05c485699939df9",
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      }
+    },
+    {
+      "id": "posSemidef_projGram_sub_gramBeta_v1",
+      "kind": "theorem",
+      "author_approval": {
+        "approved_by": "Shuang Guan",
+        "approved_at": "2026-12-19",
+        "approval_ref": "docs/approvals/2026-12-19-phase2.md",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "sha256:365cb4a30e5d1f7148eb60503bce438b2a5b906d9ad3297bbef05c856be2dc18",
+        "range": "source/arxiv_version.tex:395-411"
+      },
+      "contract": {
+        "id": "paper.thm:gram-projections",
+        "version": "1"
+      },
+      "path": "HRTLean/Frozen/Thm33.lean",
+      "export": "HRT.posSemidef_projGram_sub_gramBeta",
+      "implementation": {
+        "module": "HRTLean.Provider.Thm33",
+        "export": "HRT.Provider.posSemidef_projGram_sub_gramBeta"
+      },
+      "split_policy": {
+        "source_group": "paper.thm:gram-projections",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "docs/approvals/2026-12-19-phase2.md"
+      },
+      "abi_sha256": "d5dc13873cdd3b470d88d8eeed98c6050a63f971ffa841ded2c193945dfd4a97",
+      "definition_closure": [
+        {
+          "path": "HRTLean/Frozen/Defs/GramBeta.lean",
+          "sha256": "083a829d9b2f89362bddec12f7980e069172957c53ad4fe8f4057f28e6fd6342"
+        },
+        {
+          "path": "HRTLean/Frozen/Defs/L2.lean",
+          "sha256": "74a99b8d13f0d161051935a6a8519e23f65dd78713c65ce40523965d7b786e75"
+        },
+        {
+          "path": "HRTLean/Frozen/Defs/Modulation.lean",
+          "sha256": "5be56cf3faa31353ac1c89b8f6a0e21ba95ceb30000c4294d8cf23e92376d9d1"
+        },
+        {
+          "path": "HRTLean/Frozen/Defs/Phase.lean",
+          "sha256": "bb7869a115bb32ba4e58faa3fb50f2d8fe602730ae511aad8f74196693131a7d"
+        },
+        {
+          "path": "HRTLean/Frozen/Defs/Rd.lean",
+          "sha256": "a65bf2cc0e8fa78774301b35784662b0566b2497a975a55eb04f3cc0d9f0e35b"
+        },
+        {
+          "path": "HRTLean/Frozen/Defs/Stft.lean",
+          "sha256": "cd9e33a87fee7dbb6d95920919919734592d13b3d610b2ed41a87c76845c4b45"
+        },
+        {
+          "path": "HRTLean/Frozen/Defs/TfShift.lean",
+          "sha256": "ed84f49135c21c73abbbd3f2b0fd26c145a44f8aa319a1f39319d0c2224ddb01"
+        },
+        {
+          "path": "HRTLean/Frozen/Defs/Translation.lean",
+          "sha256": "d04a424a4000536229bfd2237aaab2f68602844e33750acad0ad376c74d0518d"
+        }
+      ],
+      "state": "DRAFT_SORRY",
+      "prefix_sha256": "7f15e96754ae40d52bdbab068b72b2b20e1c0babe768bd64f7ec27cf5c2e1f73",
+      "suffix_sha256": "0c7ddba2a5d4ea659cdf6b9cc0cd6e6d22c4651feb8d5210a05c485699939df9",
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      }
+    },
+    {
+      "id": "effExceptionalSet_subset_iUnion_closedEBall_v1",
+      "kind": "theorem",
+      "author_approval": {
+        "approved_by": "Shuang Guan",
+        "approved_at": "2026-12-19",
+        "approval_ref": "docs/approvals/2026-12-19-phase2.md",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "sha256:365cb4a30e5d1f7148eb60503bce438b2a5b906d9ad3297bbef05c856be2dc18",
+        "range": "source/arxiv_version.tex:831-842"
+      },
+      "contract": {
+        "id": "paper.prop:localization",
+        "version": "1"
+      },
+      "path": "HRTLean/Frozen/Prop41.lean",
+      "export": "HRT.effExceptionalSet_subset_iUnion_closedEBall",
+      "implementation": {
+        "module": "HRTLean.Provider.Prop41",
+        "export": "HRT.Provider.effExceptionalSet_subset_iUnion_closedEBall"
+      },
+      "split_policy": {
+        "source_group": "paper.prop:localization",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "docs/approvals/2026-12-19-phase2.md"
+      },
+      "abi_sha256": "f559f3a1a0b492d17078a39044c7209bb141119dfcd55c440e5f6b1ac999a9eb",
+      "definition_closure": [
+        {
+          "path": "HRTLean/Frozen/Defs/DecayRadius.lean",
+          "sha256": "7c4d3dc14b4b266395c38022c4116d6090c8212888df0d1ebbd401c12120cea4"
+        },
+        {
+          "path": "HRTLean/Frozen/Defs/EffExceptionalSet.lean",
+          "sha256": "af0a81397fde217b2fb85ae1fe9c0df29ac35e20c5a49d5442cf0795e4183400"
+        },
+        {
+          "path": "HRTLean/Frozen/Defs/ExceptionalSet.lean",
+          "sha256": "f236bcec38f0ab4001561fcb0992a787ea0555eca4a1708193662e467f6bf834"
+        },
+        {
+          "path": "HRTLean/Frozen/Defs/GramEig.lean",
+          "sha256": "f01d2b13e5da63b82ee2e05c75347e7f1fae9ba8d827b5ec15e8eebb89680ba6"
+        },
+        {
+          "path": "HRTLean/Frozen/Defs/L2.lean",
+          "sha256": "74a99b8d13f0d161051935a6a8519e23f65dd78713c65ce40523965d7b786e75"
+        },
+        {
+          "path": "HRTLean/Frozen/Defs/Modulation.lean",
+          "sha256": "5be56cf3faa31353ac1c89b8f6a0e21ba95ceb30000c4294d8cf23e92376d9d1"
+        },
+        {
+          "path": "HRTLean/Frozen/Defs/Phase.lean",
+          "sha256": "bb7869a115bb32ba4e58faa3fb50f2d8fe602730ae511aad8f74196693131a7d"
+        },
+        {
+          "path": "HRTLean/Frozen/Defs/Rd.lean",
+          "sha256": "a65bf2cc0e8fa78774301b35784662b0566b2497a975a55eb04f3cc0d9f0e35b"
+        },
+        {
+          "path": "HRTLean/Frozen/Defs/Stft.lean",
+          "sha256": "cd9e33a87fee7dbb6d95920919919734592d13b3d610b2ed41a87c76845c4b45"
+        },
+        {
+          "path": "HRTLean/Frozen/Defs/TfShift.lean",
+          "sha256": "ed84f49135c21c73abbbd3f2b0fd26c145a44f8aa319a1f39319d0c2224ddb01"
+        },
+        {
+          "path": "HRTLean/Frozen/Defs/Translation.lean",
+          "sha256": "d04a424a4000536229bfd2237aaab2f68602844e33750acad0ad376c74d0518d"
+        }
+      ],
+      "state": "DRAFT_SORRY",
+      "prefix_sha256": "91993db47b1547c503d465bd7c19b82306cc2a3a435704f185ca459cb0ea0ccd",
+      "suffix_sha256": "0c7ddba2a5d4ea659cdf6b9cc0cd6e6d22c4651feb8d5210a05c485699939df9",
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      }
+    },
+    {
+      "id": "tfae_linearIndependent_sigmaSep_cover_v1",
+      "kind": "theorem",
+      "author_approval": {
+        "approved_by": "Shuang Guan",
+        "approved_at": "2026-12-19",
+        "approval_ref": "docs/approvals/2026-12-19-phase2.md",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "sha256:365cb4a30e5d1f7148eb60503bce438b2a5b906d9ad3297bbef05c856be2dc18",
+        "range": "source/arxiv_version.tex:1004-1011"
+      },
+      "contract": {
+        "id": "paper.prop:hrt-equiv",
+        "version": "1"
+      },
+      "path": "HRTLean/Frozen/Prop46.lean",
+      "export": "HRT.tfae_linearIndependent_sigmaSep_cover",
+      "implementation": {
+        "module": "HRTLean.Provider.Prop46",
+        "export": "HRT.Provider.tfae_linearIndependent_sigmaSep_cover"
+      },
+      "split_policy": {
+        "source_group": "paper.prop:hrt-equiv",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "docs/approvals/2026-12-19-phase2.md"
+      },
+      "abi_sha256": "29d94e3ddbd0a9654f8c8dc5929a76a407aa294ae93029d4e2945ed543cfed4b",
+      "definition_closure": [
+        {
+          "path": "HRTLean/Frozen/Defs/EffExceptionalSet.lean",
+          "sha256": "af0a81397fde217b2fb85ae1fe9c0df29ac35e20c5a49d5442cf0795e4183400"
+        },
+        {
+          "path": "HRTLean/Frozen/Defs/GramEig.lean",
+          "sha256": "f01d2b13e5da63b82ee2e05c75347e7f1fae9ba8d827b5ec15e8eebb89680ba6"
+        },
+        {
+          "path": "HRTLean/Frozen/Defs/L2.lean",
+          "sha256": "74a99b8d13f0d161051935a6a8519e23f65dd78713c65ce40523965d7b786e75"
+        },
+        {
+          "path": "HRTLean/Frozen/Defs/Modulation.lean",
+          "sha256": "5be56cf3faa31353ac1c89b8f6a0e21ba95ceb30000c4294d8cf23e92376d9d1"
+        },
+        {
+          "path": "HRTLean/Frozen/Defs/Phase.lean",
+          "sha256": "bb7869a115bb32ba4e58faa3fb50f2d8fe602730ae511aad8f74196693131a7d"
+        },
+        {
+          "path": "HRTLean/Frozen/Defs/Rd.lean",
+          "sha256": "a65bf2cc0e8fa78774301b35784662b0566b2497a975a55eb04f3cc0d9f0e35b"
+        },
+        {
+          "path": "HRTLean/Frozen/Defs/SigmaSep.lean",
+          "sha256": "663fffcca01298a8c0fb56db1d35e4fea596e82cb95ee123b11d3884ac2762bb"
+        },
+        {
+          "path": "HRTLean/Frozen/Defs/TfShift.lean",
+          "sha256": "ed84f49135c21c73abbbd3f2b0fd26c145a44f8aa319a1f39319d0c2224ddb01"
+        },
+        {
+          "path": "HRTLean/Frozen/Defs/Translation.lean",
+          "sha256": "d04a424a4000536229bfd2237aaab2f68602844e33750acad0ad376c74d0518d"
+        }
+      ],
+      "state": "DRAFT_SORRY",
+      "prefix_sha256": "db5c2e95b4d2a10eac234d26a99b620b9e2a58f28e37c891919983e4d6eaf351",
+      "suffix_sha256": "0c7ddba2a5d4ea659cdf6b9cc0cd6e6d22c4651feb8d5210a05c485699939df9",
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      }
+    },
+    {
+      "id": "effExceptionalSet_cover_volume_of_sigmaSep_v1",
+      "kind": "theorem",
+      "author_approval": {
+        "approved_by": "Shuang Guan",
+        "approved_at": "2026-12-19",
+        "approval_ref": "docs/approvals/2026-12-19-phase2.md",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "sha256:365cb4a30e5d1f7148eb60503bce438b2a5b906d9ad3297bbef05c856be2dc18",
+        "range": "source/arxiv_version.tex:1028-1037"
+      },
+      "contract": {
+        "id": "paper.thm:hrt-volume",
+        "version": "1"
+      },
+      "path": "HRTLean/Frozen/Thm47.lean",
+      "export": "HRT.effExceptionalSet_cover_volume_of_sigmaSep",
+      "implementation": {
+        "module": "HRTLean.Provider.Thm47",
+        "export": "HRT.Provider.effExceptionalSet_cover_volume_of_sigmaSep"
+      },
+      "split_policy": {
+        "source_group": "paper.thm:hrt-volume",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "docs/approvals/2026-12-19-phase2.md"
+      },
+      "abi_sha256": "5df23209e3f70ee12871f5c15d85afc031d1482fb5466b0b53c8a819a00f74d7",
+      "definition_closure": [
+        {
+          "path": "HRTLean/Frozen/Defs/EffExceptionalSet.lean",
+          "sha256": "af0a81397fde217b2fb85ae1fe9c0df29ac35e20c5a49d5442cf0795e4183400"
+        },
+        {
+          "path": "HRTLean/Frozen/Defs/GramEig.lean",
+          "sha256": "f01d2b13e5da63b82ee2e05c75347e7f1fae9ba8d827b5ec15e8eebb89680ba6"
+        },
+        {
+          "path": "HRTLean/Frozen/Defs/L2.lean",
+          "sha256": "74a99b8d13f0d161051935a6a8519e23f65dd78713c65ce40523965d7b786e75"
+        },
+        {
+          "path": "HRTLean/Frozen/Defs/Modulation.lean",
+          "sha256": "5be56cf3faa31353ac1c89b8f6a0e21ba95ceb30000c4294d8cf23e92376d9d1"
+        },
+        {
+          "path": "HRTLean/Frozen/Defs/Phase.lean",
+          "sha256": "bb7869a115bb32ba4e58faa3fb50f2d8fe602730ae511aad8f74196693131a7d"
+        },
+        {
+          "path": "HRTLean/Frozen/Defs/Rd.lean",
+          "sha256": "a65bf2cc0e8fa78774301b35784662b0566b2497a975a55eb04f3cc0d9f0e35b"
+        },
+        {
+          "path": "HRTLean/Frozen/Defs/SigmaSep.lean",
+          "sha256": "663fffcca01298a8c0fb56db1d35e4fea596e82cb95ee123b11d3884ac2762bb"
+        },
+        {
+          "path": "HRTLean/Frozen/Defs/TfShift.lean",
+          "sha256": "ed84f49135c21c73abbbd3f2b0fd26c145a44f8aa319a1f39319d0c2224ddb01"
+        },
+        {
+          "path": "HRTLean/Frozen/Defs/Translation.lean",
+          "sha256": "d04a424a4000536229bfd2237aaab2f68602844e33750acad0ad376c74d0518d"
+        }
+      ],
+      "state": "DRAFT_SORRY",
+      "prefix_sha256": "23a004680ad9811043a2b3e2f7db3c4ec3908b0e507076e0304e19a9dc50b0ad",
+      "suffix_sha256": "0c7ddba2a5d4ea659cdf6b9cc0cd6e6d22c4651feb8d5210a05c485699939df9",
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      }
+    },
+    {
+      "id": "countingFn_eq_least_cover_v1",
+      "kind": "theorem",
+      "author_approval": {
+        "approved_by": "Shuang Guan",
+        "approved_at": "2026-12-19",
+        "approval_ref": "docs/approvals/2026-12-19-phase2.md",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "sha256:365cb4a30e5d1f7148eb60503bce438b2a5b906d9ad3297bbef05c856be2dc18",
+        "range": "source/arxiv_version.tex:1047-1049"
+      },
+      "contract": {
+        "id": "paper.prop:counting-covering",
+        "version": "1"
+      },
+      "path": "HRTLean/Frozen/Prop48.lean",
+      "export": "HRT.countingFn_eq_least_cover",
+      "implementation": {
+        "module": "HRTLean.Provider.Prop48",
+        "export": "HRT.Provider.countingFn_eq_least_cover"
+      },
+      "split_policy": {
+        "source_group": "paper.prop:counting-covering",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "docs/approvals/2026-12-19-phase2.md"
+      },
+      "abi_sha256": "90248d767b05a86031cf28c2857b76e3dddb0558938d3bcf421a8afebeb37e84",
+      "definition_closure": [
+        {
+          "path": "HRTLean/Frozen/Defs/CountingFn.lean",
+          "sha256": "4dd5c9ed91dbc248fa4b9db944c7032f1dcb7de0859cae242d0f732c84046b81"
+        },
+        {
+          "path": "HRTLean/Frozen/Defs/EffExceptionalSet.lean",
+          "sha256": "af0a81397fde217b2fb85ae1fe9c0df29ac35e20c5a49d5442cf0795e4183400"
+        },
+        {
+          "path": "HRTLean/Frozen/Defs/ExceptionalSet.lean",
+          "sha256": "f236bcec38f0ab4001561fcb0992a787ea0555eca4a1708193662e467f6bf834"
+        },
+        {
+          "path": "HRTLean/Frozen/Defs/GaborSpan.lean",
+          "sha256": "3ebe299d6d0ac9fc9ebce5e86f0a49fc4534fb141ac8e7d910c5c88a29508ff8"
+        },
+        {
+          "path": "HRTLean/Frozen/Defs/L2.lean",
+          "sha256": "74a99b8d13f0d161051935a6a8519e23f65dd78713c65ce40523965d7b786e75"
+        },
+        {
+          "path": "HRTLean/Frozen/Defs/Modulation.lean",
+          "sha256": "5be56cf3faa31353ac1c89b8f6a0e21ba95ceb30000c4294d8cf23e92376d9d1"
+        },
+        {
+          "path": "HRTLean/Frozen/Defs/Phase.lean",
+          "sha256": "bb7869a115bb32ba4e58faa3fb50f2d8fe602730ae511aad8f74196693131a7d"
+        },
+        {
+          "path": "HRTLean/Frozen/Defs/Rd.lean",
+          "sha256": "a65bf2cc0e8fa78774301b35784662b0566b2497a975a55eb04f3cc0d9f0e35b"
+        },
+        {
+          "path": "HRTLean/Frozen/Defs/TfShift.lean",
+          "sha256": "ed84f49135c21c73abbbd3f2b0fd26c145a44f8aa319a1f39319d0c2224ddb01"
+        },
+        {
+          "path": "HRTLean/Frozen/Defs/Translation.lean",
+          "sha256": "d04a424a4000536229bfd2237aaab2f68602844e33750acad0ad376c74d0518d"
+        }
+      ],
+      "state": "DRAFT_SORRY",
+      "prefix_sha256": "a6439defefd55f5859183bbb3e37dcb5bbe98d98e171c97d2bb2199b4d5619be",
+      "suffix_sha256": "0c7ddba2a5d4ea659cdf6b9cc0cd6e6d22c4651feb8d5210a05c485699939df9",
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      }
+    },
+    {
+      "id": "sum_infDist_sq_ge_gramBeta_v1",
+      "kind": "theorem",
+      "author_approval": {
+        "approved_by": "Shuang Guan",
+        "approved_at": "2026-12-19",
+        "approval_ref": "docs/approvals/2026-12-19-phase2.md",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "sha256:365cb4a30e5d1f7148eb60503bce438b2a5b906d9ad3297bbef05c856be2dc18",
+        "range": "source/arxiv_version.tex:1110-1114"
+      },
+      "contract": {
+        "id": "paper.cor:quant.dist-sum",
+        "version": "1"
+      },
+      "path": "HRTLean/Frozen/Cor49Ineq.lean",
+      "export": "HRT.sum_infDist_sq_ge_gramBeta",
+      "implementation": {
+        "module": "HRTLean.Provider.Cor49Ineq",
+        "export": "HRT.Provider.sum_infDist_sq_ge_gramBeta"
+      },
+      "split_policy": {
+        "source_group": "paper.cor:quant",
+        "mode": "INDEPENDENT_BY_AUTHOR",
+        "ruling_ref": "docs/approvals/2026-12-19-phase2.md"
+      },
+      "abi_sha256": "857e969f41a9e6567e1cdd48e3e09e667bd9af60bdffa41073badc85f6ab1c8c",
+      "definition_closure": [
+        {
+          "path": "HRTLean/Frozen/Defs/GramBeta.lean",
+          "sha256": "083a829d9b2f89362bddec12f7980e069172957c53ad4fe8f4057f28e6fd6342"
+        },
+        {
+          "path": "HRTLean/Frozen/Defs/L2.lean",
+          "sha256": "74a99b8d13f0d161051935a6a8519e23f65dd78713c65ce40523965d7b786e75"
+        },
+        {
+          "path": "HRTLean/Frozen/Defs/Modulation.lean",
+          "sha256": "5be56cf3faa31353ac1c89b8f6a0e21ba95ceb30000c4294d8cf23e92376d9d1"
+        },
+        {
+          "path": "HRTLean/Frozen/Defs/Phase.lean",
+          "sha256": "bb7869a115bb32ba4e58faa3fb50f2d8fe602730ae511aad8f74196693131a7d"
+        },
+        {
+          "path": "HRTLean/Frozen/Defs/Rd.lean",
+          "sha256": "a65bf2cc0e8fa78774301b35784662b0566b2497a975a55eb04f3cc0d9f0e35b"
+        },
+        {
+          "path": "HRTLean/Frozen/Defs/Stft.lean",
+          "sha256": "cd9e33a87fee7dbb6d95920919919734592d13b3d610b2ed41a87c76845c4b45"
+        },
+        {
+          "path": "HRTLean/Frozen/Defs/TfShift.lean",
+          "sha256": "ed84f49135c21c73abbbd3f2b0fd26c145a44f8aa319a1f39319d0c2224ddb01"
+        },
+        {
+          "path": "HRTLean/Frozen/Defs/Translation.lean",
+          "sha256": "d04a424a4000536229bfd2237aaab2f68602844e33750acad0ad376c74d0518d"
+        }
+      ],
+      "state": "DRAFT_SORRY",
+      "prefix_sha256": "42f909ad622b130fa77fe920d590064f559ac35fcede2a3d608fd5886b5618d1",
+      "suffix_sha256": "0c7ddba2a5d4ea659cdf6b9cc0cd6e6d22c4651feb8d5210a05c485699939df9",
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      }
+    },
+    {
+      "id": "card_le_of_separated_subset_effExceptionalSet_v1",
+      "kind": "theorem",
+      "author_approval": {
+        "approved_by": "Shuang Guan",
+        "approved_at": "2026-12-19",
+        "approval_ref": "docs/approvals/2026-12-19-phase2.md",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "sha256:365cb4a30e5d1f7148eb60503bce438b2a5b906d9ad3297bbef05c856be2dc18",
+        "range": "source/arxiv_version.tex:1115-1116"
+      },
+      "contract": {
+        "id": "paper.cor:quant.in-particular",
+        "version": "1"
+      },
+      "path": "HRTLean/Frozen/Cor49Card.lean",
+      "export": "HRT.card_le_of_separated_subset_effExceptionalSet",
+      "implementation": {
+        "module": "HRTLean.Provider.Cor49Card",
+        "export": "HRT.Provider.card_le_of_separated_subset_effExceptionalSet"
+      },
+      "split_policy": {
+        "source_group": "paper.cor:quant",
+        "mode": "INDEPENDENT_BY_AUTHOR",
+        "ruling_ref": "docs/approvals/2026-12-19-phase2.md"
+      },
+      "abi_sha256": "c392462aab97daf7fac1280bded439cea5f15e307e07f1390fbe2477df204e8a",
+      "definition_closure": [
+        {
+          "path": "HRTLean/Frozen/Defs/EffExceptionalSet.lean",
+          "sha256": "af0a81397fde217b2fb85ae1fe9c0df29ac35e20c5a49d5442cf0795e4183400"
+        },
+        {
+          "path": "HRTLean/Frozen/Defs/L2.lean",
+          "sha256": "74a99b8d13f0d161051935a6a8519e23f65dd78713c65ce40523965d7b786e75"
+        },
+        {
+          "path": "HRTLean/Frozen/Defs/Modulation.lean",
+          "sha256": "5be56cf3faa31353ac1c89b8f6a0e21ba95ceb30000c4294d8cf23e92376d9d1"
+        },
+        {
+          "path": "HRTLean/Frozen/Defs/Phase.lean",
+          "sha256": "bb7869a115bb32ba4e58faa3fb50f2d8fe602730ae511aad8f74196693131a7d"
+        },
+        {
+          "path": "HRTLean/Frozen/Defs/Rd.lean",
+          "sha256": "a65bf2cc0e8fa78774301b35784662b0566b2497a975a55eb04f3cc0d9f0e35b"
+        },
+        {
+          "path": "HRTLean/Frozen/Defs/Stft.lean",
+          "sha256": "cd9e33a87fee7dbb6d95920919919734592d13b3d610b2ed41a87c76845c4b45"
+        },
+        {
+          "path": "HRTLean/Frozen/Defs/TfShift.lean",
+          "sha256": "ed84f49135c21c73abbbd3f2b0fd26c145a44f8aa319a1f39319d0c2224ddb01"
+        },
+        {
+          "path": "HRTLean/Frozen/Defs/Translation.lean",
+          "sha256": "d04a424a4000536229bfd2237aaab2f68602844e33750acad0ad376c74d0518d"
+        }
+      ],
+      "state": "DRAFT_SORRY",
+      "prefix_sha256": "305271ecca4dbc4ab731ad0c0a5f460a30aaa4417c5cb4d7ca10235472cd8343",
+      "suffix_sha256": "0c7ddba2a5d4ea659cdf6b9cc0cd6e6d22c4651feb8d5210a05c485699939df9",
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      }
+    },
+    {
+      "id": "effExceptionalSet_cover_volume_v1",
+      "kind": "theorem",
+      "author_approval": {
+        "approved_by": "Shuang Guan",
+        "approved_at": "2026-12-19",
+        "approval_ref": "docs/approvals/2026-12-19-phase2.md",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "sha256:365cb4a30e5d1f7148eb60503bce438b2a5b906d9ad3297bbef05c856be2dc18",
+        "range": "source/arxiv_version.tex:1134-1139,179-184"
+      },
+      "contract": {
+        "id": "paper.cor:measure",
+        "version": "1"
+      },
+      "path": "HRTLean/Frozen/Thm410.lean",
+      "export": "HRT.effExceptionalSet_cover_volume",
+      "implementation": {
+        "module": "HRTLean.Provider.Thm410",
+        "export": "HRT.Provider.effExceptionalSet_cover_volume"
+      },
+      "split_policy": {
+        "source_group": "paper.cor:measure",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "docs/approvals/2026-12-19-phase2.md"
+      },
+      "abi_sha256": "d8553681227ad5cb17025e01a656bd95a0433a3a3fa11960861321f27cc4a9b1",
+      "definition_closure": [
+        {
+          "path": "HRTLean/Frozen/Defs/EffExceptionalSet.lean",
+          "sha256": "af0a81397fde217b2fb85ae1fe9c0df29ac35e20c5a49d5442cf0795e4183400"
+        },
+        {
+          "path": "HRTLean/Frozen/Defs/L2.lean",
+          "sha256": "74a99b8d13f0d161051935a6a8519e23f65dd78713c65ce40523965d7b786e75"
+        },
+        {
+          "path": "HRTLean/Frozen/Defs/Modulation.lean",
+          "sha256": "5be56cf3faa31353ac1c89b8f6a0e21ba95ceb30000c4294d8cf23e92376d9d1"
+        },
+        {
+          "path": "HRTLean/Frozen/Defs/Phase.lean",
+          "sha256": "bb7869a115bb32ba4e58faa3fb50f2d8fe602730ae511aad8f74196693131a7d"
+        },
+        {
+          "path": "HRTLean/Frozen/Defs/Rd.lean",
+          "sha256": "a65bf2cc0e8fa78774301b35784662b0566b2497a975a55eb04f3cc0d9f0e35b"
+        },
+        {
+          "path": "HRTLean/Frozen/Defs/Stft.lean",
+          "sha256": "cd9e33a87fee7dbb6d95920919919734592d13b3d610b2ed41a87c76845c4b45"
+        },
+        {
+          "path": "HRTLean/Frozen/Defs/TfShift.lean",
+          "sha256": "ed84f49135c21c73abbbd3f2b0fd26c145a44f8aa319a1f39319d0c2224ddb01"
+        },
+        {
+          "path": "HRTLean/Frozen/Defs/Translation.lean",
+          "sha256": "d04a424a4000536229bfd2237aaab2f68602844e33750acad0ad376c74d0518d"
+        }
+      ],
+      "state": "DRAFT_SORRY",
+      "prefix_sha256": "4ed81aa9f6fff2190a3c36efbd2873e135b76b410fe1d8dd295b8209b4b671c6",
+      "suffix_sha256": "0c7ddba2a5d4ea659cdf6b9cc0cd6e6d22c4651feb8d5210a05c485699939df9",
+      "draft_allowlist": {
+        "frozen_paths": [],
+        "audit_paths": []
+      }
     }
   ]
 }

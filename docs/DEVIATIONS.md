@@ -8,7 +8,8 @@ HARMLESS WEAKENING, HARMLESS STRENGTHENING, SOURCE CONVENTION, or ROUTE (a diffe
 proof of an unchanged frozen statement; no author ruling needed).
 
 Author rulings R1–R6 were approved by Shuang Guan in the project thread on
-2026-12-19 ("I agree with the 6 rulings").
+2026-12-19 ("I agree with the 6 rulings"). Rulings R7–R12 (Phase 2) were approved on
+2026-12-19 with the Phase 2 statements (`docs/approvals/2026-12-19-phase2.md`).
 
 ## Statement deviations
 
@@ -20,6 +21,11 @@ Author rulings R1–R6 were approved by Shuang Guan in the project thread on
 | D-4 (R4) | "subspace of dimension m" | `V : Submodule ℂ L²` with `Module.finrank ℂ V = m` | finrank of an infinite-dimensional space is 0, so m ≥ 2 forces finite dimension | RULED 2026-12-19 |
 | D-5 (R5) | §3 standing assumption V = span G(f,Λ) vs Thm 3.5 statement | Thm 3.5 frozen for every m-dimensional subspace V; Cor 3.7 recorded as an alias, not a separate anchor | Matches Theorem A; the proof does not use the spanning assumption | RULED 2026-12-19 |
 | D-6 (R6) | Definition of N_{d,f}(m), §3 | Supremum taken in ℕ∞ | Finiteness of N_{d,f}(m) is proved (from Theorem A), not built in | RULED 2026-12-19 |
+| D-7 (R7) | λ_1 ≥ … ≥ λ_N of a Gram matrix, l.321–323 | `gramEig v : Fin N → ℝ`, Mathlib's sorted eigenvalues of `Matrix.gram ℂ v` (entry (i,j) = ⟪v_i, v_j⟫ = the paper's ⟨v_j, v_i⟩), indexed from 0: λ_k = `gramEig v ⟨k-1,_⟩` | Index shift only; `gramEig_spec` and `gramEig_unique` (sealed) characterize it as the unique nonincreasing tuple over which the characteristic polynomial splits | RULED 2026-12-19 |
+| D-8 (R8) | R_f(t), l.825–829; σ_f(m,δ), l.999–1002 | `decayRadius` is a supremum in [0,∞]; `sigmaSep` an infimum in the extended reals; balls in Prop 4.1 are `closedEBall` | No placeholder value on any domain; R_f(t) < ∞ for 0 < t ≤ 1 is the sealed theorem `decayRadius_lt_top` | RULED 2026-12-19 |
+| D-9 (R9) | δ-separated configurations; "covered by at most K balls of radius ρ"; "dimension at most m" (§4) | `Z : Fin N → ℝ^{2d}` with `δ ≤ dist (Z i) (Z j)` for i ≠ j; at most K centers with closed balls (l.245–246); `FiniteDimensional ℂ V` and `finrank ≤ m`; Prop 4.1 assumes m ≥ 1 | Matches §1.3; FiniteDimensional excludes infinite-dimensional V, where finrank = 0 would make every statement false | RULED 2026-12-19 |
+| D-10 (R10) | Theorem 3.3, l.395–411 | Frozen with the explicit β of (eq:beta) and β > 0, not "there exists β" | Stronger than the printed existential; it is what l.408 asserts and what Cor 4.9 ("the constant in (eq:beta)") uses; the proof's arithmetic gives exactly this β | RULED 2026-12-19 |
+| D-11 (R11) | Constants' dependence, Thms 4.7, 4.10, Cor 4.9 | Encoded by quantifier order: ε₀ and C before f and V (Thm 4.10, Cor 4.9 second part); in Thm 4.7, ε₀(m,c) before d and q, C(d,m,c,q) after them | Matches the stated dependence and l.202 (uniform in V) | RULED 2026-12-19 |
 
 ## Proof-route deviations (the frozen statement is unchanged)
 
@@ -39,6 +45,7 @@ Author rulings R1–R6 were approved by Shuang Guan in the project thread on
 | # | Where | Decision | Status |
 |---|---|---|---|
 | S-1 | §2–3 results not among the Phase 1 anchors: Theorem 3.3 (`thm:gram-projections`), Remarks 3.2 and 3.4, Lemma 2.1(3), Lemma 2.2 (`lem:kyfan`) | Not frozen and not graph nodes in Phase 1; they are used only in §4–5 and are deferred to Phase 2. Phase 1 = the six anchors approved on 2026-12-19 (π(z) characterization, Prop 3.1, Thm 3.5, Cor 3.6, Cor 3.8, Prop 3.9). | SCOPE |
+| S-2 (R12) | Phase 2 items not frozen: Lemma 4.5 (`lem:blocks`, l.975–996), Lemma 2.1(3), Remarks 3.4 and 4.11, the bound β ≥ cδ^{2(N−1)} after (eq:beta) (l.411), "E_ε is closed" (l.818–819) | Proved as steps where the frozen proofs need them, not frozen. Corollary 4.9 is frozen as two anchors (INDEPENDENT_BY_AUTHOR). Theorem B (l.179–184) is Theorem 4.10 at κ = 1/2, recorded as an alias, not a separate anchor (as Cor 3.7 under R5). §4.1 (Prop 4.2, Thm 4.3 = Theorem C, Rem 4.4) is Phase 3. | SCOPE |
 
 ## Readings of undetermined text
 
