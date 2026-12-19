@@ -1083,10 +1083,11 @@ FROZEN_FILE: HRTLean/Frozen/Prop46.lean
 FROZEN_DECL: HRT.tfae_linearIndependent_sigmaSep_cover
 FROZEN_ANCHOR_ID: tfae_linearIndependent_sigmaSep_cover_v1
 FROZEN_ABI_SHA256: 29d94e3ddbd0a9654f8c8dc5929a76a407aa294ae93029d4e2945ed543cfed4b
-DEPS: lem:blocks, lem:kyfan, sec4#packing
-ROUTES: -
+DEPS: lem:kyfan, sec4#packing
+ROUTES: prop:hrt-equiv#blocks, prop:hrt-equiv#riesz
 ROUTE_FOR: -
-EDGE: lem:blocks | source/arxiv_version.tex#prop:hrt-equiv-proof@L1015-L1015 | (1)=>(2): limit block matrix has a singular block
+EDGE: prop:hrt-equiv#blocks | source/arxiv_version.tex#prop:hrt-equiv-proof@L1015-L1015 | (1)=>(2), source route: limit block matrix has a singular block
+EDGE: prop:hrt-equiv#riesz | external:HRTLean-DEVIATIONS#PR-11 | (1)=>(2), Lean route: uniform Riesz bound on separated configurations
 EDGE: lem:kyfan | source/arxiv_version.tex#prop:hrt-equiv-proof@L1017-L1020 | (2)=>(3): sigma <= lambda_{m+1} <= sum dist^2
 EDGE: sec4#packing | source/arxiv_version.tex#prop:hrt-equiv-proof@L1021-L1021 | (2)=>(3): maximal separated subset gives the cover
 TOPOLOGY_STATUS: PROPOSED
@@ -1094,8 +1095,65 @@ EXTRACTOR: orchestrator-session-01R5qLAp
 REVIEWER: -
 LEAN_STATUS: PROVED
 LEAN_REF: HRT.tfae_linearIndependent_sigmaSep_cover
-LEAN_NOTE: sealed 2026-12-19 (by exact HRT.Provider.tfae_linearIndependent_sigmaSep_cover hd f hf hm); route PR-11 for (1)=>(2): uniform Riesz bound on delta-separated configurations (HRT.Provider.exists_riesz, strong induction: compactness after translation for bounded configurations, a gap split plus decay of V_ff for unbounded ones) and HRT.Provider.le_gramEig_last_of_riesz; lem:blocks and ext:eig-continuity are not used; (2)=>(3) and (3)=>(1) follow the source; norm f = 1 unused
+LEAN_NOTE: sealed 2026-12-19 (by exact HRT.Provider.tfae_linearIndependent_sigmaSep_cover hd f hf hm); route PR-11 for (1)=>(2): uniform Riesz bound on delta-separated configurations (HRT.Provider.exists_riesz, strong induction: compactness after translation for bounded configurations, a gap split plus decay of V_ff for unbounded ones) and HRT.Provider.le_gramEig_last_of_riesz; lem:blocks and ext:eig-continuity are not used; (2)=>(3) and (3)=>(1) follow the source; norm f = 1 unused; independent seal audit PASS (docs/audits/2026-12-19-prop46-seal-audit.md)
 NOTE: -
+
+NODE: prop:hrt-equiv#blocks
+KIND: route
+TITLE: Proposition 4.6 (1)=>(2), source route through the compactness Lemma 4.5
+STATEMENT_SOURCE: source/arxiv_version.tex#prop:hrt-equiv@L1004-L1011
+PROOF_SOURCE: source/arxiv_version.tex#prop:hrt-equiv-proof@L1015-L1015
+CONTRACT_ID: src.prop:hrt-equiv#blocks
+CONTRACT_VERSION: 1
+SOURCE_HYPOTHESES: ||f|| = 1; m >= 1; any m+1 distinct time-frequency shifts of f are linearly independent
+SOURCE_QUANTIFIERS: for all delta > 0
+SOURCE_CONCLUSION: sigma_f(m,delta) > 0
+CONSTANT_SCOPE: none
+FROZEN_FILE: -
+FROZEN_DECL: -
+FROZEN_ANCHOR_ID: -
+FROZEN_ABI_SHA256: -
+DEPS: lem:blocks
+ROUTES: -
+ROUTE_FOR: prop:hrt-equiv
+EDGE: lem:blocks | source/arxiv_version.tex#prop:hrt-equiv-proof@L1015-L1015 | limit block matrix has a singular block, contradicting (1)
+TOPOLOGY_STATUS: PROPOSED
+EXTRACTOR: orchestrator-session-01R5qLAp
+REVIEWER: -
+LEAN_STATUS: NOT_STARTED
+LEAN_REF: -
+LEAN_NOTE: not used for Proposition 4.6 in Lean (the Lean proof takes prop:hrt-equiv#riesz)
+NOTE: The printed argument for (1)=>(2).
+
+NODE: prop:hrt-equiv#riesz
+KIND: route
+TITLE: Proposition 4.6 (1)=>(2), Lean route PR-11: uniform Riesz bound on delta-separated configurations
+STATEMENT_SOURCE: source/arxiv_version.tex#prop:hrt-equiv@L1004-L1011
+PROOF_SOURCE: external:HRTLean-DEVIATIONS#PR-11
+CONTRACT_ID: src.prop:hrt-equiv#riesz
+CONTRACT_VERSION: 1
+SOURCE_HYPOTHESES: d >= 1; any m+1 distinct time-frequency shifts of f are linearly independent
+SOURCE_QUANTIFIERS: for all delta > 0
+SOURCE_CONCLUSION: some eta > 0 has eta sum abs(c_i)^2 <= norm(sum c_i pi(z_i)f)^2 for all delta-separated z_1..z_{m+1} and all c; hence sigma_f(m,delta) >= eta > 0
+CONSTANT_SCOPE: eta depends on f, m, delta
+FROZEN_FILE: -
+FROZEN_DECL: -
+FROZEN_ANCHOR_ID: -
+FROZEN_ABI_SHA256: -
+DEPS: lem:chi.4, sec2.1#weyl, ext:strong-continuity, eq:modulus
+ROUTES: -
+ROUTE_FOR: prop:hrt-equiv
+EDGE: lem:chi.4 | external:HRTLean-DEVIATIONS#PR-11 | decay of V_ff makes cross terms between far groups small
+EDGE: sec2.1#weyl | external:HRTLean-DEVIATIONS#PR-11 | translating a configuration multiplies coefficients by unimodular phases
+EDGE: ext:strong-continuity | external:HRTLean-DEVIATIONS#PR-11 | continuity of the synthesis norm for compactness on bounded configurations
+EDGE: eq:modulus | external:HRTLean-DEVIATIONS#PR-11 | abs(<pi(z_i)f, pi(z_j)f>) = abs(V_ff(z_j - z_i))
+TOPOLOGY_STATUS: PROPOSED
+EXTRACTOR: orchestrator-session-01R5qLAp
+REVIEWER: -
+LEAN_STATUS: PROVED_HELPER_BY_ROUTE
+LEAN_REF: HRT.Provider.exists_riesz, HRT.Provider.le_gramEig_last_of_riesz
+LEAN_NOTE: strong induction on the index set; compactness after translation for bounded configurations, a gap split for unbounded ones (HRT.Provider.exists_riesz_bounded, exists_gap, riesz_of_split); independent seal audit PASS (docs/audits/2026-12-19-prop46-seal-audit.md)
+NOTE: Not in the source; added for the Lean proof (ledger row PR-11). It does not prove Lemma 4.5, which Proposition 4.8 still uses.
 
 NODE: thm:hrt-volume
 KIND: theorem
@@ -1304,16 +1362,16 @@ Regenerated by `proof_depgraph.py`; do not hand-edit.
 
 ### Dashboard
 
-* Total nodes: **46**
+* Total nodes: **48**
 * Frozen anchors: **16**
-* Versioned statement contracts: **46**
-* Total edges: **84**
-* Root-closure nodes: **46**
+* Versioned statement contracts: **48**
+* Total edges: **90**
+* Root-closure nodes: **48**
 * Dependency leaves in root closure: **15**
 * Assumption boundary leaves: **0**
 * External boundary leaves: **5**
-* Alternative routes: **0**
-* Topology review queue: **46**
+* Alternative routes: **2**
+* Topology review queue: **48**
 * Explicit source gaps: **0**
 
 ### Roots
@@ -1357,6 +1415,8 @@ Regenerated by `proof_depgraph.py`; do not hand-edit.
 * `lem:kyfan` [PROPOSED] — Lemma 2.2: lambda_{m+1}(G) <= sum_{i>m} lambda_i(G) <= sum_j dist(v_j,V)^2
 * `prop:counting-covering` [PROPOSED] — Proposition 4.8: N_{d,f}(m) is the least K with uniform K-ball covers of E_eps
 * `prop:hrt-equiv` [PROPOSED] — Proposition 4.6: (m+1)-independence <=> sigma_f(m,delta) > 0 <=> uniform m-ball covering of E_eps
+* `prop:hrt-equiv#blocks` [PROPOSED] — Proposition 4.6 (1)=>(2), source route through the compactness Lemma 4.5
+* `prop:hrt-equiv#riesz` [PROPOSED] — Proposition 4.6 (1)=>(2), Lean route PR-11: uniform Riesz bound on delta-separated configurations
 * `prop:indep` [PROPOSED] — Rank-one projections onto distinct shifts are linearly independent
 * `prop:indep#expsum` [PROPOSED] — Exponential sums with distinct frequencies vanishing near 0 have zero coefficients
 * `prop:indep#trace` [PROPOSED] — tr(P_z pi(w)) = e^{2 pi i omega(z,w)} conj V_ff(w)
@@ -1436,6 +1496,8 @@ Regenerated by `proof_depgraph.py`; do not hand-edit.
 * `lem:kyfan` [PROPOSED] — Lemma 2.2: lambda_{m+1}(G) <= sum_{i>m} lambda_i(G) <= sum_j dist(v_j,V)^2
 * `prop:counting-covering` [PROPOSED] — Proposition 4.8: N_{d,f}(m) is the least K with uniform K-ball covers of E_eps
 * `prop:hrt-equiv` [PROPOSED] — Proposition 4.6: (m+1)-independence <=> sigma_f(m,delta) > 0 <=> uniform m-ball covering of E_eps
+* `prop:hrt-equiv#blocks` [PROPOSED] — Proposition 4.6 (1)=>(2), source route through the compactness Lemma 4.5
+* `prop:hrt-equiv#riesz` [PROPOSED] — Proposition 4.6 (1)=>(2), Lean route PR-11: uniform Riesz bound on delta-separated configurations
 * `prop:indep` [PROPOSED] — Rank-one projections onto distinct shifts are linearly independent
 * `prop:indep#expsum` [PROPOSED] — Exponential sums with distinct frequencies vanishing near 0 have zero coefficients
 * `prop:indep#trace` [PROPOSED] — tr(P_z pi(w)) = e^{2 pi i omega(z,w)} conj V_ff(w)

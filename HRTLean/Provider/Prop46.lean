@@ -263,13 +263,14 @@ theorem eq_zero_of_sum_tfShift_eq_zero (hd : 1 ≤ d) (f : L2 d) {m : ℕ}
 /-- The bounded case, by compactness: if separated configurations on `A` have independent shifts,
 there is a uniform Riesz bound for those inside `closedBall 0 R` (minimize
 `‖∑_{A} cᵢ π(zᵢ) f‖²` over the compact set of such configurations and unit `c`). -/
-theorem exists_riesz_bounded {ι : Type*} [Fintype ι] [DecidableEq ι] (f : L2 d) (A : Finset ι)
+theorem exists_riesz_bounded {ι : Type*} [Fintype ι] (f : L2 d) (A : Finset ι)
     {δ : ℝ} (R : ℝ)
     (hind : ∀ Z : ι → Phase d, (∀ i ∈ A, ∀ j ∈ A, i ≠ j → δ ≤ dist (Z i) (Z j)) →
       ∀ c : ι → ℂ, ∑ i ∈ A, c i • tfShift (Z i) f = 0 → ∀ i ∈ A, c i = 0) :
     ∃ η > 0, ∀ Z : ι → Phase d, (∀ i ∈ A, ∀ j ∈ A, i ≠ j → δ ≤ dist (Z i) (Z j)) →
       (∀ i ∈ A, ‖Z i‖ ≤ R) → ∀ c : ι → ℂ,
         η * ∑ i ∈ A, ‖c i‖ ^ 2 ≤ ‖∑ i ∈ A, c i • tfShift (Z i) f‖ ^ 2 := by
+  classical
   set K : Set (ι → Phase d) := (Set.univ.pi fun i => if i ∈ A then closedBall 0 R else {0}) ∩
     {Z | ∀ i ∈ A, ∀ j ∈ A, i ≠ j → δ ≤ dist (Z i) (Z j)}
   set C : Set (ι → ℂ) := (Set.univ.pi fun i => if i ∈ A then closedBall 0 1 else {0}) ∩
@@ -439,9 +440,10 @@ theorem exists_riesz (hd : 1 ≤ d) (f : L2 d) {m : ℕ}
     exact (mul_le_mul_of_nonneg_right (min_le_left _ _) hS).trans this
 
 /-- An injective finite family has a positive minimal distance. -/
-theorem exists_pos_le_dist {X ι : Type*} [MetricSpace X] [Fintype ι] [DecidableEq ι]
+theorem exists_pos_le_dist {X ι : Type*} [MetricSpace X] [Fintype ι]
     (Z : ι → X) (hZ : Function.Injective Z) :
     ∃ D > 0, ∀ i j, i ≠ j → D ≤ dist (Z i) (Z j) := by
+  classical
   by_cases hne : (Finset.univ.offDiag : Finset (ι × ι)).Nonempty
   · refine ⟨Finset.univ.offDiag.inf' hne (fun p => dist (Z p.1) (Z p.2)),
       (Finset.lt_inf'_iff hne).2 fun p hp => dist_pos.2 (hZ.ne (Finset.mem_offDiag.1 hp).2.2),
