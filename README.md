@@ -39,7 +39,7 @@ Phase 1 is closed: every Phase 1 anchor is sealed and the whole-phase closure au
 | Thm 4.7 | `HRT.effExceptionalSet_cover_volume_of_sigmaSep` | PROVED (sealed, independent seal audit PASS) |
 | Prop 4.8 | `HRT.countingFn_eq_least_cover` | PROVED (sealed, independent seal audit PASS) |
 | Cor 4.9 | `HRT.sum_infDist_sq_ge_gramBeta`, `HRT.card_le_of_separated_subset_effExceptionalSet` | PROVED (sealed, independent seal audit PASS) |
-| Thm 4.10 (Theorem B) | `HRT.effExceptionalSet_cover_volume` | FROZEN (statement only) |
+| Thm 4.10 (Theorem B) | `HRT.effExceptionalSet_cover_volume` | PROVED (sealed, independent seal audit pending) |
 
 Theorem B is Thm 4.10 at κ = 1/2. Lemma 4.5 is not frozen (ledger S-2); Props 4.6 and 4.8 are
 proved without it (routes PR-11 and PR-12), so it is not formalized. Rulings R7–R12:

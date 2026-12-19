@@ -34,6 +34,7 @@ public import HRTLean.Frozen.Prop48
 public import HRTLean.Frozen.TfShiftApplyAe
 public import HRTLean.Frozen.Thm33
 public import HRTLean.Frozen.Thm35
+public import HRTLean.Frozen.Thm410
 public import HRTLean.Frozen.Thm47
 public import HRTLean.Infra.Character
 public import HRTLean.Infra.CountingFn
@@ -61,4 +62,5 @@ public import HRTLean.Provider.Prop48
 public import HRTLean.Provider.TfShiftApplyAe
 public import HRTLean.Provider.Thm33
 public import HRTLean.Provider.Thm35
+public import HRTLean.Provider.Thm410
 public import HRTLean.Provider.Thm47

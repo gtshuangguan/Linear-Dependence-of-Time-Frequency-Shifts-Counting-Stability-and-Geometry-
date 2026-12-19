@@ -7,7 +7,7 @@ CONVENTIONS: inner product linear in the first slot (source L249; Lean `inner` i
 STANDING_ASSUMPTIONS: -
 EXTERNAL_POLICY: cited results are EXTERNAL nodes; each must be proved in Lean (no axioms) before any dependent node is credited
 FROZEN_ANCHORS: prop:indep, thm:count, cor:ae, cor:rank, prop:superadd, lem:kyfan, thm:gram-projections, prop:localization, prop:hrt-equiv, thm:hrt-volume, prop:counting-covering, cor:quant.dist-sum, cor:quant.in-particular, cor:measure, sec2.3#gram-eig, sec4#Rf
-FROZEN_MANIFEST: manifest/frozen-anchors.json | sha256:88ecf2ba5fe50c0b3f21f0b3fb4c81a84789e2a0437caf9314de19e824a90094
+FROZEN_MANIFEST: manifest/frozen-anchors.json | sha256:f76827b4bb64c29f8b492251f06cf8c1cc41bad5cd23fe350594cd80ac452bd9
 WRITER: orchestrator-session-01R5qLAp
 GLOBAL_REVIEWER: -
 GLOBAL_REVIEW_REF: -
@@ -1436,9 +1436,9 @@ ROUTE_FOR: -
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: orchestrator-session-01R5qLAp
 REVIEWER: -
-LEAN_STATUS: NOT_STARTED
-LEAN_REF: -
-LEAN_NOTE: -
+LEAN_STATUS: PROVED_HELPER
+LEAN_REF: HRT.gramBeta_one_mul_pow_le
+LEAN_NOTE: stated for every N >= 1 as beta(1) delta^{2(N-1)} <= beta(delta) on 0 < delta <= 1, via (1 + a/delta) delta <= 1 + a with a = dN/(2r); N = m^2 + 1 in the provider
 NOTE: -
 
 NODE: cor:measure
@@ -1466,9 +1466,9 @@ EDGE: sec4#ballvol | source/arxiv_version.tex#cor:measure-proof@L1161-L1164 | vo
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: orchestrator-session-01R5qLAp
 REVIEWER: -
-LEAN_STATUS: NOT_STARTED
-LEAN_REF: -
-LEAN_NOTE: -
+LEAN_STATUS: PROVED
+LEAN_REF: HRT.effExceptionalSet_cover_volume
+LEAN_NOTE: sealed 2026-12-19 (by exact HRT.Provider.effExceptionalSet_cover_volume hd hm hr hκ0 hκ1); source route with N = m^2 + 1, b = beta(1), eps_0 = (b/(4N))^{1/2}, delta = (eps/eps_0)^{1/m^2}, C = m^2 abs(B(0,1)) eps_0^{-2d/m^2}; separation step HRT.Provider.card_le_of_gramBeta consumes the sealed frozen cor:quant.dist-sum
 NOTE: Theorem B (L179-L184) is this statement at kappa = 1/2 (ruling R12); not a separate anchor.
 
 ## Append-only structural amendments

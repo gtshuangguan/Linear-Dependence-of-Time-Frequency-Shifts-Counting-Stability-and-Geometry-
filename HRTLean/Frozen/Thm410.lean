@@ -34,7 +34,7 @@ theorem effExceptionalSet_cover_volume (hd : 1 ≤ d) {m : ℕ} (hm : 2 ≤ m) {
           effExceptionalSet f V ε ⊆ ⋃ x ∈ s, closedBall x ((ε / ε₀) ^ (1 / (m ^ 2 : ℝ)))) ∧
         volume (effExceptionalSet f V ε) ≤ ENNReal.ofReal (C * ε ^ (2 * d / (m ^ 2 : ℝ))) :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact HRT.Provider.effExceptionalSet_cover_volume hd hm hr hκ0 hκ1
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 
