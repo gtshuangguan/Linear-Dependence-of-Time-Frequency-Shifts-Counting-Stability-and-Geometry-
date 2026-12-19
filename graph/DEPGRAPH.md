@@ -147,7 +147,7 @@ REVIEWER: -
 LEAN_STATUS: PROVED_HELPER_BY_ROUTE
 LEAN_REF: HRT.continuous_stft, HRT.tendsto_stft_cocompact
 LEAN_NOTE: route PR-5 (docs/DEVIATIONS.md): vanishing at infinity by a half-period trick, w = (2||z||^2)^{-1} J z gives sigma(z,w) = 1/2, so 2|V_gf(z)| <= ||g - pi(w)g|| ||f|| + ||g|| ||f - pi(w)f|| -> 0 by strong continuity; no density argument
-NOTE: Cited to [Gr01, Ch.3]/[BAKO20, Ch.1]. Mathlib gap: needs density of C_c in L^2 plus Riemann-Lebesgue type decay.
+NOTE: Cited to [Gr01, Ch.3]/[BAKO20, Ch.1]. Lean route PR-5 (half-period trick); no density argument needed.
 
 NODE: lem:chi.2
 KIND: claim
@@ -429,7 +429,7 @@ EXTRACTOR: orchestrator-session-01R5qLAp
 REVIEWER: -
 LEAN_STATUS: PROVED
 LEAN_REF: HRT.exceptionalSet_encard_le
-LEAN_NOTE: sealed 2026-12-19 (by exact HRT.Provider.exceptionalSet_encard_le hd f hf V hm hV); independent seal audit pending
+LEAN_NOTE: sealed 2026-12-19 (by exact HRT.Provider.exceptionalSet_encard_le hd f hf V hm hV); independent seal audit PASS, docs/audits/2026-12-19-thm35-seal-audit.md
 NOTE: -
 
 NODE: cor:ae

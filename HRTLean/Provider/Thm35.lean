@@ -12,7 +12,7 @@ import HRTLean.Provider.Prop31
 /-!
 # Provider for `HRT.exceptionalSet_encard_le` (Theorem 3.5 = Theorem A)
 
-Proof route (source `thm:count`, L519–L591):
+Proof route (source `thm:count`, statement L514–L523, proof L525–L590):
 
 * `thm:count#le-msq`: for `z ∈ E(f,V)` the projection `P_z` restricts to an endomorphism of `V`;
   by Proposition 3.1 (the sealed frozen export `HRT.projTF_linearIndependent`) these restrictions
