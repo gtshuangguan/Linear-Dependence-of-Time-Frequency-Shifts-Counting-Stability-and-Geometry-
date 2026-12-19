@@ -19,6 +19,7 @@ public import HRTLean.Frozen.Prop39
 public import HRTLean.Frozen.TfShiftApplyAe
 public import HRTLean.Frozen.Thm35
 public import HRTLean.Infra.Character
+public import HRTLean.Infra.CountingFn
 public import HRTLean.Infra.ExpPoly
 public import HRTLean.Infra.Gabor
 public import HRTLean.Infra.StftDecay

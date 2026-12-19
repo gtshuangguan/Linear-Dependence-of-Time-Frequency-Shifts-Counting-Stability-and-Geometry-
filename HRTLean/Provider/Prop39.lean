@@ -8,7 +8,7 @@ import HRTLean.Frozen.Thm35
 /-!
 # Provider for `HRT.countingFn_superadditive` (Proposition 3.9)
 
-Source `prop:superadd` (statement L654–L661, proof L663–L704):
+Source `prop:superadd` (statement L654–L660, proof L662–L704):
 
 * `finite_exceptionalSet`: `E(f,V)` is finite for finite-dimensional `V` (Theorem 3.5, the sealed
   frozen export `HRT.exceptionalSet_encard_le`, when `dim V ≥ 2`; at most one point when

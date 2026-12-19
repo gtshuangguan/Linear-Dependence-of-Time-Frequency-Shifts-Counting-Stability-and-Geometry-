@@ -488,7 +488,7 @@ EXTRACTOR: orchestrator-session-01R5qLAp
 REVIEWER: -
 LEAN_STATUS: PROVED
 LEAN_REF: HRT.ceil_sqrt_le_finrank_gaborSpan
-LEAN_NOTE: sealed 2026-12-19 (by exact HRT.Provider.ceil_sqrt_le_finrank_gaborSpan hd f hf Λ hΛ); m >= 2 from HRT.two_le_finrank_of_mem (Cauchy-Schwarz equality, eq:modulus, Lemma 2.1(2) equality case), N <= m^2 - 1 from the sealed frozen export HRT.exceptionalSet_encard_le; independent seal audit pending
+LEAN_NOTE: sealed 2026-12-19 (by exact HRT.Provider.ceil_sqrt_le_finrank_gaborSpan hd f hf Λ hΛ); m >= 2 from HRT.two_le_finrank_of_mem (Cauchy-Schwarz equality, eq:modulus, Lemma 2.1(2) equality case), N <= m^2 - 1 from the sealed frozen export HRT.exceptionalSet_encard_le; independent seal audit PASS, docs/audits/2026-12-19-cor38-prop39-seal-audit.md
 NOTE: -
 
 NODE: sec3#N1
@@ -515,9 +515,9 @@ EDGE: eq:modulus | source/arxiv_version.tex#sec3-counting-fn@L649-L649 | N = 2 c
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: orchestrator-session-01R5qLAp
 REVIEWER: -
-LEAN_STATUS: PARTIAL
-LEAN_REF: HRT.exceptionalSet_subsingleton, HRT.Provider.countingFn_superadditive
-LEAN_NOTE: #E(f,V) <= 1 when dim V <= 1 (exceptionalSet_subsingleton) and N(1) >= 1 (inline step h1 of HRT.Provider.countingFn_superadditive) are proved; N(m) >= m (needs cor:ae) is not formalized; prop:superadd uses only N(1) >= 1 (route PR-7)
+LEAN_STATUS: PROVED_HELPER_BY_ROUTE
+LEAN_REF: HRT.countingFn_one, HRT.natCast_le_countingFn
+LEAN_NOTE: N(1) = 1 from HRT.exceptionalSet_subsingleton and Lambda = {0}; N(m) >= m by induction from the sealed second assertion of prop:superadd, not from cor:ae (Infra/CountingFn); prop:superadd itself uses only N(1) >= 1 (route PR-7), so there is no cycle
 NOTE: -
 
 NODE: prop:superadd#decay
@@ -565,16 +565,16 @@ FROZEN_ABI_SHA256: 7d251fe0b8440c755732fb8f67890fb1d241ff175f7e154491cbec3bbdbb0
 DEPS: thm:count, thm:count#translate, prop:superadd#decay, sec3#N1
 ROUTES: -
 ROUTE_FOR: -
-EDGE: thm:count | source/arxiv_version.tex#prop:superadd-proof@L663-L663 | N(m), N(n) finite, so attained
+EDGE: thm:count | source/arxiv_version.tex#prop:superadd-proof@L663-L663 | N(m), N(n) finite, so attained (Lean: E(f,V) finite, route PR-7)
 EDGE: thm:count#translate | source/arxiv_version.tex#prop:superadd-proof@L692-L692 | E(f, pi(z)V_2) = z + E(f,V_2)
 EDGE: prop:superadd#decay | source/arxiv_version.tex#prop:superadd-proof@L681-L688 | dim V = m + n for abs zabs  large
-EDGE: sec3#N1 | source/arxiv_version.tex#prop:superadd-proof@L703-L703 | N(1) = 1
+EDGE: sec3#N1 | source/arxiv_version.tex#prop:superadd-proof@L703-L703 | N(1) = 1 (Lean: only N(1) >= 1, route PR-7)
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: orchestrator-session-01R5qLAp
 REVIEWER: -
 LEAN_STATUS: PROVED
 LEAN_REF: HRT.countingFn_superadditive
-LEAN_NOTE: sealed 2026-12-19 (by exact HRT.Provider.countingFn_superadditive hd f hf); routes PR-6, PR-7: each admissible pair glued far apart (HRT.Provider.exists_glue), dimensions m >= 1 realized by gluing copies of {0}; independent seal audit pending
+LEAN_NOTE: sealed 2026-12-19 (by exact HRT.Provider.countingFn_superadditive hd f hf); routes PR-6, PR-7: each admissible pair glued far apart (HRT.Provider.exists_glue), dimensions m >= 1 realized by gluing copies of {0}; independent seal audit PASS, docs/audits/2026-12-19-cor38-prop39-seal-audit.md
 NOTE: -
 
 ## Append-only structural amendments

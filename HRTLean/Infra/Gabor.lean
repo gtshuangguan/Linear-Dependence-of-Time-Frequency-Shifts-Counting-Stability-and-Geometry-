@@ -91,9 +91,6 @@ theorem coe_subset_exceptionalSet_gaborSpan (f : L2 d) (Λ : Finset (Phase d)) :
     (Λ : Set (Phase d)) ⊆ exceptionalSet f (gaborSpan f Λ) :=
   fun z hz => Submodule.subset_span ⟨z, hz, rfl⟩
 
-theorem exp_ne_zero_aux (x : ℝ) : Complex.exp (2 * Real.pi * Complex.I * (x : ℂ)) ≠ 0 :=
-  Complex.exp_ne_zero _
-
 /-- `π(z) π(w) f` is a nonzero multiple of `π(z + w) f`. -/
 theorem exists_tfShift_tfShift_eq_smul (z w : Phase d) (f : L2 d) :
     ∃ c : ℂ, c ≠ 0 ∧ tfShift z (tfShift w f) = c • tfShift (z + w) f :=
