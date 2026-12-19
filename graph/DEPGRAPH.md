@@ -7,7 +7,7 @@ CONVENTIONS: inner product linear in the first slot (source L249; Lean `inner` i
 STANDING_ASSUMPTIONS: -
 EXTERNAL_POLICY: cited results are EXTERNAL nodes; each must be proved in Lean (no axioms) before any dependent node is credited
 FROZEN_ANCHORS: prop:indep, thm:count, cor:ae, cor:rank, prop:superadd
-FROZEN_MANIFEST: manifest/frozen-anchors.json | sha256:3c0c45be49b62d9ff0bc155c531eb7e697ad667e5dd8950bd188d29d743922e3
+FROZEN_MANIFEST: manifest/frozen-anchors.json | sha256:be5f8d80f89c5d4d7267ebd297932cb65c2e13609a5544c3f4c4b923224ee687
 WRITER: orchestrator-session-01R5qLAp
 GLOBAL_REVIEWER: -
 GLOBAL_REVIEW_REF: -
@@ -65,9 +65,9 @@ EDGE: sec2.1#weyl | source/arxiv_version.tex#eq:modulus@L288-L291 | composition 
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: orchestrator-session-01R5qLAp
 REVIEWER: -
-LEAN_STATUS: NOT_STARTED
-LEAN_REF: -
-LEAN_NOTE: -
+LEAN_STATUS: PROVED_HELPER
+LEAN_REF: HRT.norm_inner_tfShift_tfShift_eq
+LEAN_NOTE: stated as |<pi(z1)f, pi(z2)f>| = |<f, pi(z2 - z1)f>| = |V_ff(z2 - z1)| (Lean inner product convention; same modulus), from the composition law HRT.inner_tfShift_tfShift_eq_shift at w = 0
 NOTE: -
 
 NODE: ext:strong-continuity
@@ -311,7 +311,7 @@ EXTRACTOR: orchestrator-session-01R5qLAp
 REVIEWER: -
 LEAN_STATUS: REPLACED_BY_ROUTE
 LEAN_REF: -
-LEAN_NOTE: not used: route PR-3 (docs/DEVIATIONS.md) works with arbitrary distinct z0, z1 in E instead of translating so that 0 is in E
+LEAN_NOTE: not used by thm:count: route PR-3 works with arbitrary distinct z0, z1 in E; prop:superadd uses only the inclusion z + E(f,V2) contained in E(f, V1 + pi(z)V2), proved inline in HRT.Provider.exists_glue
 NOTE: -
 
 NODE: thm:count#pq
@@ -486,9 +486,9 @@ EDGE: thm:count | source/arxiv_version.tex#cor:rank-proof@L638-L638 | N <= m^2 -
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: orchestrator-session-01R5qLAp
 REVIEWER: -
-LEAN_STATUS: NOT_STARTED
-LEAN_REF: -
-LEAN_NOTE: -
+LEAN_STATUS: PROVED
+LEAN_REF: HRT.ceil_sqrt_le_finrank_gaborSpan
+LEAN_NOTE: sealed 2026-12-19 (by exact HRT.Provider.ceil_sqrt_le_finrank_gaborSpan hd f hf Λ hΛ); m >= 2 from HRT.two_le_finrank_of_mem (Cauchy-Schwarz equality, eq:modulus, Lemma 2.1(2) equality case), N <= m^2 - 1 from the sealed frozen export HRT.exceptionalSet_encard_le; independent seal audit pending
 NOTE: -
 
 NODE: sec3#N1
@@ -515,9 +515,9 @@ EDGE: eq:modulus | source/arxiv_version.tex#sec3-counting-fn@L649-L649 | N = 2 c
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: orchestrator-session-01R5qLAp
 REVIEWER: -
-LEAN_STATUS: NOT_STARTED
-LEAN_REF: -
-LEAN_NOTE: -
+LEAN_STATUS: PARTIAL
+LEAN_REF: HRT.exceptionalSet_subsingleton, HRT.Provider.countingFn_superadditive
+LEAN_NOTE: #E(f,V) <= 1 when dim V <= 1 (exceptionalSet_subsingleton) and N(1) >= 1 (inline step h1 of HRT.Provider.countingFn_superadditive) are proved; N(m) >= m (needs cor:ae) is not formalized; prop:superadd uses only N(1) >= 1 (route PR-7)
 NOTE: -
 
 NODE: prop:superadd#decay
@@ -542,9 +542,9 @@ EDGE: lem:chi.4 | source/arxiv_version.tex#prop:superadd-proof@L681-L681 | V_v u
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: orchestrator-session-01R5qLAp
 REVIEWER: -
-LEAN_STATUS: NOT_STARTED
-LEAN_REF: -
-LEAN_NOTE: -
+LEAN_STATUS: PROVED_HELPER_BY_ROUTE
+LEAN_REF: HRT.tendsto_stft_cocompact, HRT.eventually_inf_map_tfShift_eq_bot
+LEAN_NOTE: route PR-6 (docs/DEVIATIONS.md): the entries <u_j, pi(z)v_k> -> 0 (tendsto_stft_cocompact) bound |<x,x>| <= ||x||^2 sum_{j,k} |<u_j, pi(z)v_k>| for x in V1 meet pi(z)V2, so V1 meet pi(z)V2 = 0 for |z| large; no Gram-matrix limit
 NOTE: -
 
 NODE: prop:superadd
@@ -572,9 +572,9 @@ EDGE: sec3#N1 | source/arxiv_version.tex#prop:superadd-proof@L703-L703 | N(1) = 
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: orchestrator-session-01R5qLAp
 REVIEWER: -
-LEAN_STATUS: NOT_STARTED
-LEAN_REF: -
-LEAN_NOTE: -
+LEAN_STATUS: PROVED
+LEAN_REF: HRT.countingFn_superadditive
+LEAN_NOTE: sealed 2026-12-19 (by exact HRT.Provider.countingFn_superadditive hd f hf); routes PR-6, PR-7: each admissible pair glued far apart (HRT.Provider.exists_glue), dimensions m >= 1 realized by gluing copies of {0}; independent seal audit pending
 NOTE: -
 
 ## Append-only structural amendments

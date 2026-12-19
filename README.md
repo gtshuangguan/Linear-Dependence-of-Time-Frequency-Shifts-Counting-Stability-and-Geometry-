@@ -15,8 +15,8 @@ Scott Armstrong's LeanAutoformalizationSkills (`lean-orchestrator`, `lean-statem
 | Prop 3.1 | `HRT.projTF_linearIndependent` | PROVED (sealed, independent seal audit PASS) |
 | Thm 3.5 (Theorem A) | `HRT.exceptionalSet_encard_le` | PROVED (sealed, independent seal audit PASS) |
 | Cor 3.6 | `HRT.dependentTuples_isClosed_measure_zero` | FROZEN_UNPROVED |
-| Cor 3.8 | `HRT.ceil_sqrt_le_finrank_gaborSpan` | FROZEN_UNPROVED |
-| Prop 3.9 | `HRT.countingFn_superadditive` | FROZEN_UNPROVED |
+| Cor 3.8 | `HRT.ceil_sqrt_le_finrank_gaborSpan` | PROVED (sealed; seal audit pending) |
+| Prop 3.9 | `HRT.countingFn_superadditive` | PROVED (sealed; seal audit pending) |
 
 Cor 3.7 is the same statement as Thm 3.5 (ruling R5, finding E-1).
 

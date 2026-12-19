@@ -27,7 +27,7 @@ theorem countingFn_superadditive (hd : 1 ≤ d) (f : L2 d) (hf : f ≠ 0) :
     (∀ m n : ℕ, 1 ≤ m → 1 ≤ n → countingFn f m + countingFn f n ≤ countingFn f (m + n)) ∧
       ∀ m : ℕ, 1 ≤ m → countingFn f m + 1 ≤ countingFn f (m + 1) :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact HRT.Provider.countingFn_superadditive hd f hf
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

@@ -27,7 +27,7 @@ theorem ceil_sqrt_le_finrank_gaborSpan (hd : 1 ≤ d) (f : L2 d) (hf : f ≠ 0)
     (Λ : Finset (Phase d)) (hΛ : 2 ≤ Λ.card) :
     ⌈Real.sqrt ((Λ.card : ℝ) + 1)⌉₊ ≤ Module.finrank ℂ (gaborSpan f Λ) :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact HRT.Provider.ceil_sqrt_le_finrank_gaborSpan hd f hf Λ hΛ
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 
