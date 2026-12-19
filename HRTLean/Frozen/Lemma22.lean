@@ -29,7 +29,7 @@ theorem gramEig_le_sum_infDist_sq {H : Type*} [NormedAddCommGroup H] [InnerProdu
     gramEig v ⟨m, hm⟩ ≤ ∑ i : Fin N with m ≤ i.val, gramEig v i ∧
       ∑ i : Fin N with m ≤ i.val, gramEig v i ≤ ∑ j, infDist (v j) (V : Set H) ^ 2 :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact HRT.Provider.gramEig_le_sum_infDist_sq v m hm V hV
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

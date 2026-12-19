@@ -23,6 +23,7 @@ public import HRTLean.Frozen.Defs.TfShift
 public import HRTLean.Frozen.Defs.Translation
 public import HRTLean.Frozen.GramEigSpec
 public import HRTLean.Frozen.GramEigUnique
+public import HRTLean.Frozen.Lemma22
 public import HRTLean.Frozen.Prop31
 public import HRTLean.Frozen.Prop39
 public import HRTLean.Frozen.TfShiftApplyAe
@@ -38,6 +39,7 @@ public import HRTLean.Provider.Cor38
 public import HRTLean.Provider.DecayRadiusLtTop
 public import HRTLean.Provider.GramEigSpec
 public import HRTLean.Provider.GramEigUnique
+public import HRTLean.Provider.Lemma22
 public import HRTLean.Provider.Prop31
 public import HRTLean.Provider.Prop39
 public import HRTLean.Provider.TfShiftApplyAe

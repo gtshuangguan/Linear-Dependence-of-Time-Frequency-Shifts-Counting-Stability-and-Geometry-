@@ -7,7 +7,7 @@ CONVENTIONS: inner product linear in the first slot (source L249; Lean `inner` i
 STANDING_ASSUMPTIONS: -
 EXTERNAL_POLICY: cited results are EXTERNAL nodes; each must be proved in Lean (no axioms) before any dependent node is credited
 FROZEN_ANCHORS: prop:indep, thm:count, cor:ae, cor:rank, prop:superadd, lem:kyfan, thm:gram-projections, prop:localization, prop:hrt-equiv, thm:hrt-volume, prop:counting-covering, cor:quant.dist-sum, cor:quant.in-particular, cor:measure, sec2.3#gram-eig, sec4#Rf
-FROZEN_MANIFEST: manifest/frozen-anchors.json | sha256:5d693bf092d78535793b107fb9302723dd33bfd685a278a3c9f890dcb4170466
+FROZEN_MANIFEST: manifest/frozen-anchors.json | sha256:d19794e72cc4ce2dae480e07d94f38b38967593c0f8689ba83db8a39b127d0aa
 WRITER: orchestrator-session-01R5qLAp
 GLOBAL_REVIEWER: -
 GLOBAL_REVIEW_REF: -
@@ -704,9 +704,9 @@ ROUTE_FOR: -
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: orchestrator-session-01R5qLAp
 REVIEWER: -
-LEAN_STATUS: EXTERNAL
-LEAN_REF: -
-LEAN_NOTE: -
+LEAN_STATUS: PROVED_HELPER_BY_ROUTE
+LEAN_REF: HRT.Provider.sum_norm_starProjection_sq_le, HRT.Provider.sum_norm_inner_sq_div_le
+LEAN_NOTE: proved for the case used (route PR-9): for an orthogonal family with norms^2 lambda_k and a finite-dimensional V, sum_k norm(P_V g_k)^2 <= t dim V + sum_k max(lambda_k - t, 0) for t >= 0 (Bessel weights in [0,1], threshold bound); no axioms
 NOTE: Cited at L337 as [Fan49]. Must be proved in Lean (EXTERNAL_POLICY); Mathlib has no Ky Fan principle.
 
 NODE: lem:kyfan
@@ -732,9 +732,9 @@ EDGE: ext:kyfan | source/arxiv_version.tex#lem:kyfan-proof@L337-L341 | tr(P_V T 
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: orchestrator-session-01R5qLAp
 REVIEWER: -
-LEAN_STATUS: NOT_STARTED
-LEAN_REF: -
-LEAN_NOTE: -
+LEAN_STATUS: PROVED
+LEAN_REF: HRT.gramEig_le_sum_infDist_sq
+LEAN_NOTE: sealed 2026-12-19 (by exact HRT.Provider.gramEig_le_sum_infDist_sq v m hm V hV); route PR-9 (docs/DEVIATIONS.md): orthogonal family g_k = sum_j (u_k)_j v_j along the Gram eigenvectors, Ky Fan proved inline (ext:kyfan)
 NOTE: -
 
 NODE: thm:gram-projections#cAc
