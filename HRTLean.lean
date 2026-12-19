@@ -13,6 +13,9 @@ public import HRTLean.Frozen.Defs.Rd
 public import HRTLean.Frozen.Defs.Stft
 public import HRTLean.Frozen.Defs.TfShift
 public import HRTLean.Frozen.Defs.Translation
+public import HRTLean.Frozen.Prop31
 public import HRTLean.Frozen.TfShiftApplyAe
 public import HRTLean.Infra.Character
+public import HRTLean.Infra.TFShift
+public import HRTLean.Provider.Prop31
 public import HRTLean.Provider.TfShiftApplyAe

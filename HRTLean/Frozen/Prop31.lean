@@ -27,7 +27,7 @@ theorem projTF_linearIndependent (hd : 1 ≤ d) (f : L2 d) (hf : ‖f‖ = 1) {N
     (z : Fin N → Phase d) (hz : Function.Injective z) :
     LinearIndependent ℂ (fun i => projTF f (z i)) :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact HRT.Provider.projTF_linearIndependent hd f hf z hz
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

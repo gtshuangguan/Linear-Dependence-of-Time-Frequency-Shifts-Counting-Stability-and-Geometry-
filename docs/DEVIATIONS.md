@@ -24,6 +24,8 @@ Author rulings R1–R6 were approved by Shuang Guan in the project thread on
 
 | # | Where | What replaces the printed argument | Reason and cost | Status |
 |---|---|---|---|---|
+| PR-1 | Prop 3.1 proof, L370–L382 (node `prop:indep#expsum`) | From `∑ cᵢ e^{2πi σ(zᵢ,w)} = 0` near `w = 0`: the sum is real-analytic on the connected phase space, so it vanishes everywhere (identity theorem); Dedekind independence of the distinct characters `w ↦ e^{2πi σ(zᵢ,w)}` (σ nondegenerate) gives `c = 0`. The source instead restricts to a generic line and differentiates at 0 (Vandermonde). | Uses Mathlib's `AnalyticOnNhd.eqOn_zero_of_preconnected_of_eventuallyEq_zero` and `linearIndependent_monoidHom`; avoids choosing a generic direction and iterated derivatives. Same hypotheses and conclusion. | ROUTE (statement unchanged) |
+| PR-2 | Prop 3.1 proof, L362–L368 (node `prop:indep#trace`) | The trace of `P_{zᵢ} π(w)` on L² is replaced by `LinearMap.trace` on the finite-dimensional span of the `π(zᵢ)f` and `π(w)π(zᵢ)f` | Same value on these rank-one operators; Mathlib has no trace-class trace on L² | ROUTE (statement unchanged) |
 
 ## Readings of undetermined text
 
