@@ -1,0 +1,245 @@
+import HRTLean
+
+/-!
+# Phase 2 draft: §2.3 (Lemma 2.2), Theorem 3.3 and §4 (Prop 4.1 to Thm 4.10 = Theorem B)
+
+Draft for author approval. New definitions and statements; every theorem proof is `sorry` except
+the characterization facts `gramEig_spec`, `gramEig_unique` and `decayRadius_lt_top`, which are
+proved here.
+Builds on the frozen Phase 1 definitions `Rd`, `L2`, `Phase`, `tfShift`, `stft`,
+`exceptionalSet`, `countingFn`.
+-/
+
+open MeasureTheory Filter Metric
+open scoped ComplexOrder
+
+noncomputable section
+
+namespace HRT
+
+/-! ## New definitions -/
+
+section Gram
+
+variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+
+/-- The eigenvalues of the Gram matrix `G = (⟨v_j, v_i⟩)_{i,j}` of `v₁, …, v_N`, in nonincreasing
+order, indexed from `0`: `gramEig v k = λ_{k+1}(G)` (§2.3). `Matrix.gram ℂ v i j = ⟪v i, v j⟫`,
+which is the paper's `⟨v_j, v_i⟩` (linear in the first slot). -/
+def gramEig {N : ℕ} (v : Fin N → H) : Fin N → ℝ :=
+  fun k => (Matrix.isHermitian_gram ℂ v).eigenvalues₀ (Fin.cast (Fintype.card_fin N).symm k)
+
+/-- Characterization of `gramEig`: the values are nonnegative, nonincreasing, and are the
+eigenvalues of the Gram matrix with multiplicity (its characteristic polynomial splits over them). -/
+theorem gramEig_spec {N : ℕ} (v : Fin N → H) :
+    Antitone (gramEig v) ∧ (∀ k, 0 ≤ gramEig v k) ∧
+      (Matrix.gram ℂ v).charpoly = ∏ k, (Polynomial.X - Polynomial.C ((gramEig v k : ℝ) : ℂ)) := by
+  have hA := Matrix.isHermitian_gram ℂ v
+  refine ⟨?_, ?_, ?_⟩
+  · intro i j hij
+    exact hA.eigenvalues₀_antitone (show (Fin.cast _ i : Fin _) ≤ Fin.cast _ j from hij)
+  · intro k
+    have := (Matrix.posSemidef_gram ℂ v).eigenvalues_nonneg
+      ((Fintype.equivOfCardEq (Fintype.card_fin _)) (Fin.cast (Fintype.card_fin N).symm k))
+    simpa [Matrix.IsHermitian.eigenvalues, gramEig] using this
+  · rw [hA.charpoly_eq]
+    simp only [Matrix.IsHermitian.eigenvalues, gramEig]
+    exact (Fintype.prod_equiv ((Fintype.equivOfCardEq (Fintype.card_fin _)).symm.trans
+      (finCongr (Fintype.card_fin N))) _ _ (fun i => by simp)).trans rfl
+
+/-- Uniqueness for the characterization: a nonincreasing tuple over which the characteristic
+polynomial of the Gram matrix splits is `gramEig v`. -/
+theorem gramEig_unique {N : ℕ} (v : Fin N → H) (μ : Fin N → ℝ) (hμ : Antitone μ)
+    (hchar : (Matrix.gram ℂ v).charpoly = ∏ k, (Polynomial.X - Polynomial.C ((μ k : ℝ) : ℂ))) :
+    μ = gramEig v := by
+  obtain ⟨hA, -, hG⟩ := gramEig_spec v
+  have hroots : (Finset.univ.val.map fun k => ((μ k : ℝ) : ℂ)) =
+      (Finset.univ.val.map fun k => ((gramEig v k : ℝ) : ℂ)) := by
+    have h1 := congrArg Polynomial.roots hchar
+    have h2 := congrArg Polynomial.roots hG
+    have e : ∀ g : Fin N → ℂ, (∏ k, (Polynomial.X - Polynomial.C (g k))).roots =
+        Finset.univ.val.map g := by
+      intro g
+      rw [Finset.prod_eq_multiset_prod]
+      have := Polynomial.roots_multiset_prod_X_sub_C (Finset.univ.val.map g)
+      rwa [Multiset.map_map] at this
+    rw [e] at h1 h2
+    exact h1.symm.trans h2
+  have hre := congrArg (Multiset.map Complex.re) hroots
+  simp only [Multiset.map_map, Function.comp_def, Complex.ofReal_re] at hre
+  have hperm : List.Perm (List.ofFn μ) (List.ofFn (gramEig v)) := by
+    rw [← Multiset.coe_eq_coe]
+    simpa [Fin.univ_val_map] using hre
+  have hs1 : (List.ofFn μ).SortedGE := hμ.sortedGE_ofFn
+  have hs2 : (List.ofFn (gramEig v)).SortedGE := hA.sortedGE_ofFn
+  exact List.ofFn_injective (hperm.eq_of_sortedGE hs1 hs2)
+
+end Gram
+
+variable {d : ℕ}
+
+/-- The effective exceptional set `E_ε(f,V) = {z ∈ ℝ^{2d} : dist(π(z) f, V) ≤ ε}` (§4). -/
+def effExceptionalSet (f : L2 d) (V : Submodule ℂ (L2 d)) (ε : ℝ) : Set (Phase d) :=
+  {z | infDist (tfShift z f) (V : Set (L2 d)) ≤ ε}
+
+/-- The decay radius `R_f(t) = sup {|w| : |V_f f(w)| ≥ t}` (§4), as a supremum in `[0, ∞]`. -/
+def decayRadius (f : L2 d) (t : ℝ) : ENNReal :=
+  ⨆ (w : Phase d) (_ : t ≤ ‖stft f f w‖), ‖w‖ₑ
+
+/-- `σ_f(m,δ) = inf {λ_{m+1}(G_f(Z)) : Z ⊂ ℝ^{2d} δ-separated, #Z = m+1}` (§4.2), as an infimum
+in the extended reals. A configuration is an indexed family `Z : Fin (m+1) → ℝ^{2d}` with
+`dist(z_i, z_j) ≥ δ` for `i ≠ j`. -/
+def sigmaSep (f : L2 d) (m : ℕ) (δ : ℝ) : EReal :=
+  ⨅ (Z : Fin (m + 1) → Phase d) (_ : ∀ i j, i ≠ j → δ ≤ dist (Z i) (Z j)),
+    ((gramEig (fun i => tfShift (Z i) f) (Fin.last m) : ℝ) : EReal)
+
+/-- The constant `β(d,N,r,κ,δ)` of (eq:beta):
+`κ²/N · (2r / (√(2d) (N+1)²))^{2d} · (1 + dN/(2rδ))^{-2(N-1)}`. -/
+def gramBeta (d N : ℕ) (r κ δ : ℝ) : ℝ :=
+  κ ^ 2 / N * (2 * r / (Real.sqrt (2 * d) * ((N : ℝ) + 1) ^ 2)) ^ (2 * d) *
+    (1 + d * N / (2 * r * δ)) ^ (-(2 * ((N : ℤ) - 1)))
+
+/-- `R_f(t) < ∞` (§4, after the definition): for `‖f‖ = 1` and `0 < t ≤ 1` the superlevel set
+`{w : |V_f f(w)| ≥ t}` is nonempty and compact. -/
+theorem decayRadius_lt_top (f : L2 d) (hf : ‖f‖ = 1) {t : ℝ} (ht0 : 0 < t)
+    (ht1 : t ≤ 1) :
+    {w : Phase d | t ≤ ‖stft f f w‖}.Nonempty ∧ IsCompact {w : Phase d | t ≤ ‖stft f f w‖} ∧
+      decayRadius f t < ⊤ := by
+  have hne : {w : Phase d | t ≤ ‖stft f f w‖}.Nonempty :=
+    ⟨0, by simp [stft_self_zero, hf, ht1]⟩
+  have hev : ∀ᶠ w in cocompact (Phase d), ‖stft f f w‖ < t := by
+    have := (tendsto_stft_cocompact f f).norm
+    simpa using this.eventually (gt_mem_nhds (by simpa using ht0))
+  obtain ⟨K, hK, hKsub⟩ := (Filter.hasBasis_cocompact).mem_iff.mp hev
+  have hsub : {w : Phase d | t ≤ ‖stft f f w‖} ⊆ K := by
+    intro w hw
+    by_contra hwK
+    exact (not_lt.mpr hw) (show ‖stft f f w‖ < t from hKsub hwK)
+  have hcl : IsClosed {w : Phase d | t ≤ ‖stft f f w‖} :=
+    isClosed_le continuous_const (continuous_stft f f).norm
+  have hc : IsCompact {w : Phase d | t ≤ ‖stft f f w‖} := hK.of_isClosed_subset hcl hsub
+  refine ⟨hne, hc, ?_⟩
+  obtain ⟨R, hR⟩ := hc.isBounded.subset_closedBall 0
+  refine lt_of_le_of_lt (iSup₂_le fun w hw => ?_) (ENNReal.ofReal_lt_top (r := R))
+  have := hR hw
+  rw [mem_closedBall, dist_zero_right] at this
+  rw [← ofReal_norm]
+  exact ENNReal.ofReal_le_ofReal this
+
+/-! ## Lemma 2.2 -/
+
+/-- Lemma 2.2 (`lem:kyfan`). -/
+theorem gramEig_le_sum_infDist_sq {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    [CompleteSpace H] {N : ℕ} (v : Fin N → H) (m : ℕ) (hm : m < N) (V : Submodule ℂ H)
+    [FiniteDimensional ℂ V] (hV : Module.finrank ℂ V ≤ m) :
+    gramEig v ⟨m, hm⟩ ≤ ∑ i : Fin N with m ≤ i.val, gramEig v i ∧
+      ∑ i : Fin N with m ≤ i.val, gramEig v i ≤ ∑ j, infDist (v j) (V : Set H) ^ 2 := by
+  sorry
+
+/-! ## Theorem 3.3 -/
+
+/-- Theorem 3.3 (`thm:gram-projections`), with the explicit constant `β` of (eq:beta):
+the matrix `A = (|⟨π(z_i) f, π(z_j) f⟩|²)_{i,j}` satisfies `A ≥ β I` and `β > 0`. -/
+theorem posSemidef_projGram_sub_gramBeta (hd : 1 ≤ d) (f : L2 d) (hf : ‖f‖ = 1) {κ r : ℝ}
+    (hκ0 : 0 < κ) (hκ1 : κ < 1) (hr : 0 < r) (hfr : ∀ w : Phase d, ‖w‖ ≤ r → κ ≤ ‖stft f f w‖)
+    {N : ℕ} (hN : 2 ≤ N) {δ : ℝ} (hδ : 0 < δ) (Z : Fin N → Phase d)
+    (hZ : ∀ i j, i ≠ j → δ ≤ dist (Z i) (Z j)) :
+    0 < gramBeta d N r κ δ ∧
+      (Matrix.of (fun i j => ((‖inner ℂ (tfShift (Z i) f) (tfShift (Z j) f)‖ ^ 2 : ℝ) : ℂ)) -
+        ((gramBeta d N r κ δ : ℝ) : ℂ) • (1 : Matrix (Fin N) (Fin N) ℂ)).PosSemidef := by
+  sorry
+
+/-! ## Proposition 4.1 -/
+
+/-- Proposition 4.1 (`prop:localization`). `λ_min(G) = λ_m(G) = gramEig _ ⟨m - 1, _⟩`. -/
+theorem effExceptionalSet_subset_iUnion_closedEBall (hd : 1 ≤ d) (f : L2 d) (hf : ‖f‖ = 1)
+    {m : ℕ} (hm : 1 ≤ m) (z : Fin m → Phase d)
+    (hz : LinearIndependent ℂ (fun k => tfShift (z k) f)) :
+    (∀ ε : ℝ, 0 ≤ ε → ε < 1 →
+      effExceptionalSet f (Submodule.span ℂ (Set.range fun k => tfShift (z k) f)) ε ⊆
+        ⋃ k, closedEBall (z k) (decayRadius f (Real.sqrt
+          ((1 - ε ^ 2) * gramEig (fun k => tfShift (z k) f) ⟨m - 1, by omega⟩ / m)))) ∧
+    ∀ z₀ ∈ exceptionalSet f (Submodule.span ℂ (Set.range fun k => tfShift (z k) f)),
+      infEDist z₀ (Set.range z) ≤ decayRadius f (Real.sqrt
+        (gramEig (fun k => tfShift (z k) f) ⟨m - 1, by omega⟩ / m)) := by
+  sorry
+
+/-! ## Proposition 4.6 -/
+
+/-- Proposition 4.6 (`prop:hrt-equiv`). "Covered by at most `m` balls of radius `δ`": there is a
+finite set of at most `m` centers whose closed balls (the paper's `B(z,r)` is closed) cover. -/
+theorem tfae_linearIndependent_sigmaSep_cover (hd : 1 ≤ d) (f : L2 d) (hf : ‖f‖ = 1) {m : ℕ}
+    (hm : 1 ≤ m) :
+    List.TFAE
+      [∀ Z : Fin (m + 1) → Phase d, Function.Injective Z →
+          LinearIndependent ℂ (fun i => tfShift (Z i) f),
+        ∀ δ : ℝ, 0 < δ → 0 < sigmaSep f m δ,
+        ∀ δ : ℝ, 0 < δ → ∃ ε > 0, ∀ V : Submodule ℂ (L2 d), FiniteDimensional ℂ V →
+          Module.finrank ℂ V ≤ m → ∃ s : Finset (Phase d), s.card ≤ m ∧
+            effExceptionalSet f V ε ⊆ ⋃ x ∈ s, closedBall x δ] := by
+  sorry
+
+/-! ## Theorem 4.7 -/
+
+/-- Theorem 4.7 (`thm:hrt-volume`). The quantifier order records the dependence of the constants:
+`ε₀ = ε₀(m,c)` and `C = C(d,m,c,q)`. -/
+theorem effExceptionalSet_cover_volume_of_sigmaSep (m : ℕ) (hm : 1 ≤ m) (c : ℝ) (hc : 0 < c) :
+    ∃ ε₀ > 0, ∀ d : ℕ, 1 ≤ d → ∀ q : ℝ, 0 < q → ∃ C > 0, ∀ f : L2 d, ‖f‖ = 1 →
+      (∀ δ : ℝ, 0 < δ → δ ≤ 1 → ((c * δ ^ (2 * q) : ℝ) : EReal) ≤ sigmaSep f m δ) →
+      ∀ V : Submodule ℂ (L2 d), FiniteDimensional ℂ V → Module.finrank ℂ V ≤ m →
+      ∀ ε : ℝ, 0 < ε → ε ≤ ε₀ →
+        (∃ s : Finset (Phase d), s.card ≤ m ∧
+          effExceptionalSet f V ε ⊆ ⋃ x ∈ s, closedBall x ((ε / ε₀) ^ (1 / q))) ∧
+        volume (effExceptionalSet f V ε) ≤ ENNReal.ofReal (C * ε ^ (2 * d / q)) := by
+  sorry
+
+/-! ## Proposition 4.8 -/
+
+/-- Proposition 4.8 (`prop:counting-covering`): `N_{d,f}(m)` is a positive integer and is the
+least positive integer `K` such that for every `δ > 0` there is `ε > 0` with `E_ε(f,V)` covered
+by at most `K` balls of radius `δ` for every `V` of dimension at most `m`. -/
+theorem countingFn_eq_least_cover (hd : 1 ≤ d) (f : L2 d) (hf : ‖f‖ = 1) {m : ℕ} (hm : 1 ≤ m) :
+    ∃ K : ℕ, countingFn f m = K ∧
+      IsLeast {K' : ℕ | 0 < K' ∧ ∀ δ : ℝ, 0 < δ → ∃ ε > 0, ∀ V : Submodule ℂ (L2 d),
+        FiniteDimensional ℂ V → Module.finrank ℂ V ≤ m → ∃ s : Finset (Phase d), s.card ≤ K' ∧
+          effExceptionalSet f V ε ⊆ ⋃ x ∈ s, closedBall x δ} K := by
+  sorry
+
+/-! ## Corollary 4.9 -/
+
+/-- Corollary 4.9 (`cor:quant`), inequality (eq:dist-sum). -/
+theorem sum_infDist_sq_ge_gramBeta (hd : 1 ≤ d) (f : L2 d) (hf : ‖f‖ = 1) {κ r : ℝ}
+    (hκ0 : 0 < κ) (hκ1 : κ < 1) (hr : 0 < r) (hfr : ∀ w : Phase d, ‖w‖ ≤ r → κ ≤ ‖stft f f w‖)
+    {N : ℕ} (hN : 2 ≤ N) {δ : ℝ} (hδ : 0 < δ) (Z : Fin N → Phase d)
+    (hZ : ∀ i j, i ≠ j → δ ≤ dist (Z i) (Z j)) (V : Submodule ℂ (L2 d)) [FiniteDimensional ℂ V]
+    {m : ℕ} (hV : Module.finrank ℂ V ≤ m) (hmN : m ^ 2 < N) :
+    ((N : ℝ) - m ^ 2) / 2 * gramBeta d N r κ δ ≤
+      ∑ i, infDist (tfShift (Z i) f) (V : Set (L2 d)) ^ 2 := by
+  sorry
+
+/-- Corollary 4.9 (`cor:quant`), "in particular" (`N = m² + 1`): there is
+`ε = ε(d, N, r, κ, δ) > 0` such that every `δ-separated` subset of
+`{z : dist(π(z) f, V) ≤ ε}` has at most `m²` points. -/
+theorem card_le_of_separated_subset_effExceptionalSet (hd : 1 ≤ d) {m : ℕ} (hm : 1 ≤ m)
+    {κ r δ : ℝ} (hκ0 : 0 < κ) (hκ1 : κ < 1) (hr : 0 < r) (hδ : 0 < δ) :
+    ∃ ε > 0, ∀ f : L2 d, ‖f‖ = 1 → (∀ w : Phase d, ‖w‖ ≤ r → κ ≤ ‖stft f f w‖) →
+      ∀ V : Submodule ℂ (L2 d), FiniteDimensional ℂ V → Module.finrank ℂ V ≤ m →
+      ∀ S : Finset (Phase d), (S : Set (Phase d)) ⊆ effExceptionalSet f V ε →
+        (S : Set (Phase d)).Pairwise (fun x y => δ ≤ dist x y) → S.card ≤ m ^ 2 := by
+  sorry
+
+/-! ## Theorem 4.10 (Theorem B) -/
+
+/-- Theorem 4.10 (`cor:measure`); Theorem B of the introduction is the case `κ = 1/2`.
+`ε₀ = ε₀(d,m,r,κ)` and `C = C(d,m,r,κ)` are chosen before `f` and `V`. -/
+theorem effExceptionalSet_cover_volume (hd : 1 ≤ d) {m : ℕ} (hm : 2 ≤ m) {r κ : ℝ}
+    (hr : 0 < r) (hκ0 : 0 < κ) (hκ1 : κ < 1) :
+    ∃ ε₀ > 0, ∃ C > 0, ∀ f : L2 d, ‖f‖ = 1 → (∀ w : Phase d, ‖w‖ ≤ r → κ ≤ ‖stft f f w‖) →
+      ∀ V : Submodule ℂ (L2 d), FiniteDimensional ℂ V → Module.finrank ℂ V ≤ m →
+      ∀ ε : ℝ, 0 < ε → ε ≤ ε₀ →
+        (∃ s : Finset (Phase d), s.card ≤ m ^ 2 ∧
+          effExceptionalSet f V ε ⊆ ⋃ x ∈ s, closedBall x ((ε / ε₀) ^ (1 / (m ^ 2 : ℝ)))) ∧
+        volume (effExceptionalSet f V ε) ≤ ENNReal.ofReal (C * ε ^ (2 * d / (m ^ 2 : ℝ))) := by
+  sorry
+
+end HRT
