@@ -14,11 +14,16 @@ Scott Armstrong's LeanAutoformalizationSkills (`lean-orchestrator`, `lean-statem
 | π(z) characterization | `HRT.tfShift_apply_ae` | PROVED (sealed) |
 | Prop 3.1 | `HRT.projTF_linearIndependent` | PROVED (sealed, independent seal audit PASS) |
 | Thm 3.5 (Theorem A) | `HRT.exceptionalSet_encard_le` | PROVED (sealed, independent seal audit PASS) |
-| Cor 3.6 | `HRT.dependentTuples_isClosed_measure_zero` | PROVED (sealed; seal audit pending) |
+| Cor 3.6 | `HRT.dependentTuples_isClosed_measure_zero` | PROVED (sealed, independent seal audit PASS) |
 | Cor 3.8 | `HRT.ceil_sqrt_le_finrank_gaborSpan` | PROVED (sealed, independent seal audit PASS) |
 | Prop 3.9 | `HRT.countingFn_superadditive` | PROVED (sealed, independent seal audit PASS) |
 
 Cor 3.7 is the same statement as Thm 3.5 (ruling R5, finding E-1).
+
+Phase 1 is closed: every frozen anchor is sealed, the library has no `sorry`, and the
+whole-phase closure audit passed (`docs/audits/2026-12-19-cor36-phase1-seal-audit.md`).
+Phase 1 scope is the anchor set above (ledger entry S-1). Theorem 3.3, Remarks 3.2 and 3.4,
+Lemma 2.1(3) and Lemma 2.2 are in §2–3 but are used only in §4–5 and are deferred to Phase 2.
 
 ## Layout
 

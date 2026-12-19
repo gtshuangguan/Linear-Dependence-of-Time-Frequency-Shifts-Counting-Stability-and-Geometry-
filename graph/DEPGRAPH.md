@@ -452,14 +452,14 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: ext:strong-continuity | source/arxiv_version.tex#cor:ae-proof@L604-L604 | Gram determinant continuous (Lean: openness of independent tuples, route PR-8)
 EDGE: lem:chi.2 | source/arxiv_version.tex#cor:ae-proof@L610-L610 | N = 2 case: D_2 is the diagonal (Lean: covered by the general step, route PR-8)
-EDGE: eq:modulus | source/arxiv_version.tex#cor:ae-proof@L610-L610 | abs <pi(z_1)f,pi(z_2)f>abs  = abs V_ff(z_2-z_1)abs 
+EDGE: eq:modulus | source/arxiv_version.tex#cor:ae-proof@L610-L610 | abs <pi(z_1)f,pi(z_2)f>abs  = abs V_ff(z_2-z_1)abs (Lean: N = 2 covered by the general step, route PR-8)
 EDGE: thm:count | source/arxiv_version.tex#cor:ae-proof@L612-L612 | fibres are finite; Tonelli
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: orchestrator-session-01R5qLAp
 REVIEWER: -
 LEAN_STATUS: PROVED
 LEAN_REF: HRT.dependentTuples_isClosed_measure_zero
-LEAN_NOTE: sealed 2026-12-19 (by exact HRT.Provider.dependentTuples_isClosed_measure_zero hd f hf hN); route PR-8: closed because independent tuples form an open set (no Gram determinant); null by induction from N = 0 splitting off the first point, slices finite by HRT.Provider.finite_exceptionalSet (Theorem 3.5, or at most one point in dimension 1), Tonelli via Measure.prod_apply_symm; independent seal audit pending
+LEAN_NOTE: sealed 2026-12-19 (by exact HRT.Provider.dependentTuples_isClosed_measure_zero hd f hf hN); route PR-8: closed because independent tuples form an open set (no Gram determinant); null by induction from N = 0 splitting off the first point, slices finite by HRT.Provider.finite_exceptionalSet (Theorem 3.5, or at most one point in dimension 1), Tonelli via Measure.prod_apply_symm; independent seal audit PASS, docs/audits/2026-12-19-cor36-phase1-seal-audit.md
 NOTE: -
 
 NODE: cor:rank
