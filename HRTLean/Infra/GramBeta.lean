@@ -6,7 +6,8 @@ public import HRTLean.Frozen.Defs.GramBeta
 /-!
 # Elementary facts about the constant `β` of (eq:beta)
 
-Not a frozen anchor. Used by the providers of Theorem 3.3 and Corollary 4.9.
+Not a frozen anchor. Used by the providers of Theorem 3.3, Corollary 4.9 and
+Theorem 4.10.
 -/
 
 public section

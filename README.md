@@ -26,12 +26,12 @@ Phase 1 is closed: every Phase 1 anchor is sealed and the whole-phase closure au
 (`docs/audits/2026-12-19-cor36-phase1-seal-audit.md`). Phase 1 scope is the anchor set above
 (ledger entry S-1).
 
-### Phase 2 (stability, Theorem B): frozen 2026-12-19, proofs in progress
+### Phase 2 (stability, Theorem B): frozen 2026-12-19, complete 2026-12-19
 
 | Paper | Lean export | State |
 |---|---|---|
-| λ_k of a Gram matrix: characterization | `HRT.gramEig_spec`, `HRT.gramEig_unique` | PROVED (sealed) |
-| R_f(t) < ∞ | `HRT.decayRadius_lt_top` | PROVED (sealed) |
+| λ_k of a Gram matrix: characterization | `HRT.gramEig_spec`, `HRT.gramEig_unique` | PROVED (sealed, independent seal audit PASS) |
+| R_f(t) < ∞ | `HRT.decayRadius_lt_top` | PROVED (sealed, independent seal audit PASS) |
 | Lemma 2.2 | `HRT.gramEig_le_sum_infDist_sq` | PROVED (sealed, independent seal audit PASS) |
 | Thm 3.3 | `HRT.posSemidef_projGram_sub_gramBeta` | PROVED (sealed, independent seal audit PASS) |
 | Prop 4.1 | `HRT.effExceptionalSet_subset_iUnion_closedEBall` | PROVED (sealed, independent seal audit PASS) |
@@ -39,12 +39,17 @@ Phase 1 is closed: every Phase 1 anchor is sealed and the whole-phase closure au
 | Thm 4.7 | `HRT.effExceptionalSet_cover_volume_of_sigmaSep` | PROVED (sealed, independent seal audit PASS) |
 | Prop 4.8 | `HRT.countingFn_eq_least_cover` | PROVED (sealed, independent seal audit PASS) |
 | Cor 4.9 | `HRT.sum_infDist_sq_ge_gramBeta`, `HRT.card_le_of_separated_subset_effExceptionalSet` | PROVED (sealed, independent seal audit PASS) |
-| Thm 4.10 (Theorem B) | `HRT.effExceptionalSet_cover_volume` | PROVED (sealed, independent seal audit pending) |
+| Thm 4.10 (Theorem B) | `HRT.effExceptionalSet_cover_volume` | PROVED (sealed, independent seal audit PASS) |
 
 Theorem B is Thm 4.10 at κ = 1/2. Lemma 4.5 is not frozen (ledger S-2); Props 4.6 and 4.8 are
 proved without it (routes PR-11 and PR-12), so it is not formalized. Rulings R7–R12:
-`docs/approvals/2026-12-19-phase2.md`, `docs/DEVIATIONS.md`. Proof routes PR-1 to PR-11 are
-author-approved (`docs/approvals/2026-12-19-routes.md`); rulings on PR-12 to PR-14 are pending.
+`docs/approvals/2026-12-19-phase2.md`, `docs/DEVIATIONS.md`. Proof routes PR-1 to PR-14 are
+author-approved (`docs/approvals/2026-12-19-routes.md`).
+
+Phase 2 is closed: every Phase 2 anchor is sealed and the whole-phase closure audit passed
+(`docs/audits/2026-12-19-thm410-phase2-closure-audit.md`, which also records the seal checks of
+the three anchors sealed at freeze). The project has no `sorry`, and every export uses only the
+axioms `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Layout
 
