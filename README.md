@@ -82,9 +82,9 @@ the whole-phase closure check), and their findings are resolved.
 | Łojasiewicz gradient inequality (external input, l.1234) | `HRT.LojasiewiczGradientInequality` | FROZEN proposition (R24); PROVED as `HRT.Loj.lojasiewiczGradientInequality` from DeepMind's PaperLib (route PR-23) |
 | H¹ by weak derivatives (companion) | `HRT.memH1_iff_lineDeriv` | PROVED (sealed, independent seal audit PASS) |
 | dim V_m = m (companion) | `HRT.finrank_hermiteSpan` | PROVED (sealed at freeze) |
-| Thm 5.1 (Theorem D (1), general window) | `HRT.hausdorffEDist_effExceptionalSet_le` | PROVED (sealed, route PR-23; independent seal audit pending) |
+| Thm 5.1 (Theorem D (1), general window) | `HRT.hausdorffEDist_effExceptionalSet_le` | PROVED (sealed, route PR-23; independent seal audit PASS) |
 | Thm 5.1 assuming Łojasiewicz | `HRT.hausdorffEDist_effExceptionalSet_le_of_lojasiewicz` | PROVED relative to Łojasiewicz (hypothesis `hL`, R24; sealed, independent seal audit PASS) |
-| Prop 5.2, rate ε^{1/m} | `HRT.hausdorffEDist_effExceptionalSet_gaussWin_le` | PROVED (sealed, route PR-23; independent seal audit pending) |
+| Prop 5.2, rate ε^{1/m} | `HRT.hausdorffEDist_effExceptionalSet_gaussWin_le` | PROVED (sealed, route PR-23; independent seal audit PASS) |
 | Prop 5.2, rate assuming Łojasiewicz | `HRT.hausdorffEDist_effExceptionalSet_gaussWin_le_of_lojasiewicz` | PROVED relative to Łojasiewicz (hypothesis `hL`, R24; sealed, independent seal audit PASS) |
 | Prop 5.2, 1/m is sharp | `HRT.exists_le_hausdorffEDist_effExceptionalSet_gaussWin` | PROVED (sealed, independent seal audit PASS) |
 | Prop 5.3 (Theorem D (2)) | `HRT.tendsto_hausdorffEDist_ellipsoid` | PROVED (sealed, independent seal audit PASS) |
@@ -102,8 +102,10 @@ approval): the Łojasiewicz gradient inequality is proved in Lean by Google Deep
 (`Real.exists_lojasiewicz_gradient_of_analyticAt`, Apache-2.0, vendored with 6 port fixes under
 `vendor/PaperLib/`, see its `NOTICE.md`), and Theorem 5.1 and the Prop 5.2 rate are the
 `_of_lojasiewicz` anchors applied to that proof. Every Phase 4 anchor is now sealed and the
-project has no `sorry`. The trust base now includes the TauCeti library (v4.37.0) and the 41
-vendored PaperLib files; both use only `propext`, `Classical.choice` and `Quot.sound`.
+project has no `sorry`. The trust base now includes the 672 TauCeti v4.37.0 modules in the import
+closure (140 of them supply constants to the two theorems) and the 41 vendored PaperLib files;
+both use only `propext`, `Classical.choice` and `Quot.sound`. The independent seal audit of
+route PR-23 (`docs/audits/2026-12-20-pr23-seal-audit.md`) passed.
 
 Proof routes PR-19 to PR-22 are author-approved (`docs/approvals/2026-12-19-routes.md`, fourth
 approval), and every export uses only `propext`, `Classical.choice` and `Quot.sound`. The
@@ -130,5 +132,14 @@ independent seal audit of the first eight Phase 4 seals
 lake build
 python3 scripts/check_frozen_anchors.py --root . --manifest manifest/frozen-anchors.json
 python3 scripts/check_lean_modules.py --root .
-python3 scripts/check_duplicate_names.py --root .
+python3 scripts/check_duplicate_names.py --root . --library HRTLean
+python3 scripts/proof_depgraph.py --db graph/DEPGRAPH.md --source-root . --require-all-reachable --check
+python3 scripts/compute_abi.py manifest/frozen-anchors.json   # compare with abi_sha256
+python3 scripts/check_trust_base.py --replay
 ```
+
+`check_trust_base.py` scans `HRTLean/` and `vendor/` for `native_decide`, `debug.` options,
+`implemented_by`, `@[extern]`, `unsafe` and reduction axioms; walks the constant closure of every
+manifest export (`scripts/TrustBase.lean`) and fails on any axiom other than `propext`,
+`Classical.choice`, `Quot.sound`; and with `--replay` runs `lake env leanchecker` on each module
+outside Lean core and Mathlib that supplies a constant (HRTLean, PaperLib, TauCeti).

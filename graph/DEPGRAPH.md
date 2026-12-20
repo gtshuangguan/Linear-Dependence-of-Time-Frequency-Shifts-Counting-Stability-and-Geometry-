@@ -2096,10 +2096,10 @@ ROUTE_FOR: -
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: orchestrator-session-01R5qLAp
 REVIEWER: -
-LEAN_STATUS: PROVED_EXTERNAL
+LEAN_STATUS: PROVED_HELPER_BY_ROUTE
 LEAN_REF: HRT.Loj.lojasiewiczGradientInequality
 LEAN_NOTE: the frozen proposition LojasiewiczGradientInequality (definition anchor LojasiewiczGradientInequality_v1, R24, D-22) is proved in HRTLean/Infra/LojasiewiczProof.lean from Real.exists_lojasiewicz_gradient_of_analyticAt in vendor/PaperLib (google-deepmind/formal-papers 6fbdced1 on TauCeti v4.37.0), route PR-23; standard axioms only
-NOTE: Cited at L1234 as [Loj63, Loj84, Kur98]. By EXTERNAL_POLICY no dependent source node is credited until it is proved in Lean; it is proved in Lean by route PR-23 (2026-12-20).
+NOTE: Cited at L1234 as [Loj63, Loj84, Kur98]. By EXTERNAL_POLICY no dependent source node is credited until it is proved in Lean; it is proved in Lean by route PR-23 (2026-12-20). External nodes cannot list ROUTES, so the PR-23 route nodes are thm:global#pr23 and prop:gauss-hausdorff#pr23.
 
 NODE: sec1#H1-weak
 KIND: claim
@@ -2182,7 +2182,7 @@ EXTRACTOR: orchestrator-session-01R5qLAp
 REVIEWER: -
 LEAN_STATUS: PROVED
 LEAN_REF: HRT.hausdorffEDist_effExceptionalSet_le
-LEAN_NOTE: sealed 2026-12-20 (by exact HRT.Provider.hausdorffEDist_effExceptionalSet_le hd hm hr hk0 hk1); route PR-23 (thm:global#pr23)
+LEAN_NOTE: sealed 2026-12-20 (by exact HRT.Provider.hausdorffEDist_effExceptionalSet_le hd hm hr hk0 hk1); route PR-23 (thm:global#pr23); independent seal audit PASS
 NOTE: Frozen as printed. Was DRAFT_SORRY by ruling R24 until route PR-23 (D-22). Theorem D (1) is this node at kappa = 1/2 (S-4).
 
 NODE: thm:global#pr23
@@ -2298,7 +2298,7 @@ EXTRACTOR: orchestrator-session-01R5qLAp
 REVIEWER: -
 LEAN_STATUS: PROVED
 LEAN_REF: HRT.hausdorffEDist_effExceptionalSet_gaussWin_le
-LEAN_NOTE: sealed 2026-12-20 (by exact HRT.Provider.hausdorffEDist_effExceptionalSet_gaussWin_le hd hm); route PR-23 (prop:gauss-hausdorff#pr23)
+LEAN_NOTE: sealed 2026-12-20 (by exact HRT.Provider.hausdorffEDist_effExceptionalSet_gaussWin_le hd hm); route PR-23 (prop:gauss-hausdorff#pr23); independent seal audit PASS
 NOTE: Frozen as printed. Was DRAFT_SORRY by ruling R24 until route PR-23 (D-22).
 
 NODE: prop:gauss-hausdorff#pr23
