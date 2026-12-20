@@ -36,7 +36,7 @@ theorem hausdorffEDist_effExceptionalSet_gaussWin_le_of_lojasiewicz
         hausdorffEDist (exceptionalSet (gaussWin d) V) (effExceptionalSet (gaussWin d) V ε) ≤
           ENNReal.ofReal (C * ε ^ (1 / (m : ℝ))) :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact HRT.Provider.hausdorffEDist_effExceptionalSet_gaussWin_le_of_lojasiewicz hL hd hm
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

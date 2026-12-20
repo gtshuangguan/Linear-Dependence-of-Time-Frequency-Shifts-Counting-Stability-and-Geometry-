@@ -4,6 +4,7 @@ public import HRTLean.Frozen.Cor36
 public import HRTLean.Frozen.Cor38
 public import HRTLean.Frozen.Cor49Card
 public import HRTLean.Frozen.Cor49Ineq
+public import HRTLean.Frozen.Cor54
 public import HRTLean.Frozen.DecayRadiusLtTop
 public import HRTLean.Frozen.Defs.Character
 public import HRTLean.Frozen.Defs.CountingFn
@@ -31,6 +32,7 @@ public import HRTLean.Frozen.Defs.TfShift
 public import HRTLean.Frozen.Defs.ThetaGauss
 public import HRTLean.Frozen.Defs.Translation
 public import HRTLean.Frozen.FinrankHermiteSpan
+public import HRTLean.Frozen.GaborSpanGaussOrder
 public import HRTLean.Frozen.GramEigSpec
 public import HRTLean.Frozen.GramEigUnique
 public import HRTLean.Frozen.HermiteM0
@@ -44,6 +46,9 @@ public import HRTLean.Frozen.Prop42Lower
 public import HRTLean.Frozen.Prop42Order
 public import HRTLean.Frozen.Prop46
 public import HRTLean.Frozen.Prop48
+public import HRTLean.Frozen.Prop52RateLoj
+public import HRTLean.Frozen.Prop52Sharp
+public import HRTLean.Frozen.Prop53
 public import HRTLean.Frozen.Prop55
 public import HRTLean.Frozen.TfShiftApplyAe
 public import HRTLean.Frozen.Thm33
@@ -52,8 +57,12 @@ public import HRTLean.Frozen.Thm410
 public import HRTLean.Frozen.Thm43
 public import HRTLean.Frozen.Thm43Sharp
 public import HRTLean.Frozen.Thm47
+public import HRTLean.Frozen.Thm51Loj
 public import HRTLean.Infra.Character
 public import HRTLean.Infra.CountingFn
+public import HRTLean.Infra.Ellipsoid
+public import HRTLean.Infra.ExcDist
+public import HRTLean.Infra.ExpIntegral
 public import HRTLean.Infra.ExpPoly
 public import HRTLean.Infra.ExpSum
 public import HRTLean.Infra.Gabor
@@ -62,17 +71,21 @@ public import HRTLean.Infra.GaussProp55
 public import HRTLean.Infra.GaussSharp
 public import HRTLean.Infra.GaussUpper
 public import HRTLean.Infra.GramBeta
+public import HRTLean.Infra.Lojasiewicz
 public import HRTLean.Infra.Moyal
 public import HRTLean.Infra.Packing
 public import HRTLean.Infra.SobolevFourier
 public import HRTLean.Infra.StftDecay
 public import HRTLean.Infra.TFShift
+public import HRTLean.Infra.TFShiftDeriv
 public import HRTLean.Provider.Cor36
 public import HRTLean.Provider.Cor38
 public import HRTLean.Provider.Cor49Card
 public import HRTLean.Provider.Cor49Ineq
+public import HRTLean.Provider.Cor54
 public import HRTLean.Provider.DecayRadiusLtTop
 public import HRTLean.Provider.FinrankHermiteSpan
+public import HRTLean.Provider.GaborSpanGaussOrder
 public import HRTLean.Provider.GramEigSpec
 public import HRTLean.Provider.GramEigUnique
 public import HRTLean.Provider.HermiteM0
@@ -86,6 +99,9 @@ public import HRTLean.Provider.Prop42Lower
 public import HRTLean.Provider.Prop42Order
 public import HRTLean.Provider.Prop46
 public import HRTLean.Provider.Prop48
+public import HRTLean.Provider.Prop52RateLoj
+public import HRTLean.Provider.Prop52Sharp
+public import HRTLean.Provider.Prop53
 public import HRTLean.Provider.Prop55
 public import HRTLean.Provider.TfShiftApplyAe
 public import HRTLean.Provider.Thm33
@@ -94,3 +110,4 @@ public import HRTLean.Provider.Thm410
 public import HRTLean.Provider.Thm43
 public import HRTLean.Provider.Thm43Sharp
 public import HRTLean.Provider.Thm47
+public import HRTLean.Provider.Thm51Loj

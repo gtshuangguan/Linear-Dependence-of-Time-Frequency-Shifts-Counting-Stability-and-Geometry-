@@ -44,7 +44,7 @@ theorem hausdorffEDist_volume_effExceptionalSet_gaborSpan_gaussWin (hd : 1 ≤ d
       ~[𝓝[>] 0] fun ε => (volume (ball (0 : Phase d) 1)).toReal * ε ^ (2 * d) *
         ∑ w ∈ Λ, (nondegMatrix (gaussWin d) (gaborSpan (gaussWin d) Λ) w).det ^ (-(1 / 2 : ℝ)) :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact HRT.Provider.hausdorffEDist_volume_effExceptionalSet_gaborSpan_gaussWin hd Λ hΛ
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

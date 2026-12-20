@@ -35,7 +35,7 @@ theorem exists_le_hausdorffEDist_effExceptionalSet_gaussWin (hd : 1 ≤ d) {m : 
         ENNReal.ofReal (c * ε ^ (1 / (m : ℝ))) ≤
           hausdorffEDist (exceptionalSet (gaussWin d) V) (effExceptionalSet (gaussWin d) V ε) :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact HRT.Provider.exists_le_hausdorffEDist_effExceptionalSet_gaussWin hd hm
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

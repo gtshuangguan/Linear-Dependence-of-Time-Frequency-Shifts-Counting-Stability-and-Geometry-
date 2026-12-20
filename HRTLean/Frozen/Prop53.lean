@@ -44,7 +44,7 @@ theorem tendsto_hausdorffEDist_ellipsoid (hd : 1 ≤ d) (f : L2 d) (hf : ‖f‖
         fun ε => (volume (ball (0 : Phase d) 1)).toReal *
           (nondegMatrix f V z₀).det ^ (-(1 / 2 : ℝ)) * ε ^ (2 * d) :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact HRT.Provider.tendsto_hausdorffEDist_ellipsoid hd f hf hH1 hx hm V hV z₀ hz₀ hM
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

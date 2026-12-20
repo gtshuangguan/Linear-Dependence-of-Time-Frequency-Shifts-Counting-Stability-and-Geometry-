@@ -38,7 +38,7 @@ theorem volume_effExceptionalSet_isEquivalent (hd : 1 ≤ d) (f : L2 d) (hf : �
       fun ε => (volume (ball (0 : Phase d) 1)).toReal * ε ^ (2 * d) *
         ∑ᶠ z₀ ∈ exceptionalSet f V, (nondegMatrix f V z₀).det ^ (-(1 / 2 : ℝ)) :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact HRT.Provider.volume_effExceptionalSet_isEquivalent hd f hf hH1 hx hm V hV hE hM
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 
