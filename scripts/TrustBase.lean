@@ -1,4 +1,9 @@
-import Lean
+module
+
+public import Lean
+
+public section
+
 open Lean
 
 /-!
@@ -93,3 +98,5 @@ def main (args : List String) : IO UInt32 := do
   | _ =>
     IO.println "usage: lake env lean --run scripts/TrustBase.lean <out-file> <Const> ..."
     return 2
+
+end
