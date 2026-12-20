@@ -10,12 +10,16 @@ public import HRTLean.Frozen.Defs.CountingFn
 public import HRTLean.Frozen.Defs.DecayRadius
 public import HRTLean.Frozen.Defs.DependentTuples
 public import HRTLean.Frozen.Defs.EffExceptionalSet
+public import HRTLean.Frozen.Defs.Ellipsoid
 public import HRTLean.Frozen.Defs.ExceptionalSet
 public import HRTLean.Frozen.Defs.GaborSpan
 public import HRTLean.Frozen.Defs.GaussWin
 public import HRTLean.Frozen.Defs.GramBeta
 public import HRTLean.Frozen.Defs.GramEig
+public import HRTLean.Frozen.Defs.HermiteSpan
 public import HRTLean.Frozen.Defs.L2
+public import HRTLean.Frozen.Defs.Lojasiewicz
+public import HRTLean.Frozen.Defs.MemH1
 public import HRTLean.Frozen.Defs.Modulation
 public import HRTLean.Frozen.Defs.NondegMatrix
 public import HRTLean.Frozen.Defs.Phase
@@ -26,6 +30,7 @@ public import HRTLean.Frozen.Defs.Stft
 public import HRTLean.Frozen.Defs.TfShift
 public import HRTLean.Frozen.Defs.ThetaGauss
 public import HRTLean.Frozen.Defs.Translation
+public import HRTLean.Frozen.FinrankHermiteSpan
 public import HRTLean.Frozen.GramEigSpec
 public import HRTLean.Frozen.GramEigUnique
 public import HRTLean.Frozen.Lemma22
@@ -64,6 +69,7 @@ public import HRTLean.Provider.Cor38
 public import HRTLean.Provider.Cor49Card
 public import HRTLean.Provider.Cor49Ineq
 public import HRTLean.Provider.DecayRadiusLtTop
+public import HRTLean.Provider.FinrankHermiteSpan
 public import HRTLean.Provider.GramEigSpec
 public import HRTLean.Provider.GramEigUnique
 public import HRTLean.Provider.Lemma22

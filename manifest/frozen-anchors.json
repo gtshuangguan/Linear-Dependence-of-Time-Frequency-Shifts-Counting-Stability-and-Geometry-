@@ -2619,6 +2619,966 @@
     "frozen_paths": [],
     "audit_paths": []
    }
+  },
+  {
+   "id": "memH1_v1",
+   "kind": "definition",
+   "author_approval": {
+    "approved_by": "Shuang Guan",
+    "approved_at": "2026-12-19",
+    "approval_ref": "docs/approvals/2026-12-19-phase4.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "sha256:365cb4a30e5d1f7148eb60503bce438b2a5b906d9ad3297bbef05c856be2dc18",
+    "range": "source/arxiv_version.tex:204"
+   },
+   "contract": {
+    "id": "paper.def.H1",
+    "version": "1"
+   },
+   "path": "HRTLean/Frozen/Defs/MemH1.lean",
+   "export": "HRT.memH1",
+   "split_policy": {
+    "source_group": "paper.def.H1",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/approvals/2026-12-19-phase4.md"
+   },
+   "abi_sha256": "3edfad340d67eae67025bfc8c3cf11c444b0f1acf8c27cea1eb8f3568656a4f5",
+   "definition_closure": [
+    {
+     "path": "HRTLean/Frozen/Defs/L2.lean",
+     "sha256": "74a99b8d13f0d161051935a6a8519e23f65dd78713c65ce40523965d7b786e75"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Rd.lean",
+     "sha256": "a65bf2cc0e8fa78774301b35784662b0566b2497a975a55eb04f3cc0d9f0e35b"
+    }
+   ],
+   "state": "SEALED",
+   "full_file_sha256": "b50dad07710068f7b39814374a3cfcc7a649e08238cb65d820cba5679dd3f73d"
+  },
+  {
+   "id": "ellipsoid_v1",
+   "kind": "definition",
+   "author_approval": {
+    "approved_by": "Shuang Guan",
+    "approved_at": "2026-12-19",
+    "approval_ref": "docs/approvals/2026-12-19-phase4.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "sha256:365cb4a30e5d1f7148eb60503bce438b2a5b906d9ad3297bbef05c856be2dc18",
+    "range": "source/arxiv_version.tex:1359,222"
+   },
+   "contract": {
+    "id": "paper.def.K_M",
+    "version": "1"
+   },
+   "path": "HRTLean/Frozen/Defs/Ellipsoid.lean",
+   "export": "HRT.ellipsoid",
+   "split_policy": {
+    "source_group": "paper.def.K_M",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/approvals/2026-12-19-phase4.md"
+   },
+   "abi_sha256": "84ffadaf00f3dd7b53ff3f169c8d5c29bf07c252c9201a58ffb0b0256f51d5ab",
+   "definition_closure": [
+    {
+     "path": "HRTLean/Frozen/Defs/Phase.lean",
+     "sha256": "bb7869a115bb32ba4e58faa3fb50f2d8fe602730ae511aad8f74196693131a7d"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Rd.lean",
+     "sha256": "a65bf2cc0e8fa78774301b35784662b0566b2497a975a55eb04f3cc0d9f0e35b"
+    }
+   ],
+   "state": "SEALED",
+   "full_file_sha256": "9f966bb511b8a4be4ebe1f6721b97a6ee66880b8d1da6da7c1b5496d320da1bf"
+  },
+  {
+   "id": "LojasiewiczGradientInequality_v1",
+   "kind": "definition",
+   "author_approval": {
+    "approved_by": "Shuang Guan",
+    "approved_at": "2026-12-19",
+    "approval_ref": "docs/approvals/2026-12-19-phase4.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "sha256:365cb4a30e5d1f7148eb60503bce438b2a5b906d9ad3297bbef05c856be2dc18",
+    "range": "source/arxiv_version.tex:1234"
+   },
+   "contract": {
+    "id": "external.lojasiewicz-gradient-inequality",
+    "version": "1"
+   },
+   "path": "HRTLean/Frozen/Defs/Lojasiewicz.lean",
+   "export": "HRT.LojasiewiczGradientInequality",
+   "split_policy": {
+    "source_group": "external.lojasiewicz-gradient-inequality",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/approvals/2026-12-19-phase4.md"
+   },
+   "abi_sha256": "57d968860fabe1008d2c72342adec04b70f4bae48b7bcf6ebca915624100c353",
+   "definition_closure": [],
+   "state": "SEALED",
+   "full_file_sha256": "1ee2d5eadddb83d577321420a808c4f31c557fe47a35d1a315c2e58838ed2403"
+  },
+  {
+   "id": "hermiteSpan_v1",
+   "kind": "definition",
+   "author_approval": {
+    "approved_by": "Shuang Guan",
+    "approved_at": "2026-12-19",
+    "approval_ref": "docs/approvals/2026-12-19-phase4.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "sha256:365cb4a30e5d1f7148eb60503bce438b2a5b906d9ad3297bbef05c856be2dc18",
+    "range": "source/arxiv_version.tex:961,1404"
+   },
+   "contract": {
+    "id": "paper.def.V_m",
+    "version": "1"
+   },
+   "path": "HRTLean/Frozen/Defs/HermiteSpan.lean",
+   "export": "HRT.hermiteSpan",
+   "split_policy": {
+    "source_group": "paper.def.V_m",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/approvals/2026-12-19-phase4.md"
+   },
+   "abi_sha256": "7714e7ecd1d3237e44f3c78949fe1471e13b4bf5d92e5436b924c2bc60915eb9",
+   "definition_closure": [
+    {
+     "path": "HRTLean/Frozen/Defs/GaussWin.lean",
+     "sha256": "cb80a25cc4e7f956b1fb5417103c30a38206d3435770faa2b3c34ceb2acda3df"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/L2.lean",
+     "sha256": "74a99b8d13f0d161051935a6a8519e23f65dd78713c65ce40523965d7b786e75"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Rd.lean",
+     "sha256": "a65bf2cc0e8fa78774301b35784662b0566b2497a975a55eb04f3cc0d9f0e35b"
+    }
+   ],
+   "state": "SEALED",
+   "full_file_sha256": "4aa5443909c5400e0026259eb2398adb7802a54e149d1c4e9ca585cf0c688fd1"
+  },
+  {
+   "id": "memH1_iff_lineDeriv_v1",
+   "kind": "theorem",
+   "author_approval": {
+    "approved_by": "Shuang Guan",
+    "approved_at": "2026-12-19",
+    "approval_ref": "docs/approvals/2026-12-19-phase4.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "sha256:365cb4a30e5d1f7148eb60503bce438b2a5b906d9ad3297bbef05c856be2dc18",
+    "range": "source/arxiv_version.tex:204"
+   },
+   "contract": {
+    "id": "paper.def.H1.weak-derivatives",
+    "version": "1"
+   },
+   "path": "HRTLean/Frozen/MemH1IffLineDeriv.lean",
+   "export": "HRT.memH1_iff_lineDeriv",
+   "implementation": {
+    "module": "HRTLean.Provider.MemH1IffLineDeriv",
+    "export": "HRT.Provider.memH1_iff_lineDeriv"
+   },
+   "split_policy": {
+    "source_group": "paper.def.H1.weak-derivatives",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/approvals/2026-12-19-phase4.md"
+   },
+   "abi_sha256": "881b3ba9df619999010f4f574315a0a101cc5f461349309fd725f8352b5b38cd",
+   "definition_closure": [
+    {
+     "path": "HRTLean/Frozen/Defs/L2.lean",
+     "sha256": "74a99b8d13f0d161051935a6a8519e23f65dd78713c65ce40523965d7b786e75"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/MemH1.lean",
+     "sha256": "b50dad07710068f7b39814374a3cfcc7a649e08238cb65d820cba5679dd3f73d"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Rd.lean",
+     "sha256": "a65bf2cc0e8fa78774301b35784662b0566b2497a975a55eb04f3cc0d9f0e35b"
+    }
+   ],
+   "state": "DRAFT_SORRY",
+   "prefix_sha256": "3959694156e7b44a52b08701ec23d087e6e27102242e7dd3b0f0f7b215a5c02f",
+   "suffix_sha256": "0c7ddba2a5d4ea659cdf6b9cc0cd6e6d22c4651feb8d5210a05c485699939df9",
+   "draft_allowlist": {
+    "frozen_paths": [],
+    "audit_paths": []
+   }
+  },
+  {
+   "id": "finrank_hermiteSpan_v1",
+   "kind": "theorem",
+   "author_approval": {
+    "approved_by": "Shuang Guan",
+    "approved_at": "2026-12-19",
+    "approval_ref": "docs/approvals/2026-12-19-phase4.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "sha256:365cb4a30e5d1f7148eb60503bce438b2a5b906d9ad3297bbef05c856be2dc18",
+    "range": "source/arxiv_version.tex:961"
+   },
+   "contract": {
+    "id": "paper.def.V_m.finrank",
+    "version": "1"
+   },
+   "path": "HRTLean/Frozen/FinrankHermiteSpan.lean",
+   "export": "HRT.finrank_hermiteSpan",
+   "implementation": {
+    "module": "HRTLean.Provider.FinrankHermiteSpan",
+    "export": "HRT.Provider.finrank_hermiteSpan"
+   },
+   "split_policy": {
+    "source_group": "paper.def.V_m.finrank",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/approvals/2026-12-19-phase4.md"
+   },
+   "abi_sha256": "ff2fe8e4fa8ac22b81990cd8e454bfa74b61b7b526a077e6ae41ebb848e7b596",
+   "definition_closure": [
+    {
+     "path": "HRTLean/Frozen/Defs/GaussWin.lean",
+     "sha256": "cb80a25cc4e7f956b1fb5417103c30a38206d3435770faa2b3c34ceb2acda3df"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/HermiteSpan.lean",
+     "sha256": "4aa5443909c5400e0026259eb2398adb7802a54e149d1c4e9ca585cf0c688fd1"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/L2.lean",
+     "sha256": "74a99b8d13f0d161051935a6a8519e23f65dd78713c65ce40523965d7b786e75"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Rd.lean",
+     "sha256": "a65bf2cc0e8fa78774301b35784662b0566b2497a975a55eb04f3cc0d9f0e35b"
+    }
+   ],
+   "state": "SEALED",
+   "prefix_sha256": "3c1c9bf9d8fac80da13f92a4fb5fcaaee97a7c73fe20627fa5c2a0a56a2adaca",
+   "suffix_sha256": "0c7ddba2a5d4ea659cdf6b9cc0cd6e6d22c4651feb8d5210a05c485699939df9",
+   "draft_allowlist": {
+    "frozen_paths": [],
+    "audit_paths": []
+   }
+  },
+  {
+   "id": "hausdorffEDist_effExceptionalSet_le_v1",
+   "kind": "theorem",
+   "author_approval": {
+    "approved_by": "Shuang Guan",
+    "approved_at": "2026-12-19",
+    "approval_ref": "docs/approvals/2026-12-19-phase4.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "sha256:365cb4a30e5d1f7148eb60503bce438b2a5b906d9ad3297bbef05c856be2dc18",
+    "range": "source/arxiv_version.tex:1200-1205,210-214"
+   },
+   "contract": {
+    "id": "paper.thm:global",
+    "version": "1"
+   },
+   "path": "HRTLean/Frozen/Thm51.lean",
+   "export": "HRT.hausdorffEDist_effExceptionalSet_le",
+   "implementation": {
+    "module": "HRTLean.Provider.Thm51",
+    "export": "HRT.Provider.hausdorffEDist_effExceptionalSet_le"
+   },
+   "split_policy": {
+    "source_group": "paper.thm:global",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/approvals/2026-12-19-phase4.md"
+   },
+   "abi_sha256": "b38e7e1da8b32ddc7a5dc0c45d8445cd467836956bd7429814cd1abdce0afc45",
+   "definition_closure": [
+    {
+     "path": "HRTLean/Frozen/Defs/EffExceptionalSet.lean",
+     "sha256": "af0a81397fde217b2fb85ae1fe9c0df29ac35e20c5a49d5442cf0795e4183400"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/ExceptionalSet.lean",
+     "sha256": "f236bcec38f0ab4001561fcb0992a787ea0555eca4a1708193662e467f6bf834"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/L2.lean",
+     "sha256": "74a99b8d13f0d161051935a6a8519e23f65dd78713c65ce40523965d7b786e75"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Modulation.lean",
+     "sha256": "5be56cf3faa31353ac1c89b8f6a0e21ba95ceb30000c4294d8cf23e92376d9d1"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Phase.lean",
+     "sha256": "bb7869a115bb32ba4e58faa3fb50f2d8fe602730ae511aad8f74196693131a7d"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Rd.lean",
+     "sha256": "a65bf2cc0e8fa78774301b35784662b0566b2497a975a55eb04f3cc0d9f0e35b"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Stft.lean",
+     "sha256": "cd9e33a87fee7dbb6d95920919919734592d13b3d610b2ed41a87c76845c4b45"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/TfShift.lean",
+     "sha256": "ed84f49135c21c73abbbd3f2b0fd26c145a44f8aa319a1f39319d0c2224ddb01"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Translation.lean",
+     "sha256": "d04a424a4000536229bfd2237aaab2f68602844e33750acad0ad376c74d0518d"
+    }
+   ],
+   "state": "DRAFT_SORRY",
+   "prefix_sha256": "78d6e8eb05edf445f7cfb5b5a999aabd069da83ccb010a8ee2eb5522a151c177",
+   "suffix_sha256": "0c7ddba2a5d4ea659cdf6b9cc0cd6e6d22c4651feb8d5210a05c485699939df9",
+   "draft_allowlist": {
+    "frozen_paths": [],
+    "audit_paths": []
+   }
+  },
+  {
+   "id": "hausdorffEDist_effExceptionalSet_le_of_lojasiewicz_v1",
+   "kind": "theorem",
+   "author_approval": {
+    "approved_by": "Shuang Guan",
+    "approved_at": "2026-12-19",
+    "approval_ref": "docs/approvals/2026-12-19-phase4.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "sha256:365cb4a30e5d1f7148eb60503bce438b2a5b906d9ad3297bbef05c856be2dc18",
+    "range": "source/arxiv_version.tex:1200-1205,210-214,1234"
+   },
+   "contract": {
+    "id": "paper.thm:global.of-lojasiewicz",
+    "version": "1"
+   },
+   "path": "HRTLean/Frozen/Thm51Loj.lean",
+   "export": "HRT.hausdorffEDist_effExceptionalSet_le_of_lojasiewicz",
+   "implementation": {
+    "module": "HRTLean.Provider.Thm51Loj",
+    "export": "HRT.Provider.hausdorffEDist_effExceptionalSet_le_of_lojasiewicz"
+   },
+   "split_policy": {
+    "source_group": "paper.thm:global.of-lojasiewicz",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/approvals/2026-12-19-phase4.md"
+   },
+   "abi_sha256": "bdbbc47d66666bc108e3b84dbcd0c16945d8e7e4c7a0aebe93469fd83e985325",
+   "definition_closure": [
+    {
+     "path": "HRTLean/Frozen/Defs/EffExceptionalSet.lean",
+     "sha256": "af0a81397fde217b2fb85ae1fe9c0df29ac35e20c5a49d5442cf0795e4183400"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/ExceptionalSet.lean",
+     "sha256": "f236bcec38f0ab4001561fcb0992a787ea0555eca4a1708193662e467f6bf834"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/L2.lean",
+     "sha256": "74a99b8d13f0d161051935a6a8519e23f65dd78713c65ce40523965d7b786e75"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Lojasiewicz.lean",
+     "sha256": "1ee2d5eadddb83d577321420a808c4f31c557fe47a35d1a315c2e58838ed2403"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Modulation.lean",
+     "sha256": "5be56cf3faa31353ac1c89b8f6a0e21ba95ceb30000c4294d8cf23e92376d9d1"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Phase.lean",
+     "sha256": "bb7869a115bb32ba4e58faa3fb50f2d8fe602730ae511aad8f74196693131a7d"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Rd.lean",
+     "sha256": "a65bf2cc0e8fa78774301b35784662b0566b2497a975a55eb04f3cc0d9f0e35b"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Stft.lean",
+     "sha256": "cd9e33a87fee7dbb6d95920919919734592d13b3d610b2ed41a87c76845c4b45"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/TfShift.lean",
+     "sha256": "ed84f49135c21c73abbbd3f2b0fd26c145a44f8aa319a1f39319d0c2224ddb01"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Translation.lean",
+     "sha256": "d04a424a4000536229bfd2237aaab2f68602844e33750acad0ad376c74d0518d"
+    }
+   ],
+   "state": "DRAFT_SORRY",
+   "prefix_sha256": "1236d5a272cd46ee9ac79b69dd1ef7f1db5b0bc91505e7db712d7b6323a333d2",
+   "suffix_sha256": "0c7ddba2a5d4ea659cdf6b9cc0cd6e6d22c4651feb8d5210a05c485699939df9",
+   "draft_allowlist": {
+    "frozen_paths": [],
+    "audit_paths": []
+   }
+  },
+  {
+   "id": "hausdorffEDist_effExceptionalSet_gaussWin_le_v1",
+   "kind": "theorem",
+   "author_approval": {
+    "approved_by": "Shuang Guan",
+    "approved_at": "2026-12-19",
+    "approval_ref": "docs/approvals/2026-12-19-phase4.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "sha256:365cb4a30e5d1f7148eb60503bce438b2a5b906d9ad3297bbef05c856be2dc18",
+    "range": "source/arxiv_version.tex:1296-1300,214"
+   },
+   "contract": {
+    "id": "paper.prop:gauss-hausdorff.rate",
+    "version": "1"
+   },
+   "path": "HRTLean/Frozen/Prop52Rate.lean",
+   "export": "HRT.hausdorffEDist_effExceptionalSet_gaussWin_le",
+   "implementation": {
+    "module": "HRTLean.Provider.Prop52Rate",
+    "export": "HRT.Provider.hausdorffEDist_effExceptionalSet_gaussWin_le"
+   },
+   "split_policy": {
+    "source_group": "paper.prop:gauss-hausdorff",
+    "mode": "INDEPENDENT_BY_AUTHOR",
+    "ruling_ref": "docs/approvals/2026-12-19-phase4.md"
+   },
+   "abi_sha256": "6615e441faf1ce38393277a20c093a444fc1dcd1e7d0125a16c9bdc17447eb24",
+   "definition_closure": [
+    {
+     "path": "HRTLean/Frozen/Defs/EffExceptionalSet.lean",
+     "sha256": "af0a81397fde217b2fb85ae1fe9c0df29ac35e20c5a49d5442cf0795e4183400"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/ExceptionalSet.lean",
+     "sha256": "f236bcec38f0ab4001561fcb0992a787ea0555eca4a1708193662e467f6bf834"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/GaussWin.lean",
+     "sha256": "cb80a25cc4e7f956b1fb5417103c30a38206d3435770faa2b3c34ceb2acda3df"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/L2.lean",
+     "sha256": "74a99b8d13f0d161051935a6a8519e23f65dd78713c65ce40523965d7b786e75"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Modulation.lean",
+     "sha256": "5be56cf3faa31353ac1c89b8f6a0e21ba95ceb30000c4294d8cf23e92376d9d1"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Phase.lean",
+     "sha256": "bb7869a115bb32ba4e58faa3fb50f2d8fe602730ae511aad8f74196693131a7d"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Rd.lean",
+     "sha256": "a65bf2cc0e8fa78774301b35784662b0566b2497a975a55eb04f3cc0d9f0e35b"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/TfShift.lean",
+     "sha256": "ed84f49135c21c73abbbd3f2b0fd26c145a44f8aa319a1f39319d0c2224ddb01"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Translation.lean",
+     "sha256": "d04a424a4000536229bfd2237aaab2f68602844e33750acad0ad376c74d0518d"
+    }
+   ],
+   "state": "DRAFT_SORRY",
+   "prefix_sha256": "f6d254e2bb85aecdf0af0b7ec3bffae81cb2464e1d3f34ab005a2831429e8d14",
+   "suffix_sha256": "0c7ddba2a5d4ea659cdf6b9cc0cd6e6d22c4651feb8d5210a05c485699939df9",
+   "draft_allowlist": {
+    "frozen_paths": [],
+    "audit_paths": []
+   }
+  },
+  {
+   "id": "exists_le_hausdorffEDist_effExceptionalSet_gaussWin_v1",
+   "kind": "theorem",
+   "author_approval": {
+    "approved_by": "Shuang Guan",
+    "approved_at": "2026-12-19",
+    "approval_ref": "docs/approvals/2026-12-19-phase4.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "sha256:365cb4a30e5d1f7148eb60503bce438b2a5b906d9ad3297bbef05c856be2dc18",
+    "range": "source/arxiv_version.tex:1301,1305,214-216"
+   },
+   "contract": {
+    "id": "paper.prop:gauss-hausdorff.sharp",
+    "version": "1"
+   },
+   "path": "HRTLean/Frozen/Prop52Sharp.lean",
+   "export": "HRT.exists_le_hausdorffEDist_effExceptionalSet_gaussWin",
+   "implementation": {
+    "module": "HRTLean.Provider.Prop52Sharp",
+    "export": "HRT.Provider.exists_le_hausdorffEDist_effExceptionalSet_gaussWin"
+   },
+   "split_policy": {
+    "source_group": "paper.prop:gauss-hausdorff",
+    "mode": "INDEPENDENT_BY_AUTHOR",
+    "ruling_ref": "docs/approvals/2026-12-19-phase4.md"
+   },
+   "abi_sha256": "a470b9bb43446b0e1405ff5245d929e0c0697693cc61360407c1c798613eaa20",
+   "definition_closure": [
+    {
+     "path": "HRTLean/Frozen/Defs/EffExceptionalSet.lean",
+     "sha256": "af0a81397fde217b2fb85ae1fe9c0df29ac35e20c5a49d5442cf0795e4183400"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/ExceptionalSet.lean",
+     "sha256": "f236bcec38f0ab4001561fcb0992a787ea0555eca4a1708193662e467f6bf834"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/GaussWin.lean",
+     "sha256": "cb80a25cc4e7f956b1fb5417103c30a38206d3435770faa2b3c34ceb2acda3df"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/L2.lean",
+     "sha256": "74a99b8d13f0d161051935a6a8519e23f65dd78713c65ce40523965d7b786e75"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Modulation.lean",
+     "sha256": "5be56cf3faa31353ac1c89b8f6a0e21ba95ceb30000c4294d8cf23e92376d9d1"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Phase.lean",
+     "sha256": "bb7869a115bb32ba4e58faa3fb50f2d8fe602730ae511aad8f74196693131a7d"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Rd.lean",
+     "sha256": "a65bf2cc0e8fa78774301b35784662b0566b2497a975a55eb04f3cc0d9f0e35b"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/TfShift.lean",
+     "sha256": "ed84f49135c21c73abbbd3f2b0fd26c145a44f8aa319a1f39319d0c2224ddb01"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Translation.lean",
+     "sha256": "d04a424a4000536229bfd2237aaab2f68602844e33750acad0ad376c74d0518d"
+    }
+   ],
+   "state": "DRAFT_SORRY",
+   "prefix_sha256": "9686f425c9b9102ccf0bacfe0ed254f9d74457d8fb42839aa9d505ecbe677112",
+   "suffix_sha256": "0c7ddba2a5d4ea659cdf6b9cc0cd6e6d22c4651feb8d5210a05c485699939df9",
+   "draft_allowlist": {
+    "frozen_paths": [],
+    "audit_paths": []
+   }
+  },
+  {
+   "id": "hausdorffEDist_effExceptionalSet_gaussWin_le_of_lojasiewicz_v1",
+   "kind": "theorem",
+   "author_approval": {
+    "approved_by": "Shuang Guan",
+    "approved_at": "2026-12-19",
+    "approval_ref": "docs/approvals/2026-12-19-phase4.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "sha256:365cb4a30e5d1f7148eb60503bce438b2a5b906d9ad3297bbef05c856be2dc18",
+    "range": "source/arxiv_version.tex:1296-1300,214,1234"
+   },
+   "contract": {
+    "id": "paper.prop:gauss-hausdorff.rate.of-lojasiewicz",
+    "version": "1"
+   },
+   "path": "HRTLean/Frozen/Prop52RateLoj.lean",
+   "export": "HRT.hausdorffEDist_effExceptionalSet_gaussWin_le_of_lojasiewicz",
+   "implementation": {
+    "module": "HRTLean.Provider.Prop52RateLoj",
+    "export": "HRT.Provider.hausdorffEDist_effExceptionalSet_gaussWin_le_of_lojasiewicz"
+   },
+   "split_policy": {
+    "source_group": "paper.prop:gauss-hausdorff.rate.of-lojasiewicz",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/approvals/2026-12-19-phase4.md"
+   },
+   "abi_sha256": "2c7be5f853d8e35e76929df2cc4a88c09f44a89f9a1e33f1b7aa4b44110c2aaa",
+   "definition_closure": [
+    {
+     "path": "HRTLean/Frozen/Defs/EffExceptionalSet.lean",
+     "sha256": "af0a81397fde217b2fb85ae1fe9c0df29ac35e20c5a49d5442cf0795e4183400"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/ExceptionalSet.lean",
+     "sha256": "f236bcec38f0ab4001561fcb0992a787ea0555eca4a1708193662e467f6bf834"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/GaussWin.lean",
+     "sha256": "cb80a25cc4e7f956b1fb5417103c30a38206d3435770faa2b3c34ceb2acda3df"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/L2.lean",
+     "sha256": "74a99b8d13f0d161051935a6a8519e23f65dd78713c65ce40523965d7b786e75"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Lojasiewicz.lean",
+     "sha256": "1ee2d5eadddb83d577321420a808c4f31c557fe47a35d1a315c2e58838ed2403"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Modulation.lean",
+     "sha256": "5be56cf3faa31353ac1c89b8f6a0e21ba95ceb30000c4294d8cf23e92376d9d1"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Phase.lean",
+     "sha256": "bb7869a115bb32ba4e58faa3fb50f2d8fe602730ae511aad8f74196693131a7d"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Rd.lean",
+     "sha256": "a65bf2cc0e8fa78774301b35784662b0566b2497a975a55eb04f3cc0d9f0e35b"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/TfShift.lean",
+     "sha256": "ed84f49135c21c73abbbd3f2b0fd26c145a44f8aa319a1f39319d0c2224ddb01"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Translation.lean",
+     "sha256": "d04a424a4000536229bfd2237aaab2f68602844e33750acad0ad376c74d0518d"
+    }
+   ],
+   "state": "DRAFT_SORRY",
+   "prefix_sha256": "0c85baf9ba5998841975e3080ecb7fd80f82f3253138d8a7a3f86342d07d8c75",
+   "suffix_sha256": "0c7ddba2a5d4ea659cdf6b9cc0cd6e6d22c4651feb8d5210a05c485699939df9",
+   "draft_allowlist": {
+    "frozen_paths": [],
+    "audit_paths": []
+   }
+  },
+  {
+   "id": "tendsto_hausdorffEDist_ellipsoid_v1",
+   "kind": "theorem",
+   "author_approval": {
+    "approved_by": "Shuang Guan",
+    "approved_at": "2026-12-19",
+    "approval_ref": "docs/approvals/2026-12-19-phase4.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "sha256:365cb4a30e5d1f7148eb60503bce438b2a5b906d9ad3297bbef05c856be2dc18",
+    "range": "source/arxiv_version.tex:1356-1362,218-222"
+   },
+   "contract": {
+    "id": "paper.prop:ellipsoid",
+    "version": "1"
+   },
+   "path": "HRTLean/Frozen/Prop53.lean",
+   "export": "HRT.tendsto_hausdorffEDist_ellipsoid",
+   "implementation": {
+    "module": "HRTLean.Provider.Prop53",
+    "export": "HRT.Provider.tendsto_hausdorffEDist_ellipsoid"
+   },
+   "split_policy": {
+    "source_group": "paper.prop:ellipsoid",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/approvals/2026-12-19-phase4.md"
+   },
+   "abi_sha256": "e00f1f2c7e55d817d1c4e5974cc4ece8f6e42d22df0ced9b7e88d98b9e02fc91",
+   "definition_closure": [
+    {
+     "path": "HRTLean/Frozen/Defs/EffExceptionalSet.lean",
+     "sha256": "af0a81397fde217b2fb85ae1fe9c0df29ac35e20c5a49d5442cf0795e4183400"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Ellipsoid.lean",
+     "sha256": "9f966bb511b8a4be4ebe1f6721b97a6ee66880b8d1da6da7c1b5496d320da1bf"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/ExceptionalSet.lean",
+     "sha256": "f236bcec38f0ab4001561fcb0992a787ea0555eca4a1708193662e467f6bf834"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/L2.lean",
+     "sha256": "74a99b8d13f0d161051935a6a8519e23f65dd78713c65ce40523965d7b786e75"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/MemH1.lean",
+     "sha256": "b50dad07710068f7b39814374a3cfcc7a649e08238cb65d820cba5679dd3f73d"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Modulation.lean",
+     "sha256": "5be56cf3faa31353ac1c89b8f6a0e21ba95ceb30000c4294d8cf23e92376d9d1"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/NondegMatrix.lean",
+     "sha256": "e2ec2dee9eef011181e7adbaa9d9af7dd064c8dd57a08c66fc64e904a1d448b5"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Phase.lean",
+     "sha256": "bb7869a115bb32ba4e58faa3fb50f2d8fe602730ae511aad8f74196693131a7d"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Rd.lean",
+     "sha256": "a65bf2cc0e8fa78774301b35784662b0566b2497a975a55eb04f3cc0d9f0e35b"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/TfShift.lean",
+     "sha256": "ed84f49135c21c73abbbd3f2b0fd26c145a44f8aa319a1f39319d0c2224ddb01"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Translation.lean",
+     "sha256": "d04a424a4000536229bfd2237aaab2f68602844e33750acad0ad376c74d0518d"
+    }
+   ],
+   "state": "DRAFT_SORRY",
+   "prefix_sha256": "99f1b5dd52a61a6cc3ee04121c7cb62bfabf706689943b3409634aeb0db268c0",
+   "suffix_sha256": "0c7ddba2a5d4ea659cdf6b9cc0cd6e6d22c4651feb8d5210a05c485699939df9",
+   "draft_allowlist": {
+    "frozen_paths": [],
+    "audit_paths": []
+   }
+  },
+  {
+   "id": "volume_effExceptionalSet_isEquivalent_v1",
+   "kind": "theorem",
+   "author_approval": {
+    "approved_by": "Shuang Guan",
+    "approved_at": "2026-12-19",
+    "approval_ref": "docs/approvals/2026-12-19-phase4.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "sha256:365cb4a30e5d1f7148eb60503bce438b2a5b906d9ad3297bbef05c856be2dc18",
+    "range": "source/arxiv_version.tex:1379-1384,224-228"
+   },
+   "contract": {
+    "id": "paper.cor:total-volume",
+    "version": "1"
+   },
+   "path": "HRTLean/Frozen/Cor54.lean",
+   "export": "HRT.volume_effExceptionalSet_isEquivalent",
+   "implementation": {
+    "module": "HRTLean.Provider.Cor54",
+    "export": "HRT.Provider.volume_effExceptionalSet_isEquivalent"
+   },
+   "split_policy": {
+    "source_group": "paper.cor:total-volume",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/approvals/2026-12-19-phase4.md"
+   },
+   "abi_sha256": "50352d4b0575b6b30512451392fa9941c9cabb3307dd02fef0296f58d384f0d7",
+   "definition_closure": [
+    {
+     "path": "HRTLean/Frozen/Defs/EffExceptionalSet.lean",
+     "sha256": "af0a81397fde217b2fb85ae1fe9c0df29ac35e20c5a49d5442cf0795e4183400"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/ExceptionalSet.lean",
+     "sha256": "f236bcec38f0ab4001561fcb0992a787ea0555eca4a1708193662e467f6bf834"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/L2.lean",
+     "sha256": "74a99b8d13f0d161051935a6a8519e23f65dd78713c65ce40523965d7b786e75"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/MemH1.lean",
+     "sha256": "b50dad07710068f7b39814374a3cfcc7a649e08238cb65d820cba5679dd3f73d"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Modulation.lean",
+     "sha256": "5be56cf3faa31353ac1c89b8f6a0e21ba95ceb30000c4294d8cf23e92376d9d1"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/NondegMatrix.lean",
+     "sha256": "e2ec2dee9eef011181e7adbaa9d9af7dd064c8dd57a08c66fc64e904a1d448b5"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Phase.lean",
+     "sha256": "bb7869a115bb32ba4e58faa3fb50f2d8fe602730ae511aad8f74196693131a7d"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Rd.lean",
+     "sha256": "a65bf2cc0e8fa78774301b35784662b0566b2497a975a55eb04f3cc0d9f0e35b"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/TfShift.lean",
+     "sha256": "ed84f49135c21c73abbbd3f2b0fd26c145a44f8aa319a1f39319d0c2224ddb01"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Translation.lean",
+     "sha256": "d04a424a4000536229bfd2237aaab2f68602844e33750acad0ad376c74d0518d"
+    }
+   ],
+   "state": "DRAFT_SORRY",
+   "prefix_sha256": "cc23915c1f737ae9dfbc47e088d401c26aa3fda149c6e9f1245c2f2fcf7bbc85",
+   "suffix_sha256": "0c7ddba2a5d4ea659cdf6b9cc0cd6e6d22c4651feb8d5210a05c485699939df9",
+   "draft_allowlist": {
+    "frozen_paths": [],
+    "audit_paths": []
+   }
+  },
+  {
+   "id": "hausdorffEDist_volume_effExceptionalSet_gaborSpan_gaussWin_v1",
+   "kind": "theorem",
+   "author_approval": {
+    "approved_by": "Shuang Guan",
+    "approved_at": "2026-12-19",
+    "approval_ref": "docs/approvals/2026-12-19-phase4.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "sha256:365cb4a30e5d1f7148eb60503bce438b2a5b906d9ad3297bbef05c856be2dc18",
+    "range": "source/arxiv_version.tex:234,969,1404"
+   },
+   "contract": {
+    "id": "paper.sec5.2#gauss-shift-order",
+    "version": "1"
+   },
+   "path": "HRTLean/Frozen/GaborSpanGaussOrder.lean",
+   "export": "HRT.hausdorffEDist_volume_effExceptionalSet_gaborSpan_gaussWin",
+   "implementation": {
+    "module": "HRTLean.Provider.GaborSpanGaussOrder",
+    "export": "HRT.Provider.hausdorffEDist_volume_effExceptionalSet_gaborSpan_gaussWin"
+   },
+   "split_policy": {
+    "source_group": "paper.sec5.2#gauss-shift-order",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/approvals/2026-12-19-phase4.md"
+   },
+   "abi_sha256": "df513fe1921c01e0120a320117ce8e962469459b10198b0b3026f50b60611727",
+   "definition_closure": [
+    {
+     "path": "HRTLean/Frozen/Defs/EffExceptionalSet.lean",
+     "sha256": "af0a81397fde217b2fb85ae1fe9c0df29ac35e20c5a49d5442cf0795e4183400"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/ExceptionalSet.lean",
+     "sha256": "f236bcec38f0ab4001561fcb0992a787ea0555eca4a1708193662e467f6bf834"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/GaborSpan.lean",
+     "sha256": "3ebe299d6d0ac9fc9ebce5e86f0a49fc4534fb141ac8e7d910c5c88a29508ff8"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/GaussWin.lean",
+     "sha256": "cb80a25cc4e7f956b1fb5417103c30a38206d3435770faa2b3c34ceb2acda3df"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/L2.lean",
+     "sha256": "74a99b8d13f0d161051935a6a8519e23f65dd78713c65ce40523965d7b786e75"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Modulation.lean",
+     "sha256": "5be56cf3faa31353ac1c89b8f6a0e21ba95ceb30000c4294d8cf23e92376d9d1"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/NondegMatrix.lean",
+     "sha256": "e2ec2dee9eef011181e7adbaa9d9af7dd064c8dd57a08c66fc64e904a1d448b5"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Phase.lean",
+     "sha256": "bb7869a115bb32ba4e58faa3fb50f2d8fe602730ae511aad8f74196693131a7d"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Rd.lean",
+     "sha256": "a65bf2cc0e8fa78774301b35784662b0566b2497a975a55eb04f3cc0d9f0e35b"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/TfShift.lean",
+     "sha256": "ed84f49135c21c73abbbd3f2b0fd26c145a44f8aa319a1f39319d0c2224ddb01"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Translation.lean",
+     "sha256": "d04a424a4000536229bfd2237aaab2f68602844e33750acad0ad376c74d0518d"
+    }
+   ],
+   "state": "DRAFT_SORRY",
+   "prefix_sha256": "f2bd3cfede50fe4123e0fb04c6310ac45e9f4abacc5286dedc13fefe856495c8",
+   "suffix_sha256": "0c7ddba2a5d4ea659cdf6b9cc0cd6e6d22c4651feb8d5210a05c485699939df9",
+   "draft_allowlist": {
+    "frozen_paths": [],
+    "audit_paths": []
+   }
+  },
+  {
+   "id": "nondegMatrix_hermiteSpan_eq_zero_v1",
+   "kind": "theorem",
+   "author_approval": {
+    "approved_by": "Shuang Guan",
+    "approved_at": "2026-12-19",
+    "approval_ref": "docs/approvals/2026-12-19-phase4.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "sha256:365cb4a30e5d1f7148eb60503bce438b2a5b906d9ad3297bbef05c856be2dc18",
+    "range": "source/arxiv_version.tex:1404"
+   },
+   "contract": {
+    "id": "paper.sec5.2#hermite-M0",
+    "version": "1"
+   },
+   "path": "HRTLean/Frozen/HermiteM0.lean",
+   "export": "HRT.nondegMatrix_hermiteSpan_eq_zero",
+   "implementation": {
+    "module": "HRTLean.Provider.HermiteM0",
+    "export": "HRT.Provider.nondegMatrix_hermiteSpan_eq_zero"
+   },
+   "split_policy": {
+    "source_group": "paper.sec5.2#hermite-M0",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/approvals/2026-12-19-phase4.md"
+   },
+   "abi_sha256": "5518fa5f552eb402065e83b9c8361b22b2deba00c185acf41c695b4b0d846ee8",
+   "definition_closure": [
+    {
+     "path": "HRTLean/Frozen/Defs/ExceptionalSet.lean",
+     "sha256": "f236bcec38f0ab4001561fcb0992a787ea0555eca4a1708193662e467f6bf834"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/GaussWin.lean",
+     "sha256": "cb80a25cc4e7f956b1fb5417103c30a38206d3435770faa2b3c34ceb2acda3df"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/HermiteSpan.lean",
+     "sha256": "4aa5443909c5400e0026259eb2398adb7802a54e149d1c4e9ca585cf0c688fd1"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/L2.lean",
+     "sha256": "74a99b8d13f0d161051935a6a8519e23f65dd78713c65ce40523965d7b786e75"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Modulation.lean",
+     "sha256": "5be56cf3faa31353ac1c89b8f6a0e21ba95ceb30000c4294d8cf23e92376d9d1"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/NondegMatrix.lean",
+     "sha256": "e2ec2dee9eef011181e7adbaa9d9af7dd064c8dd57a08c66fc64e904a1d448b5"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Phase.lean",
+     "sha256": "bb7869a115bb32ba4e58faa3fb50f2d8fe602730ae511aad8f74196693131a7d"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Rd.lean",
+     "sha256": "a65bf2cc0e8fa78774301b35784662b0566b2497a975a55eb04f3cc0d9f0e35b"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/TfShift.lean",
+     "sha256": "ed84f49135c21c73abbbd3f2b0fd26c145a44f8aa319a1f39319d0c2224ddb01"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Translation.lean",
+     "sha256": "d04a424a4000536229bfd2237aaab2f68602844e33750acad0ad376c74d0518d"
+    }
+   ],
+   "state": "DRAFT_SORRY",
+   "prefix_sha256": "98bba879d6a1199f78c8a26ec63ca22daa4d581ec0d70424ccfc178b7a1416e6",
+   "suffix_sha256": "0c7ddba2a5d4ea659cdf6b9cc0cd6e6d22c4651feb8d5210a05c485699939df9",
+   "draft_allowlist": {
+    "frozen_paths": [],
+    "audit_paths": []
+   }
   }
  ]
 }
