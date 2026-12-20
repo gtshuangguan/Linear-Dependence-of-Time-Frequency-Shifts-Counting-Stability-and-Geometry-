@@ -1,0 +1,205 @@
+import HRTLean
+
+/-!
+# Phase 4 draft: local geometry of effective exceptional sets (§5: Theorem 5.1,
+Proposition 5.2, Proposition 5.3, Corollary 5.4 = Theorem D; consequences for Gaussian windows)
+
+Draft for author approval. Four new definitions and eleven statements. Every proof is `sorry`
+except `finrank_hermiteSpan`, which is proved here.
+Builds on the frozen definitions `Rd`, `L2`, `Phase`, `tfShift`, `stft`, `exceptionalSet`,
+`gaborSpan` (Phase 1), `effExceptionalSet` (Phase 2) and `gaussWin`, `nondegMatrix` (Phase 3).
+
+The Łojasiewicz gradient inequality, which the printed proofs of Theorem 5.1 and Proposition
+5.2 cite, is not in Mathlib. Per the author's ruling it is frozen as the proposition
+`LojasiewiczGradientInequality`; Theorem 5.1 and the rate in Proposition 5.2 are frozen as
+printed (they stay open) and also in a form that assumes that proposition.
+-/
+
+open MeasureTheory Filter Metric Real Asymptotics Topology
+open scoped ComplexOrder
+
+noncomputable section
+
+namespace HRT
+
+variable {d : ℕ}
+
+/-- `f ∈ H¹(ℝ^d)` (Theorem D (2), l.204). The paper's `H¹(ℝ^d)` is the space of `L²`
+functions whose first-order weak derivatives are in `L²`. Here it is Mathlib's Sobolev
+(Bessel-potential) space `H^{1,2}`: the tempered distribution of `f` satisfies
+`𝓕⁻¹((1 + |ξ|²)^{1/2} 𝓕 f) ∈ L²`. -/
+def memH1 (f : L2 d) : Prop :=
+  TemperedDistribution.MemSobolev 1 2 (MeasureTheory.Lp.toTemperedDistribution f)
+
+open scoped LineDeriv in
+/-- Companion of `memH1` (R19): `f ∈ H¹` iff each first-order partial derivative `∂_j f` of `f`,
+taken in the sense of tempered distributions, is (the distribution of) a function in `L²`.
+This is the paper's definition by weak derivatives (l.204). -/
+theorem memH1_iff_lineDeriv (f : L2 d) :
+    memH1 f ↔ ∀ j : Fin d, ∃ g : L2 d,
+      ∂_{EuclideanSpace.single j (1 : ℝ)} (MeasureTheory.Lp.toTemperedDistribution f) =
+        MeasureTheory.Lp.toTemperedDistribution g := by
+  sorry
+
+/-- The ellipsoid `K_M = {y ∈ ℝ^{2d} : yᵗ M y ≤ 1}` of Proposition 5.3 and Theorem D (2). The
+coordinates of `y = (a, b) ∈ ℝ^d × ℝ^d` are indexed by `Fin d ⊕ Fin d` as in `nondegMatrix`:
+`Sum.inl j` is `a_j` and `Sum.inr j` is `b_j`. -/
+def ellipsoid (M : Matrix (Fin d ⊕ Fin d) (Fin d ⊕ Fin d) ℝ) : Set (Phase d) :=
+  {y | dotProduct (Sum.elim (fun j => (WithLp.ofLp y).1 j) (fun j => (WithLp.ofLp y).2 j))
+    (M.mulVec (Sum.elim (fun j => (WithLp.ofLp y).1 j) (fun j => (WithLp.ofLp y).2 j))) ≤ 1}
+
+/-- The Łojasiewicz gradient inequality for real-analytic functions ([Loj63, Loj84, Kur98],
+cited at l.1234): if `φ : ℝⁿ → ℝ` is real analytic and `φ(x₀) = 0`, then there are `c > 0`
+and `θ ∈ (0,1)` such that `‖∇φ(x)‖ ≥ c |φ(x)|^θ` for all `x` near `x₀`. This is a statement,
+not an axiom; it is not proved in this library. -/
+def LojasiewiczGradientInequality : Prop :=
+  ∀ (n : ℕ) (φ : EuclideanSpace ℝ (Fin n) → ℝ), AnalyticOnNhd ℝ φ Set.univ →
+    ∀ x₀, φ x₀ = 0 → ∃ c > 0, ∃ θ : ℝ, 0 < θ ∧ θ < 1 ∧
+      ∀ᶠ x in 𝓝 x₀, c * |φ x| ^ θ ≤ ‖fderiv ℝ φ x‖
+
+/-- `V_m = span{h_0, …, h_{m-1}} ⊂ L²(ℝ)` (Remark 4.4, l.960; l.1405), written as the span of
+the `L²` classes of `x ↦ x^k g_1(x)`, `0 ≤ k < m`. The spans agree because the Hermite
+function `h_k` is `g_1` times a polynomial of degree exactly `k`. -/
+def hermiteSpan (m : ℕ) : Submodule ℂ (L2 1) :=
+  Submodule.span ℂ {v | ∃ k < m, (v : Rd 1 → ℂ) =ᵐ[volume]
+    fun x => ((x 0 : ℝ) : ℂ) ^ k * (gaussWin 1 : Rd 1 → ℂ) x}
+
+/-- Companion of `hermiteSpan` (R28): `dim V_m = m`. Proved here. -/
+theorem finrank_hermiteSpan (m : ℕ) : Module.finrank ℂ (hermiteSpan m) = m := by
+  have h : hermiteSpan m = Gauss.polyV m := by
+    unfold hermiteSpan Gauss.polyV
+    congr 1
+    ext v
+    simp only [Set.mem_ofPred_eq, Set.mem_range]
+    constructor
+    · rintro ⟨k, hk, hv⟩
+      refine ⟨⟨k, hk⟩, ?_⟩
+      apply Lp.ext
+      refine (MemLp.coeFn_toLp (Gauss.memLp_hfun k)).trans ?_
+      refine Filter.EventuallyEq.trans ?_ hv.symm
+      filter_upwards [Gauss.gaussWin_ae (d := 1)] with x hx
+      simp [Gauss.hfun, hx]
+    · rintro ⟨⟨k, hk⟩, rfl⟩
+      refine ⟨k, hk, ?_⟩
+      refine (MemLp.coeFn_toLp (Gauss.memLp_hfun k)).trans ?_
+      filter_upwards [Gauss.gaussWin_ae (d := 1)] with x hx
+      simp [Gauss.hfun, hx]
+  rw [h]
+  exact Gauss.finrank_polyV m
+
+/-- Theorem 5.1 (`thm:global`); Theorem D (1) for general windows is the case `κ = 1/2`.
+`C = C(d,m,r,κ)` is chosen before `f` and `V`, and `ε₀ = ε₀(f,V)` after them. Since
+`E ⊆ E_ε`, `d_H(E,E_ε) = sup_{z ∈ E_ε} dist(z,E)`. -/
+theorem hausdorffEDist_effExceptionalSet_le (hd : 1 ≤ d) {m : ℕ} (hm : 2 ≤ m) {r κ : ℝ}
+    (hr : 0 < r) (hκ0 : 0 < κ) (hκ1 : κ < 1) :
+    ∃ C > 0, ∀ f : L2 d, ‖f‖ = 1 → (∀ w : Phase d, ‖w‖ ≤ r → κ ≤ ‖stft f f w‖) →
+      ∀ V : Submodule ℂ (L2 d), Module.finrank ℂ V = m → (exceptionalSet f V).Nonempty →
+        ∃ ε₀ > 0, ∀ ε : ℝ, 0 < ε → ε < ε₀ →
+          hausdorffEDist (exceptionalSet f V) (effExceptionalSet f V ε) ≤
+            ENNReal.ofReal (C * ε ^ (1 / (m ^ 2 : ℝ))) := by
+  sorry
+
+/-- Theorem 5.1 assuming the Łojasiewicz gradient inequality: the same statement as
+`hausdorffEDist_effExceptionalSet_le` with `LojasiewiczGradientInequality` as hypothesis. -/
+theorem hausdorffEDist_effExceptionalSet_le_of_lojasiewicz
+    (hL : LojasiewiczGradientInequality) (hd : 1 ≤ d) {m : ℕ} (hm : 2 ≤ m) {r κ : ℝ}
+    (hr : 0 < r) (hκ0 : 0 < κ) (hκ1 : κ < 1) :
+    ∃ C > 0, ∀ f : L2 d, ‖f‖ = 1 → (∀ w : Phase d, ‖w‖ ≤ r → κ ≤ ‖stft f f w‖) →
+      ∀ V : Submodule ℂ (L2 d), Module.finrank ℂ V = m → (exceptionalSet f V).Nonempty →
+        ∃ ε₀ > 0, ∀ ε : ℝ, 0 < ε → ε < ε₀ →
+          hausdorffEDist (exceptionalSet f V) (effExceptionalSet f V ε) ≤
+            ENNReal.ofReal (C * ε ^ (1 / (m ^ 2 : ℝ))) := by
+  sorry
+
+/-- Proposition 5.2 (`prop:gauss-hausdorff`), the rate; Theorem D (1) for the Gaussian window.
+`C = C(d,m)` is chosen before `V`, and `ε₀ = ε₀(V)` after it. -/
+theorem hausdorffEDist_effExceptionalSet_gaussWin_le (hd : 1 ≤ d) {m : ℕ} (hm : 2 ≤ m) :
+    ∃ C > 0, ∀ V : Submodule ℂ (L2 d), Module.finrank ℂ V = m →
+      (exceptionalSet (gaussWin d) V).Nonempty → ∃ ε₀ > 0, ∀ ε : ℝ, 0 < ε → ε < ε₀ →
+        hausdorffEDist (exceptionalSet (gaussWin d) V) (effExceptionalSet (gaussWin d) V ε) ≤
+          ENNReal.ofReal (C * ε ^ (1 / (m : ℝ))) := by
+  sorry
+
+/-- Proposition 5.2, the rate, assuming the Łojasiewicz gradient inequality: the same statement
+as `hausdorffEDist_effExceptionalSet_gaussWin_le` with `LojasiewiczGradientInequality` as
+hypothesis. -/
+theorem hausdorffEDist_effExceptionalSet_gaussWin_le_of_lojasiewicz
+    (hL : LojasiewiczGradientInequality) (hd : 1 ≤ d) {m : ℕ} (hm : 2 ≤ m) :
+    ∃ C > 0, ∀ V : Submodule ℂ (L2 d), Module.finrank ℂ V = m →
+      (exceptionalSet (gaussWin d) V).Nonempty → ∃ ε₀ > 0, ∀ ε : ℝ, 0 < ε → ε < ε₀ →
+        hausdorffEDist (exceptionalSet (gaussWin d) V) (effExceptionalSet (gaussWin d) V ε) ≤
+          ENNReal.ofReal (C * ε ^ (1 / (m : ℝ))) := by
+  sorry
+
+/-- Proposition 5.2, "the exponent `1/m` is sharp" (also Theorem D (1)): in every dimension
+`d ≥ 1`, some `m`-dimensional `V` with `E(g_d,V) ≠ ∅` has `d_H(E,E_ε) ≥ c ε^{1/m}` for all
+small `ε > 0`. -/
+theorem exists_le_hausdorffEDist_effExceptionalSet_gaussWin (hd : 1 ≤ d) {m : ℕ}
+    (hm : 2 ≤ m) :
+    ∃ V : Submodule ℂ (L2 d), FiniteDimensional ℂ V ∧ Module.finrank ℂ V = m ∧
+      (exceptionalSet (gaussWin d) V).Nonempty ∧ ∃ c > 0, ∃ ε₁ > 0, ∀ ε : ℝ, 0 < ε → ε < ε₁ →
+        ENNReal.ofReal (c * ε ^ (1 / (m : ℝ))) ≤
+          hausdorffEDist (exceptionalSet (gaussWin d) V) (effExceptionalSet (gaussWin d) V ε) := by
+  sorry
+
+/-- Proposition 5.3 (`prop:ellipsoid`); its first conclusion is Theorem D (2). For every
+neighbourhood `U` of `0` inside a fixed ball, the rescaled sets
+`ε⁻¹((E_ε ∩ (z₀ + U)) - z₀)` converge to `K_M` in Hausdorff distance and
+`|E_ε ∩ (z₀ + U)| ∼ ω_{2d} (det M)^{-1/2} ε^{2d}` as `ε → 0⁺`, where `M = M_{z₀}` and
+`ω_{2d}` is the volume of the unit ball of `ℝ^{2d}`. -/
+theorem tendsto_hausdorffEDist_ellipsoid (hd : 1 ≤ d) (f : L2 d) (hf : ‖f‖ = 1)
+    (hH1 : memH1 f) (hx : MemLp (fun x : Rd d => (‖x‖ : ℂ) * (f : Rd d → ℂ) x) 2 volume)
+    {m : ℕ} (hm : 2 ≤ m) (V : Submodule ℂ (L2 d)) (hV : Module.finrank ℂ V = m)
+    (z₀ : Phase d) (hz₀ : z₀ ∈ exceptionalSet f V) (hM : (nondegMatrix f V z₀).PosDef) :
+    ∃ ρ > 0, ∀ U ∈ 𝓝 (0 : Phase d), U ⊆ ball 0 ρ →
+      Tendsto (fun ε : ℝ => hausdorffEDist
+          ((fun z => ε⁻¹ • (z - z₀)) '' (effExceptionalSet f V ε ∩ {z | z - z₀ ∈ U}))
+          (ellipsoid (nondegMatrix f V z₀))) (𝓝[>] 0) (𝓝 0) ∧
+      (fun ε : ℝ => (volume (effExceptionalSet f V ε ∩ {z | z - z₀ ∈ U})).toReal) ~[𝓝[>] 0]
+        fun ε => (volume (ball (0 : Phase d) 1)).toReal *
+          (nondegMatrix f V z₀).det ^ (-(1 / 2 : ℝ)) * ε ^ (2 * d) := by
+  sorry
+
+/-- Corollary 5.4 (`cor:total-volume`) = Theorem D (3):
+`|E_ε| ∼ ω_{2d} ε^{2d} ∑_{z₀ ∈ E} (det M_{z₀})^{-1/2}` as `ε → 0⁺` (`E` is finite by
+Theorem A). -/
+theorem volume_effExceptionalSet_isEquivalent (hd : 1 ≤ d) (f : L2 d) (hf : ‖f‖ = 1)
+    (hH1 : memH1 f) (hx : MemLp (fun x : Rd d => (‖x‖ : ℂ) * (f : Rd d → ℂ) x) 2 volume)
+    {m : ℕ} (hm : 2 ≤ m) (V : Submodule ℂ (L2 d)) (hV : Module.finrank ℂ V = m)
+    (hE : (exceptionalSet f V).Nonempty)
+    (hM : ∀ z₀ ∈ exceptionalSet f V, (nondegMatrix f V z₀).PosDef) :
+    (fun ε : ℝ => (volume (effExceptionalSet f V ε)).toReal) ~[𝓝[>] 0]
+      fun ε => (volume (ball (0 : Phase d) 1)).toReal * ε ^ (2 * d) *
+        ∑ᶠ z₀ ∈ exceptionalSet f V, (nondegMatrix f V z₀).det ^ (-(1 / 2 : ℝ)) := by
+  sorry
+
+/-- For `V` spanned by `m ≥ 2` distinct Gaussian shifts `π(λ)g_d`, `λ ∈ Λ` (l.234, l.969,
+l.1404): `d_H(E,E_ε)` is of order `ε` (`cε ≤ d_H ≤ Cε` for small `ε > 0`) and
+`|E_ε(g_d,V)| ∼ ω_{2d} ε^{2d} ∑_{λ ∈ Λ} (det M_λ)^{-1/2}`, so `|E_ε(g_d,V)|` is of order
+`ε^{2d}`. -/
+theorem hausdorffEDist_volume_effExceptionalSet_gaborSpan_gaussWin (hd : 1 ≤ d)
+    (Λ : Finset (Phase d)) (hΛ : 2 ≤ Λ.card) :
+    (∃ c > 0, ∃ C > 0, ∃ ε₀ > 0, ∀ ε : ℝ, 0 < ε → ε < ε₀ →
+      ENNReal.ofReal (c * ε) ≤
+          hausdorffEDist (exceptionalSet (gaussWin d) (gaborSpan (gaussWin d) Λ))
+            (effExceptionalSet (gaussWin d) (gaborSpan (gaussWin d) Λ) ε) ∧
+        hausdorffEDist (exceptionalSet (gaussWin d) (gaborSpan (gaussWin d) Λ))
+            (effExceptionalSet (gaussWin d) (gaborSpan (gaussWin d) Λ) ε) ≤
+          ENNReal.ofReal (C * ε)) ∧
+    (fun ε : ℝ => (volume (effExceptionalSet (gaussWin d) (gaborSpan (gaussWin d) Λ) ε)).toReal)
+      ~[𝓝[>] 0] fun ε => (volume (ball (0 : Phase d) 1)).toReal * ε ^ (2 * d) *
+        ∑ w ∈ Λ, (nondegMatrix (gaussWin d) (gaborSpan (gaussWin d) Λ) w).det ^ (-(1 / 2 : ℝ)) := by
+  sorry
+
+/-- l.1405: for `m ≥ 2` and `V_m = hermiteSpan m`, `0 ∈ E(g_1,V_m)`, the map
+`z ↦ π(0 + z) g_1` is differentiable at `0` (so `M_0` is not the value `fderiv` takes off
+differentiability), and `M_0 = 0`, so positive definiteness can fail. -/
+theorem nondegMatrix_hermiteSpan_eq_zero {m : ℕ} (hm : 2 ≤ m) :
+    (0 : Phase 1) ∈ exceptionalSet (gaussWin 1) (hermiteSpan m) ∧
+      DifferentiableAt ℝ (fun z : Phase 1 => tfShift (0 + z) (gaussWin 1)) 0 ∧
+      nondegMatrix (gaussWin 1) (hermiteSpan m) 0 = 0 := by
+  sorry
+
+end HRT
+
+end
