@@ -430,7 +430,8 @@ theorem infDist_Gz_sq_le (f : L2 d) (U : Submodule ℂ (L2 d)) [FiniteDimensiona
           norm_add_le _ _
       _ ≤ ‖u‖ * ‖u - v‖ + ‖u - v‖ * ‖v‖ :=
           add_le_add (norm_stft_le _ _ _) (norm_stft_le _ _ _)
-      _ ≤ 2 * ‖u - v‖ := by rw [hu]; nlinarith [norm_nonneg (u - v)]
+      _ ≤ 2 * ‖u - v‖ := by
+          rw [hu]; linarith [mul_le_mul_of_nonneg_left hv1 (norm_nonneg (u - v))]
   have h2 := Lp.norm_le_of_ae_bound (by positivity) hbound
   set M := measureUnivNNReal (muB (d := d) r) with hM
   set A : ℝ := ((M ^ (2 : ENNReal).toReal⁻¹ : NNReal) : ℝ) with hA
@@ -540,7 +541,8 @@ theorem hausdorffEDist_effExceptionalSet_le_of_lojasiewicz (hL : LojasiewiczGrad
     have hM := NNReal.coe_nonneg (measureUnivNNReal (muB (d := d) r))
     have hD := sq_nonneg (infDist (tfShift z f) (V : Set (L2 d)))
     calc Φ z ≤ _ := h
-      _ ≤ K * infDist (tfShift z f) (V : Set (L2 d)) ^ 2 := by rw [hKdef]; nlinarith
+      _ ≤ K * infDist (tfShift z f) (V : Set (L2 d)) ^ 2 := by
+          rw [hKdef]; exact mul_le_mul_of_nonneg_right (by linarith) hD
   -- the packing cover of `{Φ ≤ K ε²}`
   have hcover : ∀ ε, 0 < ε → ε ≤ ε₁ → ∃ s : Finset (Phase d), s.card ≤ m ^ 2 ∧
       {z | Φ z ≤ K * ε ^ 2} ⊆ ⋃ x ∈ s, closedBall x ((ε / ε₁) ^ (1 / q)) := by
@@ -572,7 +574,7 @@ theorem hausdorffEDist_effExceptionalSet_le_of_lojasiewicz (hL : LojasiewiczGrad
               Finset.sum_le_sum fun j _ => ht (hZt j)
           _ = N * (K * ε ^ 2) := by simp
       have hKNε : 0 < K * N * ε ^ 2 := by positivity
-      nlinarith
+      linarith
     obtain ⟨s, hs, -, hcov⟩ := exists_finset_cover_of_separated_card_le _ hδ0.le (m ^ 2) hpack
     exact ⟨s, hs, hcov⟩
   -- compactness of a sublevel set and the Łojasiewicz descent
@@ -648,7 +650,7 @@ theorem hausdorffEDist_effExceptionalSet_le_of_lojasiewicz (hL : LojasiewiczGrad
     have h1 : infDist (tfShift x f) (V : Set (L2 d)) ≤ ε := hx
     have h2 := pow_le_pow_left₀ infDist_nonneg h1 2
     show Φ x ≤ K * ε ^ 2
-    nlinarith [hΦle x]
+    exact (hΦle x).trans (mul_le_mul_of_nonneg_left h2 hK.le)
   refine hausdorffEDist_le_of_mem_edist (fun x hx => ⟨x, ?_, by simp⟩) (fun z hz => ?_)
   · show infDist (tfShift x f) (V : Set (L2 d)) ≤ ε
     rw [(mem_exceptionalSet_iff_infDist _ V x).1 hx]
