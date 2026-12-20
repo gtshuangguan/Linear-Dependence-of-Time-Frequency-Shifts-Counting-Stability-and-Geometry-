@@ -11,8 +11,10 @@ records an author ruling in its Status cell; "ruling pending" marks one not yet 
 Author rulings R1–R6 were approved by Shuang Guan in the project thread on
 2026-12-19 ("I agree with the 6 rulings"). Rulings R7–R12 (Phase 2) were approved on
 2026-12-19 with the Phase 2 statements (`docs/approvals/2026-12-19-phase2.md`). Route rows
-PR-1 to PR-11 were approved on 2026-12-19, once and for these rows only
-(`docs/approvals/2026-12-19-routes.md`).
+PR-1 to PR-11, PR-12 to PR-14 and PR-15 to PR-18 were approved on 2026-12-19 in three separate
+rulings, each once and for those rows only (`docs/approvals/2026-12-19-routes.md`). Rulings
+R13–R18 (Phase 3) were approved on 2026-12-19 with the Phase 3 statements
+(`docs/approvals/2026-12-19-phase3.md`).
 
 ## Statement deviations
 

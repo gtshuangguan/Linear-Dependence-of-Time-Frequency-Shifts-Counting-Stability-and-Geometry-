@@ -7,7 +7,7 @@ CONVENTIONS: inner product linear in the first slot (source L249; Lean `inner` i
 STANDING_ASSUMPTIONS: -
 EXTERNAL_POLICY: cited results are EXTERNAL nodes; each must be proved in Lean (no axioms) before any dependent node is credited
 FROZEN_ANCHORS: prop:indep, thm:count, cor:ae, cor:rank, prop:superadd, lem:kyfan, thm:gram-projections, prop:localization, prop:hrt-equiv, thm:hrt-volume, prop:counting-covering, cor:quant.dist-sum, cor:quant.in-particular, cor:measure, sec2.3#gram-eig, sec4#Rf, prop:gauss-eig.lower, prop:gauss-eig.order, cor:gauss-measure.bound, cor:gauss-measure.sharp, prop:gauss-nondeg, sec4.1#gauss-norm
-FROZEN_MANIFEST: manifest/frozen-anchors.json | sha256:bd4dd513d61cbd0cf5da54b50e00d67150f8d9b85bd61d9060689d055231ec86
+FROZEN_MANIFEST: manifest/frozen-anchors.json | sha256:52b0dc9fcaf838e88f83d0daa05c917e22778bee7cc71efdb47672e09bf6fce6
 WRITER: orchestrator-session-01R5qLAp
 GLOBAL_REVIEWER: -
 GLOBAL_REVIEW_REF: -
@@ -1687,7 +1687,7 @@ NOTE: Not in the source; added for the Lean proof (ledger row PR-15).
 NODE: prop:gauss-eig.lower
 KIND: proposition
 TITLE: Proposition 4.2 (eq:gauss-k): lambda_k(G_{g_d}(Z)) >= 1/(k Theta_{k-1}(delta)); c(k) delta^{2k-2} for delta <= 1
-STATEMENT_SOURCE: source/arxiv_version.tex#prop:gauss-eig@L884-L888
+STATEMENT_SOURCE: source/arxiv_version.tex#prop:gauss-eig@L884-L889
 PROOF_SOURCE: source/arxiv_version.tex#prop:gauss-eig-proof@L910-L926
 CONTRACT_ID: paper.prop:gauss-eig.lower
 CONTRACT_VERSION: 1
@@ -1809,7 +1809,7 @@ CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: m >= 2; dim V <= m
 SOURCE_QUANTIFIERS: for all m; exists eps_0(m); for all d; exists C(d,m); for all V, eps
 SOURCE_CONCLUSION: covering by <= m balls of radius (eps/eps_0)^{1/m}; |E_eps(g_d,V)| <= C eps^{2d/m}
-CONSTANT_SCOPE: none
+CONSTANT_SCOPE: eps_0 depends on m only; C depends on d and m
 FROZEN_FILE: HRTLean/Frozen/Thm43.lean
 FROZEN_DECL: HRT.effExceptionalSet_gaussWin_cover_volume
 FROZEN_ANCHOR_ID: effExceptionalSet_gaussWin_cover_volume_v1

@@ -51,23 +51,27 @@ Phase 2 is closed: every Phase 2 anchor is sealed and the whole-phase closure au
 the three anchors sealed at freeze). Every Phase 1 and Phase 2 export uses only the axioms
 `propext`, `Classical.choice` and `Quot.sound`.
 
-### Phase 3 (Gaussian windows, Theorem C, Prop 5.5): frozen 2026-12-19, sealed 2026-12-19
+### Phase 3 (Gaussian windows, Theorem C, Prop 5.5): frozen 2026-12-19, complete 2026-12-19
 
 | Paper | Lean export | State |
 |---|---|---|
 | g_d, Θ_k(δ), M_{z₀} (definitions) | `HRT.gaussWin`, `HRT.thetaGauss`, `HRT.nondegMatrix` | FROZEN |
-| ‖g_d‖ = 1 | `HRT.norm_gaussWin` | PROVED (sealed at freeze) |
-| Prop 4.2, (eq:gauss-k) | `HRT.inv_le_gramEig_gaussWin` | PROVED (sealed) |
-| Prop 4.2, (eq:gauss-order) | `HRT.exists_gramEig_gaussWin_le` | PROVED (sealed) |
-| Thm 4.3 (Theorem C) | `HRT.effExceptionalSet_gaussWin_cover_volume` | PROVED (sealed) |
-| Thm 4.3, sharpness for d = 1 | `HRT.exists_le_volume_effExceptionalSet_gaussWin` | PROVED (sealed) |
-| Prop 5.5 | `HRT.exceptionalSet_gaborSpan_gaussWin` | PROVED (sealed) |
+| ‖g_d‖ = 1 | `HRT.norm_gaussWin` | PROVED (sealed at freeze, independent seal audit PASS) |
+| Prop 4.2, (eq:gauss-k) | `HRT.inv_le_gramEig_gaussWin` | PROVED (sealed, independent seal audit PASS) |
+| Prop 4.2, (eq:gauss-order) | `HRT.exists_gramEig_gaussWin_le` | PROVED (sealed, independent seal audit PASS) |
+| Thm 4.3 (Theorem C) | `HRT.effExceptionalSet_gaussWin_cover_volume` | PROVED (sealed, independent seal audit PASS) |
+| Thm 4.3, sharpness for d = 1 | `HRT.exists_le_volume_effExceptionalSet_gaussWin` | PROVED (sealed, independent seal audit PASS) |
+| Prop 5.5 | `HRT.exceptionalSet_gaborSpan_gaussWin` | PROVED (sealed, independent seal audit PASS) |
 
 Rulings R13–R18: `docs/approvals/2026-12-19-phase3.md`, `docs/DEVIATIONS.md` (D-12 to D-16,
 S-3). Proposition 5.2 moves to Phase 4 (R18). Proof routes PR-15 to PR-18 are author-approved
 (`docs/approvals/2026-12-19-routes.md`). All Phase 3 anchors are sealed; the project has no
-`sorry`, and every export uses only `propext`, `Classical.choice` and `Quot.sound`. Independent
-seal audits: pending.
+`sorry`, and every export uses only `propext`, `Classical.choice` and `Quot.sound`.
+
+Phase 3 is closed: every Phase 3 anchor is sealed, both independent seal audits passed
+(`docs/audits/2026-12-19-prop42-thm43-seal-audit.md`,
+`docs/audits/2026-12-19-prop55-phase3-closure-audit.md`, which also covers `norm_gaussWin` and
+the whole-phase closure check), and their findings are resolved.
 
 ## Layout
 

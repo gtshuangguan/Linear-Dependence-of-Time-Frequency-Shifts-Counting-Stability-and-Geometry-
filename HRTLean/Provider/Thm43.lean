@@ -44,7 +44,8 @@ theorem card_le_of_gauss (hd : 1 ≤ d) {m : ℕ} (V : Submodule ℂ (L2 d))
   have hZsep : ∀ i j, i ≠ j → δ ≤ dist (Z i) (Z j) :=
     fun i j hij => hsep (hZt i) (hZt j) (hZinj.ne hij)
   have hlow := (HRT.inv_le_gramEig_gaussWin hd hδ Z hZsep (Fin.last m)).1
-  have hup := gramEig_le_sum_infDist_sq (fun i => tfShift (Z i) (gaussWin d)) m (by omega) V hV
+  have hup :=
+    _root_.HRT.gramEig_le_sum_infDist_sq (fun i => tfShift (Z i) (gaussWin d)) m (by omega) V hV
   have hsum : ∑ j, infDist (tfShift (Z j) (gaussWin d)) (V : Set (L2 d)) ^ 2 ≤ (m + 1) * ε ^ 2 := by
     calc ∑ j, infDist (tfShift (Z j) (gaussWin d)) (V : Set (L2 d)) ^ 2
         ≤ ∑ _j : Fin (m + 1), ε ^ 2 :=

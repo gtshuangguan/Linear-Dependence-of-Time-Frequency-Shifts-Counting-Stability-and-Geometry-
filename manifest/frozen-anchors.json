@@ -2264,7 +2264,7 @@
    },
    "source": {
     "revision": "sha256:365cb4a30e5d1f7148eb60503bce438b2a5b906d9ad3297bbef05c856be2dc18",
-    "range": "source/arxiv_version.tex:884-888"
+    "range": "source/arxiv_version.tex:884-889"
    },
    "contract": {
     "id": "paper.prop:gauss-eig.lower",
