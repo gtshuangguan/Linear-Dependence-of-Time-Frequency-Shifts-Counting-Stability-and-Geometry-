@@ -133,10 +133,17 @@ lake build
 python3 scripts/check_frozen_anchors.py --root . --manifest manifest/frozen-anchors.json
 python3 scripts/check_lean_modules.py --root .
 python3 scripts/check_duplicate_names.py --root . --library HRTLean
-python3 scripts/proof_depgraph.py --db graph/DEPGRAPH.md --source-root . --require-all-reachable --check
+python3 scripts/proof_depgraph.py --db graph/DEPGRAPH.md --manifest graph/DEPGRAPH_COVERAGE.md \
+  --source-root . --require-reviewed --require-complete-coverage --require-all-reachable --check
 python3 scripts/compute_abi.py manifest/frozen-anchors.json   # compare with abi_sha256
 python3 scripts/check_trust_base.py --replay
 ```
+
+The dependency graph (`graph/DEPGRAPH.md`, 132 nodes) and its coverage manifest
+(`graph/DEPGRAPH_COVERAGE.md`, 172 source items) passed an independent topology review on
+2026-12-20: three slice reviews, two global root-closure reviews, a confirmation review and a
+final check (record: `docs/audits/2026-12-20-graph-topology-review.md`). The graph's Lean
+fields are planning notes; proof status comes from the manifest, the guards and the audits.
 
 `check_trust_base.py` scans `HRTLean/` and `vendor/` for `native_decide`, `debug.` options,
 `implemented_by`, `@[extern]`, `unsafe` and reduction axioms; walks the constant closure of every
