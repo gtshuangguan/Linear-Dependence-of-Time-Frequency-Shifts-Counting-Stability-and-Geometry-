@@ -7,7 +7,7 @@ CONVENTIONS: inner product linear in the first slot (source L249; Lean `inner` i
 STANDING_ASSUMPTIONS: -
 EXTERNAL_POLICY: cited results are EXTERNAL nodes; each must be proved in Lean (no axioms) before any dependent node is credited
 FROZEN_ANCHORS: prop:indep, thm:count, cor:ae, cor:rank, prop:superadd, lem:kyfan, thm:gram-projections, prop:localization, prop:hrt-equiv, thm:hrt-volume, prop:counting-covering, cor:quant.dist-sum, cor:quant.in-particular, cor:measure, sec2.3#gram-eig, sec4#Rf
-FROZEN_MANIFEST: manifest/frozen-anchors.json | sha256:f76827b4bb64c29f8b492251f06cf8c1cc41bad5cd23fe350594cd80ac452bd9
+FROZEN_MANIFEST: manifest/frozen-anchors.json | sha256:0cce51039b4ef6e927cd275e79db57fe009fb0e7bbe05fafa583a6a175da77c2
 WRITER: orchestrator-session-01R5qLAp
 GLOBAL_REVIEWER: -
 GLOBAL_REVIEW_REF: -
