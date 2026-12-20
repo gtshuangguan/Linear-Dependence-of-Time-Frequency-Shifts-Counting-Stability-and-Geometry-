@@ -31,7 +31,7 @@ theorem exists_le_volume_effExceptionalSet_gaussWin {m : ℕ} (hm : 2 ≤ m) :
       ∃ c > 0, ∃ ε₁ > 0, ∀ ε : ℝ, 0 < ε → ε ≤ ε₁ →
         ENNReal.ofReal (c * ε ^ (2 / (m : ℝ))) ≤ volume (effExceptionalSet (gaussWin 1) V ε) :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact HRT.Provider.exists_le_volume_effExceptionalSet_gaussWin hm
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

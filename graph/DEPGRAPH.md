@@ -7,7 +7,7 @@ CONVENTIONS: inner product linear in the first slot (source L249; Lean `inner` i
 STANDING_ASSUMPTIONS: -
 EXTERNAL_POLICY: cited results are EXTERNAL nodes; each must be proved in Lean (no axioms) before any dependent node is credited
 FROZEN_ANCHORS: prop:indep, thm:count, cor:ae, cor:rank, prop:superadd, lem:kyfan, thm:gram-projections, prop:localization, prop:hrt-equiv, thm:hrt-volume, prop:counting-covering, cor:quant.dist-sum, cor:quant.in-particular, cor:measure, sec2.3#gram-eig, sec4#Rf, prop:gauss-eig.lower, prop:gauss-eig.order, cor:gauss-measure.bound, cor:gauss-measure.sharp, prop:gauss-nondeg, sec4.1#gauss-norm
-FROZEN_MANIFEST: manifest/frozen-anchors.json | sha256:0cce51039b4ef6e927cd275e79db57fe009fb0e7bbe05fafa583a6a175da77c2
+FROZEN_MANIFEST: manifest/frozen-anchors.json | sha256:bd4dd513d61cbd0cf5da54b50e00d67150f8d9b85bd61d9060689d055231ec86
 WRITER: orchestrator-session-01R5qLAp
 GLOBAL_REVIEWER: -
 GLOBAL_REVIEW_REF: -
@@ -1518,7 +1518,7 @@ ROUTE_FOR: -
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: orchestrator-session-01R5qLAp
 REVIEWER: -
-LEAN_STATUS: NOT_STARTED
+LEAN_STATUS: REPLACED_BY_ROUTE
 LEAN_REF: -
 LEAN_NOTE: not used in Lean: routes PR-15, PR-16, PR-17 avoid Hermite functions
 NOTE: Cited as standard ([Fo89, Ch. 1], [Gr01, Ch. 3]). Not a proof obligation unless a printed route is chosen.
@@ -1544,7 +1544,7 @@ ROUTE_FOR: -
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: orchestrator-session-01R5qLAp
 REVIEWER: -
-LEAN_STATUS: NOT_STARTED
+LEAN_STATUS: REPLACED_BY_ROUTE
 LEAN_REF: -
 LEAN_NOTE: not used in Lean (route PR-15)
 NOTE: Cited as standard ([Fo89, Ch. 1], [Gr01, Ch. 3]).
@@ -1570,7 +1570,7 @@ ROUTE_FOR: -
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: orchestrator-session-01R5qLAp
 REVIEWER: -
-LEAN_STATUS: NOT_STARTED
+LEAN_STATUS: REPLACED_BY_ROUTE
 LEAN_REF: -
 LEAN_NOTE: not used in Lean (routes PR-16, PR-17)
 NOTE: -
@@ -1709,9 +1709,9 @@ EDGE: ext:poincare-separation | source/arxiv_version.tex#prop:gauss-eig-proof@L9
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: orchestrator-session-01R5qLAp
 REVIEWER: -
-LEAN_STATUS: NOT_STARTED
-LEAN_REF: -
-LEAN_NOTE: -
+LEAN_STATUS: PROVED
+LEAN_REF: HRT.inv_le_gramEig_gaussWin
+LEAN_NOTE: sealed 2026-12-19 (by exact HRT.Provider.inv_le_gramEig_gaussWin hd hδ Z hZ k); route PR-15 (prop:gauss-eig#moments) for the coefficient bound, HRT.le_gramEig_of_riesz_on (ext:poincare-separation) for k < N; delta <= 1 bound from HRT.Gauss.thetaGauss_le
 NOTE: Split from (eq:gauss-order) by ruling R14 (INDEPENDENT_BY_AUTHOR).
 
 NODE: prop:gauss-eig.order#hermite
@@ -1794,9 +1794,9 @@ EDGE: sec2.3#gram-eig | source/arxiv_version.tex#prop:gauss-eig-proof@L938-L938 
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: orchestrator-session-01R5qLAp
 REVIEWER: -
-LEAN_STATUS: NOT_STARTED
-LEAN_REF: -
-LEAN_NOTE: -
+LEAN_STATUS: PROVED
+LEAN_REF: HRT.exists_gramEig_gaussWin_le
+LEAN_NOTE: sealed 2026-12-19 (by exact HRT.Provider.exists_gramEig_gaussWin_le hk hkN); route PR-16 (prop:gauss-eig.order#moments), C = N e^{pi N^2}, configuration HRT.Gauss.lineConf
 NOTE: Existential form of (eq:gauss-order) (ruling R14).
 
 NODE: cor:gauss-measure.bound
@@ -1824,9 +1824,9 @@ EDGE: sec4#ballvol | source/arxiv_version.tex#cor:gauss-measure-proof@L957-L957 
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: orchestrator-session-01R5qLAp
 REVIEWER: -
-LEAN_STATUS: NOT_STARTED
-LEAN_REF: -
-LEAN_NOTE: -
+LEAN_STATUS: PROVED
+LEAN_REF: HRT.effExceptionalSet_gaussWin_cover_volume
+LEAN_NOTE: sealed 2026-12-19 (by exact HRT.Provider.effExceptionalSet_gaussWin_cover_volume hm); source route with eps_0 = (2(m+1)^2 Theta_m(1))^{-1/2}, delta = (eps/eps_0)^{1/m}; consumes the sealed frozen prop:gauss-eig.lower and lem:kyfan (HRT.Provider.card_le_of_gauss)
 NOTE: Theorem C (L190-L196). Split from the sharpness claim by ruling R15.
 
 NODE: rem:sharp
@@ -1906,9 +1906,9 @@ EDGE: cor:gauss-measure.sharp#taylor | external:HRTLean-DEVIATIONS#PR-17 | lower
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: orchestrator-session-01R5qLAp
 REVIEWER: -
-LEAN_STATUS: NOT_STARTED
-LEAN_REF: -
-LEAN_NOTE: -
+LEAN_STATUS: PROVED
+LEAN_REF: HRT.exists_le_volume_effExceptionalSet_gaussWin
+LEAN_NOTE: sealed 2026-12-19 (by exact HRT.Provider.exists_le_volume_effExceptionalSet_gaussWin hm); route PR-17 (cor:gauss-measure.sharp#taylor), V = HRT.Gauss.polyV m
 NOTE: Sharpness of the exponent 2/m (ruling R15); the asymptotics t_eps of Remark 4.4 are not frozen.
 
 NODE: ext:hrt96
@@ -1984,7 +1984,7 @@ ROUTE_FOR: -
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: orchestrator-session-01R5qLAp
 REVIEWER: -
-LEAN_STATUS: EXTERNAL
+LEAN_STATUS: REPLACED_BY_ROUTE
 LEAN_REF: -
 LEAN_NOTE: not used in Lean (route PR-18)
 NOTE: Stated without citation at L1399.
@@ -2070,9 +2070,9 @@ EDGE: prop:gauss-nondeg#coeff | external:HRTLean-DEVIATIONS#PR-18 | Lean route
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: orchestrator-session-01R5qLAp
 REVIEWER: -
-LEAN_STATUS: NOT_STARTED
-LEAN_REF: -
-LEAN_NOTE: -
+LEAN_STATUS: PROVED
+LEAN_REF: HRT.exceptionalSet_gaborSpan_gaussWin
+LEAN_NOTE: sealed 2026-12-19 (by exact HRT.Provider.exceptionalSet_gaborSpan_gaussWin hd Λ); route PR-18 (prop:gauss-nondeg#coeff)
 NOTE: Stated for every finite Lambda, any m (ruling R17); M_lambda is the frozen definition nondegMatrix (ruling R16).
 
 ## Append-only structural amendments

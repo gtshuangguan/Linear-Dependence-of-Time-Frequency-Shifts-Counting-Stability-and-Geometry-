@@ -36,7 +36,7 @@ theorem effExceptionalSet_gaussWin_cover_volume {m : ℕ} (hm : 2 ≤ m) :
         volume (effExceptionalSet (gaussWin d) V ε) ≤
           ENNReal.ofReal (C * ε ^ (2 * d / (m : ℝ))) :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact HRT.Provider.effExceptionalSet_gaussWin_cover_volume hm
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

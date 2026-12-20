@@ -34,7 +34,7 @@ theorem exists_gramEig_gaussWin_le {N k : ℕ} (hk : 2 ≤ k) (hkN : k ≤ N) :
         gramEig (fun i => tfShift (Z i) (gaussWin d)) ⟨k - 1, by omega⟩ ≤
           C * δ ^ (2 * k - 2) :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact HRT.Provider.exists_gramEig_gaussWin_le hk hkN
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

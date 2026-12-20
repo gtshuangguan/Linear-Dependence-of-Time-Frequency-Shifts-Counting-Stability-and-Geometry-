@@ -34,7 +34,7 @@ theorem exceptionalSet_gaborSpan_gaussWin (hd : 1 ≤ d) (Λ : Finset (Phase d))
       ∀ w ∈ Λ, DifferentiableAt ℝ (fun z : Phase d => tfShift (w + z) (gaussWin d)) 0 ∧
         (nondegMatrix (gaussWin d) (gaborSpan (gaussWin d) Λ) w).PosDef :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact HRT.Provider.exceptionalSet_gaborSpan_gaussWin hd Λ
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

@@ -36,7 +36,7 @@ theorem inv_le_gramEig_gaussWin (hd : 1 ≤ d) {N : ℕ} {δ : ℝ} (hδ : 0 < �
       (δ ≤ 1 → ((k.val + 1) * thetaGauss k 1)⁻¹ * δ ^ (2 * k.val) ≤
         gramEig (fun i => tfShift (Z i) (gaussWin d)) k) :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact HRT.Provider.inv_le_gramEig_gaussWin hd hδ Z hZ k
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 
