@@ -45,6 +45,10 @@ public import HRTLean.Infra.CountingFn
 public import HRTLean.Infra.ExpPoly
 public import HRTLean.Infra.ExpSum
 public import HRTLean.Infra.Gabor
+public import HRTLean.Infra.GaussGram
+public import HRTLean.Infra.GaussProp55
+public import HRTLean.Infra.GaussSharp
+public import HRTLean.Infra.GaussUpper
 public import HRTLean.Infra.GramBeta
 public import HRTLean.Infra.Moyal
 public import HRTLean.Infra.Packing
