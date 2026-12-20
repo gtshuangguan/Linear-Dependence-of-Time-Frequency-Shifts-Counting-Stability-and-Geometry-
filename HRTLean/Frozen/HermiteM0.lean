@@ -33,7 +33,7 @@ theorem nondegMatrix_hermiteSpan_eq_zero {m : ℕ} (hm : 2 ≤ m) :
       DifferentiableAt ℝ (fun z : Phase 1 => tfShift (0 + z) (gaussWin 1)) 0 ∧
       nondegMatrix (gaussWin 1) (hermiteSpan m) 0 = 0 :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact HRT.Provider.nondegMatrix_hermiteSpan_eq_zero hm
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

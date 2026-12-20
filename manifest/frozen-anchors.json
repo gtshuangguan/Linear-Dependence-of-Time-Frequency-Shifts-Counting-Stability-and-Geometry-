@@ -2810,7 +2810,7 @@
      "sha256": "a65bf2cc0e8fa78774301b35784662b0566b2497a975a55eb04f3cc0d9f0e35b"
     }
    ],
-   "state": "DRAFT_SORRY",
+   "state": "SEALED",
    "prefix_sha256": "3959694156e7b44a52b08701ec23d087e6e27102242e7dd3b0f0f7b215a5c02f",
    "suffix_sha256": "0c7ddba2a5d4ea659cdf6b9cc0cd6e6d22c4651feb8d5210a05c485699939df9",
    "draft_allowlist": {
@@ -3572,7 +3572,7 @@
      "sha256": "d04a424a4000536229bfd2237aaab2f68602844e33750acad0ad376c74d0518d"
     }
    ],
-   "state": "DRAFT_SORRY",
+   "state": "SEALED",
    "prefix_sha256": "98bba879d6a1199f78c8a26ec63ca22daa4d581ec0d70424ccfc178b7a1416e6",
    "suffix_sha256": "0c7ddba2a5d4ea659cdf6b9cc0cd6e6d22c4651feb8d5210a05c485699939df9",
    "draft_allowlist": {

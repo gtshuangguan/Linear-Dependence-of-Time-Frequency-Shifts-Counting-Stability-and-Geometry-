@@ -32,7 +32,7 @@ theorem memH1_iff_lineDeriv (f : L2 d) :
       ∂_{EuclideanSpace.single j (1 : ℝ)} (MeasureTheory.Lp.toTemperedDistribution f) =
         MeasureTheory.Lp.toTemperedDistribution g :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact HRT.Provider.memH1_iff_lineDeriv f
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

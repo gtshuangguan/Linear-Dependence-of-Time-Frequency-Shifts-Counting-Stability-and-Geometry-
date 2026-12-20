@@ -33,7 +33,9 @@ public import HRTLean.Frozen.Defs.Translation
 public import HRTLean.Frozen.FinrankHermiteSpan
 public import HRTLean.Frozen.GramEigSpec
 public import HRTLean.Frozen.GramEigUnique
+public import HRTLean.Frozen.HermiteM0
 public import HRTLean.Frozen.Lemma22
+public import HRTLean.Frozen.MemH1IffLineDeriv
 public import HRTLean.Frozen.NormGaussWin
 public import HRTLean.Frozen.Prop31
 public import HRTLean.Frozen.Prop39
@@ -62,6 +64,7 @@ public import HRTLean.Infra.GaussUpper
 public import HRTLean.Infra.GramBeta
 public import HRTLean.Infra.Moyal
 public import HRTLean.Infra.Packing
+public import HRTLean.Infra.SobolevFourier
 public import HRTLean.Infra.StftDecay
 public import HRTLean.Infra.TFShift
 public import HRTLean.Provider.Cor36
@@ -72,7 +75,9 @@ public import HRTLean.Provider.DecayRadiusLtTop
 public import HRTLean.Provider.FinrankHermiteSpan
 public import HRTLean.Provider.GramEigSpec
 public import HRTLean.Provider.GramEigUnique
+public import HRTLean.Provider.HermiteM0
 public import HRTLean.Provider.Lemma22
+public import HRTLean.Provider.MemH1IffLineDeriv
 public import HRTLean.Provider.NormGaussWin
 public import HRTLean.Provider.Prop31
 public import HRTLean.Provider.Prop39
