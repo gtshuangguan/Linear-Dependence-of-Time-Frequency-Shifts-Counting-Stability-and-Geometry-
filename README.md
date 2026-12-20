@@ -150,3 +150,12 @@ fields are planning notes; proof status comes from the manifest, the guards and 
 manifest export (`scripts/TrustBase.lean`) and fails on any axiom other than `propext`,
 `Classical.choice`, `Quot.sound`; and with `--replay` runs `lake env leanchecker` on each module
 outside Lean core and Mathlib that supplies a constant (HRTLean, PaperLib, TauCeti).
+
+## Code cleanup (2026-12-20)
+
+After the formalization was complete: a dead code sweep (record:
+`docs/audits/2026-12-20-dead-code-sweep.md`), an elaboration test
+(`ELABORATION_REPORT_2026-12-20-before.md`), a performance-only cleanup pass of seven measured
+changes, and a second elaboration test with the before/after comparison
+(`ELABORATION_REPORT_2026-12-20-after.md`). No frozen file or manifest entry changed; the ABI
+matches 60/60.
