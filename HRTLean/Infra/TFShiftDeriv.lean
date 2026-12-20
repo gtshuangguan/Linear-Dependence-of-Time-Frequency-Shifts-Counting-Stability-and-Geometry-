@@ -34,6 +34,15 @@ namespace HRT.Shape
 
 variable {d : ℕ}
 
+/-! Instance caches (elaboration only): without them each `ContinuousSMul ℝ (Rd d)` search in
+this file takes about 0.9 s and each `ContinuousSMul _ (L2 d)` search about 0.4 s. -/
+
+instance continuousSMul_real_rd : ContinuousSMul ℝ (Rd d) := inferInstance
+
+instance continuousSMul_real_l2 : ContinuousSMul ℝ (L2 d) := inferInstance
+
+instance continuousSMul_complex_l2 : ContinuousSMul ℂ (L2 d) := inferInstance
+
 /-- The remainder multiplier `e^{2πi⟨b,t⟩} - 1 - 2πi⟨b,t⟩`. -/
 def remM (b t : Rd d) : ℂ :=
   character b t - 1 - 2 * π * Complex.I * ((inner ℝ b t : ℝ) : ℂ)
