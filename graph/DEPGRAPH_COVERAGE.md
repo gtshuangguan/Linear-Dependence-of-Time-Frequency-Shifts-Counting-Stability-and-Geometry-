@@ -32,8 +32,8 @@ REVIEWER: -
 ITEM: sec1#hausdorff-dist
 KIND: definition
 SOURCE: source/arxiv_version.tex#sec1-H1@L204-L204
-DISPOSITION: NODE thm:global, prop:gauss-hausdorff, prop:gauss-hausdorff#sharp, sec5.2#gauss-shift-order
-REASON: d_H (L204, recalled at L1198), read as Metric.hausdorffEDist (R20, D-18)
+DISPOSITION: NODE thm:global, prop:gauss-hausdorff, prop:gauss-hausdorff#sharp, sec5.2#gauss-shift-order, prop:ellipsoid, sec5#Eeps-limit
+REASON: d_H (L204, recalled at L1198; "in Hausdorff distance" in Prop 5.3, L1361), read as Metric.hausdorffEDist (R20, D-18)
 COVERAGE_STATUS: PROPOSED
 EXTRACTOR: global-review-2
 REVIEWER: -
@@ -50,19 +50,37 @@ REVIEWER: -
 ITEM: sec1#thmD-gauss-order
 KIND: claim
 SOURCE: source/arxiv_version.tex#sec:1.2@L234-L234
-DISPOSITION: NODE sec5.2#gauss-shift-order
-REASON: "the Hausdorff distance ... is of order eps, and the volume ... of order eps^{2d}" for Gaussian-shift spans; source of the frozen lower bound c eps (R27, D-24)
+DISPOSITION: NODE prop:gauss-nondeg, sec5.2#gauss-shift-order
+REASON: first sentence restates Proposition 5.5 (nondegeneracy for spans of distinct Gaussian shifts); then "the Hausdorff distance ... is of order eps, and the volume ... of order eps^{2d}" for such spans, source of the frozen lower bound c eps (R27, D-24)
 COVERAGE_STATUS: PROPOSED
 EXTRACTOR: global-review-2
 REVIEWER: -
 
 ITEM: sec1.3#notation
 KIND: definition
-SOURCE: source/arxiv_version.tex#notation@L249-L310
-DISPOSITION: NODE eq:modulus, eq:fwp, thm:gram-projections#hs
-REASON: operator, HS and trace notation (L249), STFT V_g f (L284), Fourier-Wigner S X (L307-L310)
+SOURCE: source/arxiv_version.tex#notation@L249-L249
+DISPOSITION: NODE eq:fwp, thm:gram-projections#hs, cor:quant#hs
+REASON: operator, HS and trace notation (L249)
 COVERAGE_STATUS: PROPOSED
 EXTRACTOR: global-review-1
+REVIEWER: -
+
+ITEM: sec2.1#stft
+KIND: definition
+SOURCE: source/arxiv_version.tex#sec2.1-stft@L284-L284
+DISPOSITION: NODE eq:modulus, lem:chi.1, lem:chi.2, lem:chi.3, lem:chi.4, ext:stft-c0
+REASON: definition of the STFT V_g f(w) = <f, pi(w)g>
+COVERAGE_STATUS: PROPOSED
+EXTRACTOR: confirm-review-3
+REVIEWER: -
+
+ITEM: sec2.4#fw-def
+KIND: definition
+SOURCE: source/arxiv_version.tex#sec2.4-fw@L307-L310
+DISPOSITION: NODE eq:fwp, thm:gram-projections#hs
+REASON: definition of the Fourier-Wigner transform S X(w) = tr(X pi(w))
+COVERAGE_STATUS: PROPOSED
+EXTRACTOR: confirm-review-3
 REVIEWER: -
 
 ITEM: sec1#proof-idea
@@ -95,8 +113,8 @@ REVIEWER: -
 ITEM: sec3#hs-gram
 KIND: claim
 SOURCE: source/arxiv_version.tex#sec3-hs-gram@L389-L393
-DISPOSITION: NODE thm:gram-projections, cor:quant#hs
-REASON: A is the HS Gram matrix of the P_{z_j}; entry identity used by cor:quant#hs
+DISPOSITION: NODE thm:gram-projections#hs, cor:quant#hs
+REASON: A is the HS Gram matrix of the P_{z_j} (L389-L393); read at L415 by the source route thm:gram-projections#hs and by cor:quant#hs
 COVERAGE_STATUS: PROPOSED
 EXTRACTOR: global-review-1
 REVIEWER: -
@@ -166,7 +184,7 @@ REVIEWER: -
 
 ITEM: lem:chi
 KIND: lemma
-SOURCE: source/arxiv_version.tex#lem:chi@L294-L302
+SOURCE: source/arxiv_version.tex#lem:chi@L292-L303
 DISPOSITION: NODE lem:chi.1, lem:chi.2, lem:chi.3, lem:chi.4, lem:chi.4#cited, lem:chi.4#pr5
 REASON: Lemma 2.1 split into its four items; items 1, 3, 4 are cited from [Gr01], item 2 has a one-line proof
 COVERAGE_STATUS: PROPOSED
@@ -706,7 +724,7 @@ REVIEWER: -
 
 ITEM: eq:modulus
 KIND: display
-SOURCE: source/arxiv_version.tex#eq:modulus@L289-L289
+SOURCE: source/arxiv_version.tex#eq:modulus@L288-L291
 DISPOSITION: NODE eq:modulus
 REASON: covariance of |V_f f| used by Corollaries 3.6, 3.8 and Proposition 4.1
 COVERAGE_STATUS: PROPOSED
@@ -969,7 +987,7 @@ ITEM: cite:HRT96
 KIND: citation
 SOURCE: external:HRT96#cited
 DISPOSITION: NODE ext:hrt96
-REASON: linear independence of Gaussian Gabor systems, used by Proposition 5.5 (fact at L876); the uses at L93, L99, L101 (introduction) and L713, L715 (other [HRT96] results in the unused growth discussion) are used by no in-scope proof
+REASON: linear independence of Gaussian Gabor systems, used by Proposition 5.5 (fact at L876, used without citation at L1397); the uses at L91, L93, L99, L101 (introduction) and L713, L715 (other [HRT96] results in the unused growth discussion) are used by no in-scope proof
 COVERAGE_STATUS: PROPOSED
 EXTRACTOR: orchestrator-session-01R5qLAp
 REVIEWER: -
@@ -1464,9 +1482,18 @@ ITEM: heading#local-geometry-of-effective-exceptional-sets
 KIND: heading
 SOURCE: source/arxiv_version.tex#heading-local-geometry-of-effective-exceptional-sets@L1176-L1176
 DISPOSITION: EXCLUDED
-REASON: section heading; its theorem-like units are inventoried separately and the standing facts L1184-L1198 are item sec5#Eeps-limit
+REASON: section heading; L1177 is an overview paragraph used by no proof; L1179-L1183 is item sec5#standing and the standing facts L1184-L1198 are item sec5#Eeps-limit
 COVERAGE_STATUS: PROPOSED
 EXTRACTOR: orchestrator-session-01R5qLAp
+REVIEWER: -
+
+ITEM: sec5#standing
+KIND: definition
+SOURCE: source/arxiv_version.tex#sec:locgeo@L1179-L1183
+DISPOSITION: NODE thm:global, prop:gauss-hausdorff, prop:ellipsoid, cor:total-volume, eq:first-order, sec5#Eeps-limit
+REASON: Section 5 standing hypotheses d >= 1, norm(f) = 1, m >= 2, dim V = m and the definitions of E and E_eps, carried by each Section 5 statement (D-26; not norm(f) = 1 in Prop 5.2); E finite by Corollary 3.7 (L1183) is the thm:count edge of cor:total-volume at L1387
+COVERAGE_STATUS: PROPOSED
+EXTRACTOR: confirm-review-3
 REVIEWER: -
 
 ITEM: heading#hausdorff-convergence

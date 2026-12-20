@@ -5,7 +5,7 @@ ROOTS: prop:indep, thm:count, cor:ae, cor:rank, prop:superadd, lem:kyfan, thm:gr
 CORPUS: source/arxiv_version.tex sha256:365cb4a30e5d1f7148eb60503bce438b2a5b906d9ad3297bbef05c856be2dc18
 CONVENTIONS: inner product linear in the first slot (source L249; Lean `inner` is conjugate-linear in the first slot); Euclidean norm on R^{2d} (R1); d >= 1 (R2); # = encard (R3); dim = finrank (R4); N_{d,f} in ENat (R6); Gram eigenvalues 0-indexed, nonincreasing (R7); R_f in ENNReal, sigma_f in EReal (R8); closed balls, delta-separated means dist >= delta (R9); explicit beta (R10)
 STANDING_ASSUMPTIONS: -
-EXTERNAL_POLICY: cited results are EXTERNAL nodes; each must be proved in Lean (no axioms) before any dependent node is credited; uncited standard facts that carry an obligation of their own (strong continuity, eigenvalue continuity, Poincare separation, the Hermite basis, Riemann-Lebesgue) are external nodes too, while textbook facts used in one line (identity theorem, Tonelli, Vandermonde, Hoelder, continuity of the determinant, density of finite-rank operators) are not separate nodes
+EXTERNAL_POLICY: cited results are EXTERNAL nodes; each must be proved in Lean (no axioms) before any dependent node is credited; uncited standard facts that carry an obligation of their own (strong continuity, eigenvalue continuity, Poincare separation, the Hermite basis, Riemann-Lebesgue) are external nodes too, while textbook facts used in one line (identity theorem, Tonelli, Vandermonde, Hoelder, continuity of the determinant, density of finite-rank operators) are not separate nodes; uncited standard facts asserted without argument inside one step (entire extension L1232, H^1 differentiability L1318, change of variables L1373) are not nodes and are marked SOURCE_GAP on that step; a cited result whose proof is printed in the source is a claim carrying that proof (lem:chi.2), the one exception being ext:reciprocal-exppoly, whose printed argument (L581) depends on prop:indep#expsum, recorded on its consumers
 FROZEN_ANCHORS: prop:indep, thm:count, cor:ae, cor:rank, prop:superadd, lem:kyfan, thm:gram-projections, prop:localization, prop:hrt-equiv, thm:hrt-volume, prop:counting-covering, cor:quant.dist-sum, cor:quant.in-particular, cor:measure, sec2.3#gram-eig, sec4#Rf, prop:gauss-eig.lower, prop:gauss-eig.order, cor:gauss-measure.bound, cor:gauss-measure.sharp, prop:gauss-nondeg, sec4.1#gauss-norm, thm:global, thm:global#loj, prop:gauss-hausdorff, prop:gauss-hausdorff#loj, prop:gauss-hausdorff#sharp, prop:ellipsoid, cor:total-volume, sec5.2#gauss-shift-order, sec5.2#hermite-M0, sec1#H1-weak, sec5.2#Vm-dim, sec1#tfshift, sec2.3#gram-eig-unique
 FROZEN_MANIFEST: manifest/frozen-anchors.json | sha256:48bdbefe17d3e93807c57fd3a85ad9a8ee2d211ebed2d8dcb7ac9ba60d52735f
 WRITER: orchestrator-session-01R5qLAp
@@ -863,7 +863,7 @@ REVIEWER: -
 LEAN_STATUS: REPLACED_BY_ROUTE
 LEAN_REF: -
 LEAN_NOTE: no Lean declaration; feeds only the source route thm:gram-projections#hs, which the Lean proof replaces (thm:gram-projections#moyal, PR-14)
-NOTE: In the source only finite-rank X = sum_j c_j P_{z_j} is consumed (by the source route thm:gram-projections#hs). The Lean proof takes route thm:gram-projections#moyal (PR-14), so this identity is not formalized. SOURCE_GAP: S X = tr(X pi(.)) and its HS extension (L315-L319) are unargued.
+NOTE: In the source only finite-rank X = sum_j c_j P_{z_j} is consumed (by the source route thm:gram-projections#hs). The Lean proof takes route thm:gram-projections#moyal (PR-14), so this identity is not formalized. SOURCE_GAP: L319 asserts without argument that the extended S X equals tr(X pi(w)) for trace-class X; the HS extension itself is the one-line density argument at L315.
 
 NODE: lem:chi.3
 KIND: external
@@ -1781,7 +1781,7 @@ PROOF_SOURCE: source/arxiv_version.tex#thm:hrt-volume-proof@L1039-L1041
 CONTRACT_ID: paper.thm:hrt-volume
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: norm(f) = 1 (L812); m >= 1; c, q > 0; (eq:sigma-rate) for 0 < delta <= 1
-SOURCE_QUANTIFIERS: m, c; exists eps_0; d, q; exists C; f, V with dim V <= m; 0 < eps <= eps_0
+SOURCE_QUANTIFIERS: for all m, c; exists eps_0 > 0; for all d, q; exists C > 0; for all f, V with dim V <= m; for all 0 < eps <= eps_0
 SOURCE_CONCLUSION: E_eps(f,V) in <= m balls of radius (eps/eps_0)^{1/q}; abs(E_eps) <= C eps^{2d/q}
 CONSTANT_SCOPE: eps_0 depends on m and c only; C depends on d, m, c and q only
 FROZEN_FILE: HRTLean/Frozen/Thm47.lean
@@ -2011,7 +2011,7 @@ PROOF_SOURCE: source/arxiv_version.tex#cor:measure-proof@L1141-L1164
 CONTRACT_ID: paper.cor:measure
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: norm(f) = 1; 0 < kappa < 1, r > 0 with (eq:radius); m >= 2; dim V <= m
-SOURCE_QUANTIFIERS: d, m, r, kappa; exists eps_0, C; then f, V; for all 0 < eps <= eps_0
+SOURCE_QUANTIFIERS: for all d, m, r, kappa; exists eps_0 > 0, C > 0; for all f, V; for all 0 < eps <= eps_0
 SOURCE_CONCLUSION: covering by <= m^2 balls of radius (eps/eps_0)^{1/m^2}; |E_eps(f,V)| <= C eps^{2d/m^2}
 CONSTANT_SCOPE: eps_0 and C depend on d, m, r and kappa only (not on f or V)
 FROZEN_FILE: HRTLean/Frozen/Thm410.lean
@@ -2425,7 +2425,7 @@ PROOF_SOURCE: source/arxiv_version.tex#prop:gauss-eig-proof@L928-L938
 CONTRACT_ID: paper.prop:gauss-eig.order
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: 2 <= k <= N
-SOURCE_QUANTIFIERS: for all N, k; exists C(N,k); for all d, 0 < delta <= 1; exists Z
+SOURCE_QUANTIFIERS: for all N, k; exists C(N,k) > 0; for all d, 0 < delta <= 1; exists Z
 SOURCE_CONCLUSION: some delta-separated Z of N points has lambda_k(G_{g_d}(Z)) <= C delta^{2k-2}
 CONSTANT_SCOPE: C depends on N and k only
 FROZEN_FILE: HRTLean/Frozen/Prop42Order.lean
@@ -2453,7 +2453,7 @@ PROOF_SOURCE: source/arxiv_version.tex#cor:gauss-measure-proof@L952-L958
 CONTRACT_ID: paper.cor:gauss-measure.bound
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: m >= 2; dim V <= m
-SOURCE_QUANTIFIERS: for all m; exists eps_0(m) > 0; for all d >= 1; exists C(d,m) > 0; for all V, eps
+SOURCE_QUANTIFIERS: for all m; exists eps_0(m) > 0; for all d >= 1; exists C(d,m) > 0; for all V; for all 0 < eps <= eps_0
 SOURCE_CONCLUSION: covering by <= m balls of radius (eps/eps_0)^{1/m}; |E_eps(g_d,V)| <= C eps^{2d/m}
 CONSTANT_SCOPE: eps_0 depends on m only; C depends on d and m
 FROZEN_FILE: HRTLean/Frozen/Thm43.lean
@@ -2542,7 +2542,7 @@ PROOF_SOURCE: external:HRTLean-DEVIATIONS#PR-17
 CONTRACT_ID: src.cor:gauss-measure.sharp#taylor
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: d = 1; m >= 2; V_m = span{t^l g_1 : l < m}
-SOURCE_QUANTIFIERS: for all m; exists c, eps_1 > 0; for all 0 < eps <= eps_1
+SOURCE_QUANTIFIERS: for all m; exists c > 0, eps_1 > 0; for all 0 < eps <= eps_1
 SOURCE_CONCLUSION: abs(E_eps(g_1,V_m)) >= c eps^{2/m} (from dist^2 <= K (2 pi abs(z))^{2m}, abs(z) <= 1)
 CONSTANT_SCOPE: none
 FROZEN_FILE: -
@@ -2568,7 +2568,7 @@ PROOF_SOURCE: source/arxiv_version.tex#rem:sharp@L960-L968
 CONTRACT_ID: paper.cor:gauss-measure.sharp
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: d = 1; m >= 2
-SOURCE_QUANTIFIERS: for all m; exists V, c, eps_1; for all 0 < eps <= eps_1
+SOURCE_QUANTIFIERS: for all m; exists V, c > 0, eps_1 > 0; for all 0 < eps <= eps_1
 SOURCE_CONCLUSION: dim V = m and |E_eps(g_1,V)| >= c eps^{2/m}
 CONSTANT_SCOPE: none
 FROZEN_FILE: HRTLean/Frozen/Thm43Sharp.lean
@@ -2741,15 +2741,16 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: ext:hrt96, eq:first-order, ext:exppoly-indep, sec2.1#weyl, sec5.2#M-ident, sec5.2#gauss-H1
+DEPS: ext:hrt96, eq:first-order, ext:exppoly-indep, sec2.1#weyl, sec5.2#M-ident, sec5.2#gauss-H1, sec4.1#gauss-norm
 ROUTES: -
 ROUTE_FOR: prop:gauss-nondeg
-EDGE: ext:hrt96 | source/arxiv_version.tex#prop:gauss-nondeg-proof@L1397-L1397 | E(g_d,V) = Lambda by linear independence
 EDGE: eq:first-order | source/arxiv_version.tex#prop:gauss-nondeg-proof@L1397-L1397 | <M z, z>^{1/2} = lim t^{-1} dist(pi(lambda_i + t z)g_d, V)
 EDGE: ext:exppoly-indep | source/arxiv_version.tex#prop:gauss-nondeg-proof@L1398-L1401 | 2 pi (a+ib).x = sum c_j e^{...} forces z = 0
 EDGE: sec2.1#weyl | source/arxiv_version.tex#prop:gauss-nondeg-proof@L1397-L1397 | dist(pi(lambda_i+z)g_d,V) = dist(pi(z)g_d, rho(lambda_i)^*V), shifts at lambda_j - lambda_i
 EDGE: sec5.2#M-ident | source/arxiv_version.tex#prop:gauss-nondeg-proof@L1397-L1401 | <M_0 z,z> = norm((I-P_V) L_z g_d)^2; differentiability; M = frozen nondegMatrix
-EDGE: sec5.2#gauss-H1 | source/arxiv_version.tex#prop:gauss-nondeg-proof@L1397-L1397 | g_d meets (eq:first-order)'s hypotheses
+EDGE: sec4.1#gauss-norm | source/arxiv_version.tex#prop:gauss-nondeg-proof@L1397-L1397 | norm(g_d) = 1, the premise norm(f) = 1 under which (eq:first-order) is applied to g_d
+EDGE: sec5.2#gauss-H1 | source/arxiv_version.tex#prop:gauss-nondeg-proof@L1397-L1397 | g_d in H^1 and abs(x) g_d in L^2, the regularity premises of (eq:first-order)
+EDGE: ext:hrt96 | source/arxiv_version.tex#prop:gauss-nondeg-proof@L1397-L1397 | E(g_d,V) = Lambda and dim V = #Lambda by linear independence
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: orchestrator-session-01R5qLAp
 REVIEWER: -
@@ -2918,7 +2919,7 @@ REVIEWER: -
 LEAN_STATUS: PROVED
 LEAN_REF: HRT.finrank_hermiteSpan
 LEAN_NOTE: sealed at the Phase 4 freeze (6657a91)
-NOTE: Companion of the frozen definition hermiteSpan (ruling R28, D-25). SOURCE_GAP: dim V_m = m is never stated: L961 defines V_m and the dimension is implicit (L949, L1301); for the printed V_m it follows from orthonormality of the h_k, for hermiteSpan from independence of the x^k g_1 (PR-17).
+NOTE: Companion of the frozen definition hermiteSpan (ruling R28, D-25). SOURCE_GAP: dim V_m = m is never stated. L961 defines V_m; Theorem 4.3 (L945) admits dim V <= m, so the sharpness at L949 needs only that, while Prop 5.2 (standing dim V = m, L1179) and the frozen D-14 witness need = m (L1301, L1404); for the printed V_m it follows from orthonormality of the h_k, for hermiteSpan from independence of the x^k g_1 (PR-17).
 
 NODE: sec5.2#gauss-H1
 KIND: step
@@ -3179,7 +3180,7 @@ STATEMENT_SOURCE: source/arxiv_version.tex#thm:global@L1200-L1205
 PROOF_SOURCE: external:HRTLean-DEVIATIONS#PR-23
 CONTRACT_ID: src.thm:global#pr23
 CONTRACT_VERSION: 1
-SOURCE_HYPOTHESES: d >= 1; m >= 2; 0 < r; 0 < kappa < 1; ||f|| = 1; kappa <= abs(V_f f) on B_r; dim V = m; E nonempty
+SOURCE_HYPOTHESES: d >= 1; m >= 2; 0 < r; 0 < kappa < 1; norm(f) = 1; kappa <= abs(V_f f) on the Euclidean closed ball B(0,r); dim V = m; E nonempty
 SOURCE_QUANTIFIERS: for all d, m, r, kappa; exists C(d,m,r,kappa) > 0; for all f, V; exists eps_0(f,V) > 0; for all 0 < eps < eps_0
 SOURCE_CONCLUSION: d_H(E(f,V), E_eps(f,V)) <= C eps^{1/m^2}
 CONSTANT_SCOPE: C depends on d, m, r, kappa; eps_0 on f and V
@@ -3242,7 +3243,7 @@ STATEMENT_SOURCE: source/arxiv_version.tex#thm:global@L1200-L1205
 PROOF_SOURCE: source/arxiv_version.tex#thm:global-proof@L1207-L1292
 CONTRACT_ID: paper.thm:global.of-lojasiewicz
 CONTRACT_VERSION: 1
-SOURCE_HYPOTHESES: LojasiewiczGradientInequality; d >= 1; m >= 2; 0 < r; 0 < kappa < 1; ||f|| = 1; kappa <= abs(V_f f) on B_r; dim V = m; E nonempty
+SOURCE_HYPOTHESES: LojasiewiczGradientInequality; d >= 1; m >= 2; 0 < r; 0 < kappa < 1; norm(f) = 1; kappa <= abs(V_f f) on the Euclidean closed ball B(0,r); dim V = m; E nonempty
 SOURCE_QUANTIFIERS: for all d, m, r, kappa; exists C(d,m,r,kappa) > 0; for all f, V; exists eps_0(f,V) > 0; for all 0 < eps < eps_0
 SOURCE_CONCLUSION: d_H(E(f,V), E_eps(f,V)) <= C eps^{1/m^2}
 CONSTANT_SCOPE: C depends on d, m, r, kappa; eps_0 on f and V
@@ -3362,7 +3363,7 @@ CONTRACT_ID: src.prop:gauss-hausdorff#analytic
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: hL; d >= 1; m >= 2; dim V = m; E(g_d,V) nonempty
 SOURCE_QUANTIFIERS: for all d, m; exists C(d,m) > 0; for all V; exists eps_0(V) > 0; for all 0 < eps < eps_0
-SOURCE_CONCLUSION: d_H <= C eps^{1/m}, C = 2 m eps_0^{-1/m}
+SOURCE_CONCLUSION: d_H <= C eps^{1/m}, C = 2 m eps_0(m)^{-1/m} with eps_0(m) the constant of Theorem 4.3 (cor:gauss-measure.bound), not the eps_0(V) bound above
 CONSTANT_SCOPE: C depends on d and m; eps_0 on V
 FROZEN_FILE: -
 FROZEN_DECL: -
@@ -3419,8 +3420,8 @@ PROOF_SOURCE: source/arxiv_version.tex#prop:gauss-hausdorff-proof@L1305-L1305
 CONTRACT_ID: src.prop:gauss-hausdorff#sharp-source
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: d >= 1; m >= 2; V_m = span{h_{(k,0,...,0)} : k < m}
-SOURCE_QUANTIFIERS: for all d, m
-SOURCE_CONCLUSION: dim V_m = m; E(g_d,V_m) = {0}; E_eps(g_d,V_m) has points at distance ~ pi^{-1/2} (m!)^{1/2m} eps^{1/m} from 0
+SOURCE_QUANTIFIERS: for all d, m; exists c > 0, eps_1 > 0; for all 0 < eps < eps_1
+SOURCE_CONCLUSION: dim V_m = m; E(g_d,V_m) = {0}; E_eps(g_d,V_m) has points at distance ~ pi^{-1/2} (m!)^{1/2m} eps^{1/m} from 0; hence d_H(E,E_eps) >= c eps^{1/m}
 CONSTANT_SCOPE: none
 FROZEN_FILE: -
 FROZEN_DECL: -
@@ -3477,7 +3478,7 @@ PROOF_SOURCE: external:HRTLean-DEVIATIONS#PR-22
 CONTRACT_ID: src.prop:gauss-hausdorff#sharp-witness
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: d >= 1; m >= 2; V_m = span{x_1^k g_d : k < m}
-SOURCE_QUANTIFIERS: for all d, m
+SOURCE_QUANTIFIERS: for all d, m; exists c > 0, eps_1 > 0, K > 0; for all 0 < eps < eps_1
 SOURCE_CONCLUSION: dim V_m = m; 0 in E(g_d,V_m); d_H(E,E_eps) >= c eps^{1/m} for 0 < eps < eps_1, from dist(pi(t e_1,0)g_d, V_m) <= K abs(t)^m for abs(t) <= 1
 CONSTANT_SCOPE: none
 FROZEN_FILE: -
@@ -3735,7 +3736,7 @@ Regenerated by `proof_depgraph.py`; do not hand-edit.
 * Total nodes: **132**
 * Frozen anchors: **35**
 * Versioned statement contracts: **132**
-* Total edges: **276**
+* Total edges: **277**
 * Root-closure nodes: **132**
 * Dependency leaves in root closure: **41**
 * Assumption boundary leaves: **0**
@@ -3743,7 +3744,7 @@ Regenerated by `proof_depgraph.py`; do not hand-edit.
 * Alternative routes: **36**
 * Topology review queue: **132**
 * Explicit source gaps: **18**
-* Coverage items: **169**; excluded: **74**
+* Coverage items: **172**; excluded: **74**
 
 ### Roots
 
