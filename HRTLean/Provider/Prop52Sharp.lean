@@ -261,7 +261,7 @@ theorem infDist_tfShift_axisPt_le (i : Fin d) (m : ℕ) {s : ℝ} (hs : |s| ≤ 
           Real.sqrt_sq (by positivity)]
         ring
 
-/-- Sharpness of the exponent `1/m` (scratch form of the frozen statement). -/
+/-- Sharpness of the exponent `1/m`: the statement of the frozen anchor, proved here. -/
 theorem sharp (hd : 1 ≤ d) {m : ℕ} (hm : 2 ≤ m) :
     ∃ V : Submodule ℂ (L2 d), FiniteDimensional ℂ V ∧ Module.finrank ℂ V = m ∧
       (exceptionalSet (gaussWin d) V).Nonempty ∧ ∃ c > 0, ∃ ε₁ > 0, ∀ ε : ℝ, 0 < ε → ε < ε₁ →

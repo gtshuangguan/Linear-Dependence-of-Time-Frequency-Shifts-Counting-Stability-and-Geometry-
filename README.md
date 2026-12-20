@@ -7,7 +7,7 @@ Scott Armstrong's LeanAutoformalizationSkills (`lean-orchestrator`, `lean-statem
 - Pinned source: `source/arxiv_version.tex` (hash in `source/SHA256SUMS`).
 - Toolchain: Lean 4.37.1, Mathlib v4.37.1. Every Lean file is a module.
 
-## Status (2026-12-19)
+## Status (2026-12-20)
 
 ### Phase 1 (counting): closed
 
@@ -73,29 +73,36 @@ Phase 3 is closed: every Phase 3 anchor is sealed, both independent seal audits 
 `docs/audits/2026-12-19-prop55-phase3-closure-audit.md`, which also covers `norm_gaussWin` and
 the whole-phase closure check), and their findings are resolved.
 
-### Phase 4 (§5, Theorem D): frozen 2026-12-19
+### Phase 4 (§5, Theorem D): frozen and proved 2026-12-19/20
 
 | Paper | Lean export | State |
 |---|---|---|
 | H¹, K_M, V_m (definitions) | `HRT.memH1`, `HRT.ellipsoid`, `HRT.hermiteSpan` | FROZEN |
 | Łojasiewicz gradient inequality (external input, l.1234) | `HRT.LojasiewiczGradientInequality` | FROZEN proposition, not proved here (R24) |
-| H¹ by weak derivatives (companion) | `HRT.memH1_iff_lineDeriv` | FROZEN, DRAFT_SORRY |
+| H¹ by weak derivatives (companion) | `HRT.memH1_iff_lineDeriv` | PROVED (sealed, independent seal audit PASS) |
 | dim V_m = m (companion) | `HRT.finrank_hermiteSpan` | PROVED (sealed at freeze) |
 | Thm 5.1 (Theorem D (1), general window) | `HRT.hausdorffEDist_effExceptionalSet_le` | FROZEN, OPEN (needs Łojasiewicz) |
-| Thm 5.1 assuming Łojasiewicz | `HRT.hausdorffEDist_effExceptionalSet_le_of_lojasiewicz` | FROZEN, DRAFT_SORRY |
+| Thm 5.1 assuming Łojasiewicz | `HRT.hausdorffEDist_effExceptionalSet_le_of_lojasiewicz` | PROVED relative to Łojasiewicz (hypothesis `hL`, R24; sealed, independent seal audit PASS) |
 | Prop 5.2, rate ε^{1/m} | `HRT.hausdorffEDist_effExceptionalSet_gaussWin_le` | FROZEN, OPEN (needs Łojasiewicz) |
-| Prop 5.2, rate assuming Łojasiewicz | `HRT.hausdorffEDist_effExceptionalSet_gaussWin_le_of_lojasiewicz` | FROZEN, DRAFT_SORRY |
-| Prop 5.2, 1/m is sharp | `HRT.exists_le_hausdorffEDist_effExceptionalSet_gaussWin` | FROZEN, DRAFT_SORRY |
-| Prop 5.3 (Theorem D (2)) | `HRT.tendsto_hausdorffEDist_ellipsoid` | FROZEN, DRAFT_SORRY |
-| Cor 5.4 (Theorem D (3)) | `HRT.volume_effExceptionalSet_isEquivalent` | FROZEN, DRAFT_SORRY |
-| Gaussian-shift spans: d_H of order ε, volume asymptotics | `HRT.hausdorffEDist_volume_effExceptionalSet_gaborSpan_gaussWin` | FROZEN, DRAFT_SORRY |
-| M_0 = 0 for V_m | `HRT.nondegMatrix_hermiteSpan_eq_zero` | FROZEN, DRAFT_SORRY |
+| Prop 5.2, rate assuming Łojasiewicz | `HRT.hausdorffEDist_effExceptionalSet_gaussWin_le_of_lojasiewicz` | PROVED relative to Łojasiewicz (hypothesis `hL`, R24; sealed, independent seal audit PASS) |
+| Prop 5.2, 1/m is sharp | `HRT.exists_le_hausdorffEDist_effExceptionalSet_gaussWin` | PROVED (sealed, independent seal audit PASS) |
+| Prop 5.3 (Theorem D (2)) | `HRT.tendsto_hausdorffEDist_ellipsoid` | PROVED (sealed, independent seal audit PASS) |
+| Cor 5.4 (Theorem D (3)) | `HRT.volume_effExceptionalSet_isEquivalent` | PROVED (sealed, independent seal audit PASS) |
+| Gaussian-shift spans: d_H of order ε, volume asymptotics | `HRT.hausdorffEDist_volume_effExceptionalSet_gaborSpan_gaussWin` | PROVED (sealed, independent seal audit PASS) |
+| M_0 = 0 for V_m | `HRT.nondegMatrix_hermiteSpan_eq_zero` | PROVED (sealed, independent seal audit PASS) |
 
 Rulings R19–R29: `docs/approvals/2026-12-19-phase4.md`, `docs/DEVIATIONS.md` (D-17 to D-26,
 S-4). The author chose to prove all of Theorem D except the Łojasiewicz step: Theorem 5.1 and
 the rate in Proposition 5.2 stay open as printed, and their `_of_lojasiewicz` forms, which take
 `LojasiewiczGradientInequality` as a hypothesis, are the ones Phase 4 proves. The DRAFT_SORRY
 anchors are not imported by `HRTLean.lean`, so the library root has no `sorry`.
+
+Proof routes PR-19 to PR-22 are author-approved (`docs/approvals/2026-12-19-routes.md`, fourth
+approval). Every Phase 4 anchor except the two open ones is sealed, and every sealed export uses
+only `propext`, `Classical.choice` and `Quot.sound`. The independent seal audit
+(`docs/audits/2026-12-20-phase4-seal-audit.md`) passed; its three low findings are resolved.
+The two open statements stay open until the Łojasiewicz inequality is formalized; nothing sealed
+depends on them.
 
 ## Layout
 

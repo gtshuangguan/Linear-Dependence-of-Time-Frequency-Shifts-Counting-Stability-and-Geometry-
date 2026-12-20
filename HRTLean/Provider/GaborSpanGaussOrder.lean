@@ -211,7 +211,7 @@ theorem hausdorffEDist_order_of_differentiableAt (hd : 1 ≤ d) (f : L2 d) (hf :
       rw [mul_comm C ε]
       exact mul_le_mul_of_nonneg_left (by linarith) hε.le
 
-/-- The Gaussian-shift consequence (scratch form of the frozen statement). -/
+/-- The Gaussian-shift consequence: the statement of the frozen anchor, proved here. -/
 theorem gaussShiftOrder (hd : 1 ≤ d) (Λ : Finset (Phase d)) (hΛ : 2 ≤ Λ.card) :
     (∃ c > 0, ∃ C > 0, ∃ ε₀ > 0, ∀ ε : ℝ, 0 < ε → ε < ε₀ →
       ENNReal.ofReal (c * ε) ≤

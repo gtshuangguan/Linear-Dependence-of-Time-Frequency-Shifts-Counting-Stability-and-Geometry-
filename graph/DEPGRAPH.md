@@ -1,12 +1,12 @@
-# Proof dependency database — HRTLean Phases 1–3 (Sections 2–5)
+# Proof dependency database — HRTLean Phases 1–4 (Sections 2–5)
 
 GRAPH_VERSION: 4
-ROOTS: prop:indep, thm:count, cor:ae, cor:rank, prop:superadd, lem:kyfan, thm:gram-projections, prop:localization, prop:hrt-equiv, thm:hrt-volume, prop:counting-covering, cor:quant.dist-sum, cor:quant.in-particular, cor:measure, prop:gauss-eig.lower, prop:gauss-eig.order, cor:gauss-measure.bound, cor:gauss-measure.sharp, prop:gauss-nondeg, sec4.1#gauss-norm
+ROOTS: prop:indep, thm:count, cor:ae, cor:rank, prop:superadd, lem:kyfan, thm:gram-projections, prop:localization, prop:hrt-equiv, thm:hrt-volume, prop:counting-covering, cor:quant.dist-sum, cor:quant.in-particular, cor:measure, prop:gauss-eig.lower, prop:gauss-eig.order, cor:gauss-measure.bound, cor:gauss-measure.sharp, prop:gauss-nondeg, sec4.1#gauss-norm, thm:global, thm:global#loj, prop:gauss-hausdorff, prop:gauss-hausdorff#loj, prop:gauss-hausdorff#sharp, prop:ellipsoid, cor:total-volume, sec5.2#gauss-shift-order, sec5.2#hermite-M0, sec1#H1-weak, sec5.2#Vm-dim
 CORPUS: source/arxiv_version.tex sha256:365cb4a30e5d1f7148eb60503bce438b2a5b906d9ad3297bbef05c856be2dc18
 CONVENTIONS: inner product linear in the first slot (source L249; Lean `inner` is conjugate-linear in the first slot); Euclidean norm on R^{2d} (R1); d >= 1 (R2); # = encard (R3); dim = finrank (R4); N_{d,f} in ENat (R6); Gram eigenvalues 0-indexed, nonincreasing (R7); R_f in ENNReal, sigma_f in EReal (R8); closed balls, delta-separated means dist >= delta (R9); explicit beta (R10)
 STANDING_ASSUMPTIONS: -
 EXTERNAL_POLICY: cited results are EXTERNAL nodes; each must be proved in Lean (no axioms) before any dependent node is credited
-FROZEN_ANCHORS: prop:indep, thm:count, cor:ae, cor:rank, prop:superadd, lem:kyfan, thm:gram-projections, prop:localization, prop:hrt-equiv, thm:hrt-volume, prop:counting-covering, cor:quant.dist-sum, cor:quant.in-particular, cor:measure, sec2.3#gram-eig, sec4#Rf, prop:gauss-eig.lower, prop:gauss-eig.order, cor:gauss-measure.bound, cor:gauss-measure.sharp, prop:gauss-nondeg, sec4.1#gauss-norm
+FROZEN_ANCHORS: prop:indep, thm:count, cor:ae, cor:rank, prop:superadd, lem:kyfan, thm:gram-projections, prop:localization, prop:hrt-equiv, thm:hrt-volume, prop:counting-covering, cor:quant.dist-sum, cor:quant.in-particular, cor:measure, sec2.3#gram-eig, sec4#Rf, prop:gauss-eig.lower, prop:gauss-eig.order, cor:gauss-measure.bound, cor:gauss-measure.sharp, prop:gauss-nondeg, sec4.1#gauss-norm, thm:global, thm:global#loj, prop:gauss-hausdorff, prop:gauss-hausdorff#loj, prop:gauss-hausdorff#sharp, prop:ellipsoid, cor:total-volume, sec5.2#gauss-shift-order, sec5.2#hermite-M0, sec1#H1-weak, sec5.2#Vm-dim
 FROZEN_MANIFEST: manifest/frozen-anchors.json | sha256:c28910adced1719af66e0f66e351d8ac918a31c618842ac3c42b26e9653c5f0d
 WRITER: orchestrator-session-01R5qLAp
 GLOBAL_REVIEWER: -
@@ -1958,9 +1958,9 @@ ROUTE_FOR: -
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: orchestrator-session-01R5qLAp
 REVIEWER: -
-LEAN_STATUS: NOT_STARTED
+LEAN_STATUS: REPLACED_BY_ROUTE
 LEAN_REF: -
-LEAN_NOTE: not used in Lean (route PR-18); Phase 4 (Theorem D(2))
+LEAN_NOTE: not used in Lean: routes PR-18 and PR-19 prove differentiability of z -> pi(z_0+z)f directly; not frozen as a statement (S-4)
 NOTE: -
 
 NODE: ext:exppoly-indep
@@ -2075,6 +2075,506 @@ LEAN_REF: HRT.exceptionalSet_gaborSpan_gaussWin
 LEAN_NOTE: sealed 2026-12-19 (by exact HRT.Provider.exceptionalSet_gaborSpan_gaussWin hd Λ); route PR-18 (prop:gauss-nondeg#coeff)
 NOTE: Stated for every finite Lambda, any m (ruling R17); M_lambda is the frozen definition nondegMatrix (ruling R16).
 
+NODE: ext:lojasiewicz
+KIND: external
+TITLE: Lojasiewicz gradient inequality for real-analytic functions
+STATEMENT_SOURCE: external:Loj63#gradient-inequality
+PROOF_SOURCE: external:Loj63#gradient-inequality
+CONTRACT_ID: src.ext:lojasiewicz
+CONTRACT_VERSION: 1
+SOURCE_HYPOTHESES: phi real analytic near x_0; phi(x_0) = 0
+SOURCE_QUANTIFIERS: for all n, phi, x_0
+SOURCE_CONCLUSION: exists c > 0, theta in (0,1): abs(grad phi(x)) >= c abs(phi(x))^theta near x_0
+CONSTANT_SCOPE: none
+FROZEN_FILE: -
+FROZEN_DECL: -
+FROZEN_ANCHOR_ID: -
+FROZEN_ABI_SHA256: -
+DEPS: -
+ROUTES: -
+ROUTE_FOR: -
+TOPOLOGY_STATUS: PROPOSED
+EXTRACTOR: orchestrator-session-01R5qLAp
+REVIEWER: -
+LEAN_STATUS: EXTERNAL
+LEAN_REF: HRT.LojasiewiczGradientInequality
+LEAN_NOTE: frozen as a proposition (definition anchor LojasiewiczGradientInequality_v1, R24, D-22); not proved in Lean and not an axiom; used only as the hypothesis hL of the #loj anchors
+NOTE: Cited at L1234 as [Loj63, Loj84, Kur98]. By EXTERNAL_POLICY no dependent source node is credited until it is proved in Lean.
+
+NODE: sec1#H1-weak
+KIND: claim
+TITLE: H^1 (Sobolev H^{1,2}) iff every distributional first derivative is an L^2 function
+STATEMENT_SOURCE: source/arxiv_version.tex#sec1-H1@L204-L204
+PROOF_SOURCE: source/arxiv_version.tex#sec1-H1@L204-L204
+CONTRACT_ID: paper.def.H1.weak-derivatives
+CONTRACT_VERSION: 1
+SOURCE_HYPOTHESES: f in L^2(R^d)
+SOURCE_QUANTIFIERS: for all f
+SOURCE_CONCLUSION: memH1 f iff each line derivative of f (tempered distribution) is an L^2 class
+CONSTANT_SCOPE: none
+FROZEN_FILE: HRTLean/Frozen/MemH1IffLineDeriv.lean
+FROZEN_DECL: HRT.memH1_iff_lineDeriv
+FROZEN_ANCHOR_ID: memH1_iff_lineDeriv_v1
+FROZEN_ABI_SHA256: 881b3ba9df619999010f4f574315a0a101cc5f461349309fd725f8352b5b38cd
+DEPS: -
+ROUTES: -
+ROUTE_FOR: -
+TOPOLOGY_STATUS: PROPOSED
+EXTRACTOR: orchestrator-session-01R5qLAp
+REVIEWER: -
+LEAN_STATUS: PROVED
+LEAN_REF: HRT.memH1_iff_lineDeriv
+LEAN_NOTE: sealed a029dc0 (by exact HRT.Provider.memH1_iff_lineDeriv f); Fourier characterization in Infra/SobolevFourier (HRT.memLp_norm_mul_fourier)
+NOTE: Companion of the frozen definition memH1 (ruling R19, D-17): the paper's weak-derivative H^1.
+
+NODE: sec5.2#Vm-dim
+KIND: claim
+TITLE: dim V_m = m for V_m = span{x^k g_1 : k < m}
+STATEMENT_SOURCE: source/arxiv_version.tex#rem:sharp@L961-L961
+PROOF_SOURCE: source/arxiv_version.tex#rem:sharp@L961-L961
+CONTRACT_ID: paper.def.V_m.finrank
+CONTRACT_VERSION: 1
+SOURCE_HYPOTHESES: m in N
+SOURCE_QUANTIFIERS: for all m
+SOURCE_CONCLUSION: finrank V_m = m
+CONSTANT_SCOPE: none
+FROZEN_FILE: HRTLean/Frozen/FinrankHermiteSpan.lean
+FROZEN_DECL: HRT.finrank_hermiteSpan
+FROZEN_ANCHOR_ID: finrank_hermiteSpan_v1
+FROZEN_ABI_SHA256: ff2fe8e4fa8ac22b81990cd8e454bfa74b61b7b526a077e6ae41ebb848e7b596
+DEPS: -
+ROUTES: -
+ROUTE_FOR: -
+TOPOLOGY_STATUS: PROPOSED
+EXTRACTOR: orchestrator-session-01R5qLAp
+REVIEWER: -
+LEAN_STATUS: PROVED
+LEAN_REF: HRT.finrank_hermiteSpan
+LEAN_NOTE: sealed at the Phase 4 freeze (6657a91)
+NOTE: Companion of the frozen definition hermiteSpan (ruling R28, D-25).
+
+NODE: thm:global
+KIND: theorem
+TITLE: Theorem 5.1 (Theorem D (1)): d_H(E, E_eps) <= C eps^{1/m^2} for 0 < eps < eps_0(f,V)
+STATEMENT_SOURCE: source/arxiv_version.tex#thm:global@L1200-L1205
+PROOF_SOURCE: source/arxiv_version.tex#thm:global-proof@L1207-L1292
+CONTRACT_ID: paper.thm:global
+CONTRACT_VERSION: 1
+SOURCE_HYPOTHESES: d >= 1; ||f|| = 1; m >= 2; dim V = m; E(f,V) nonempty; kappa <= abs(V_f f) on B(0,r) (eq:radius)
+SOURCE_QUANTIFIERS: for all d, m, r, kappa; exists C(d,m,r,kappa); for all f, V; exists eps_0(f,V); for all 0 < eps < eps_0
+SOURCE_CONCLUSION: d_H(E(f,V), E_eps(f,V)) <= C eps^{1/m^2}
+CONSTANT_SCOPE: C depends on d, m, r, kappa; eps_0 on f and V
+FROZEN_FILE: HRTLean/Frozen/Thm51.lean
+FROZEN_DECL: HRT.hausdorffEDist_effExceptionalSet_le
+FROZEN_ANCHOR_ID: hausdorffEDist_effExceptionalSet_le_v1
+FROZEN_ABI_SHA256: b38e7e1da8b32ddc7a5dc0c45d8445cd467836956bd7429814cd1abdce0afc45
+DEPS: ext:lojasiewicz, thm:gram-projections, lem:kyfan, cor:measure, sec4#packing
+ROUTES: -
+ROUTE_FOR: -
+EDGE: ext:lojasiewicz | source/arxiv_version.tex#thm:global-proof@L1234-L1235 | nabla h nonzero near the zero set of the analytic h
+EDGE: thm:gram-projections | source/arxiv_version.tex#thm:global-proof@L1238-L1240 | Riesz lower bound for the shifted V_{u_z}u_z on Q
+EDGE: lem:kyfan | source/arxiv_version.tex#thm:global-proof@L1243-L1248 | lambda_N(A) <= sum_j h(z_j)
+EDGE: cor:measure | source/arxiv_version.tex#thm:global-proof@L1237-L1237 | eps_1 = eps_0(d,m,r,kappa) of Theorem 4.10
+EDGE: sec4#packing | source/arxiv_version.tex#thm:global-proof@L1253-L1258 | m^2 delta-balls cover, components have diameter at most 2 m^2 delta
+TOPOLOGY_STATUS: PROPOSED
+EXTRACTOR: orchestrator-session-01R5qLAp
+REVIEWER: -
+LEAN_STATUS: FROZEN_UNPROVED
+LEAN_REF: HRT.hausdorffEDist_effExceptionalSet_le
+LEAN_NOTE: DRAFT_SORRY by ruling R24: needs the Lojasiewicz inequality in Lean; the relative version is thm:global#loj
+NOTE: Frozen as printed; one of the two allowlisted Phase 4 sorrys (D-22). Theorem D (1) is this node at kappa = 1/2 (S-4).
+
+NODE: thm:global#l2ball
+KIND: route
+TITLE: Theorem 5.1 assuming Lojasiewicz, Lean route PR-20: squared distance in L^2(B_r), Riesz bound, packing, gap argument
+STATEMENT_SOURCE: source/arxiv_version.tex#thm:global@L1200-L1205
+PROOF_SOURCE: external:HRTLean-DEVIATIONS#PR-20
+CONTRACT_ID: src.thm:global#l2ball
+CONTRACT_VERSION: 1
+SOURCE_HYPOTHESES: hL; d >= 1; ||f|| = 1; dim V = m; kappa <= abs(V_f f) on the closed ball B_r
+SOURCE_QUANTIFIERS: for all f, V, eps
+SOURCE_CONCLUSION: d_H(E, E_eps) <= C eps^{1/m^2}, C = 2 m^2 eps_1^{-1/m^2}
+CONSTANT_SCOPE: C depends on d, m, r, kappa
+FROZEN_FILE: -
+FROZEN_DECL: -
+FROZEN_ANCHOR_ID: -
+FROZEN_ABI_SHA256: -
+DEPS: ext:lojasiewicz, thm:gram-projections, lem:kyfan, sec4#packing, cor:measure#beta
+ROUTES: -
+ROUTE_FOR: thm:global#loj
+EDGE: ext:lojasiewicz | external:HRTLean-DEVIATIONS#PR-20 | Lojasiewicz transported to Phase d gives nabla h nonzero near zeros
+EDGE: thm:gram-projections | external:HRTLean-DEVIATIONS#PR-20 | cube bound gives a Riesz bound in L^2(B_r)
+EDGE: lem:kyfan | external:HRTLean-DEVIATIONS#PR-20 | Lemma 2.2: N - m^2 times beta bounded by sum_j h(z_j)
+EDGE: sec4#packing | external:HRTLean-DEVIATIONS#PR-20 | finite zero set and the 2 n rho cover-diameter lemma
+EDGE: cor:measure#beta | external:HRTLean-DEVIATIONS#PR-20 | beta(delta) >= beta(1) delta^{2 m^2}
+TOPOLOGY_STATUS: PROPOSED
+EXTRACTOR: orchestrator-session-01R5qLAp
+REVIEWER: -
+LEAN_STATUS: PROVED_HELPER_BY_ROUTE
+LEAN_REF: HRT.Provider.T51Loj.analyticOnNhd_hfun, HRT.Provider.T51Loj.infDist_Gz_sq_le, HRT.Provider.T51Loj.riesz_Gz, HRT.Provider.T51Loj.finite_hfun_zero, HRT.Loj.eventually_fderiv_ne_zero_of_lojasiewicz, HRT.Loj.dist_le_of_isPreconnected_of_cover
+LEAN_NOTE: h <= 4 vol(B_r) dist^2; analyticity via HRT.ExpInt.analyticOnNhd_integral_mul_exp; kappa < 1 unused
+NOTE: Not in the source; added for the Lean proof (ledger row PR-20).
+
+NODE: thm:global#loj
+KIND: claim
+TITLE: Theorem 5.1 assuming the Lojasiewicz gradient inequality (hypothesis hL)
+STATEMENT_SOURCE: source/arxiv_version.tex#thm:global@L1200-L1205
+PROOF_SOURCE: source/arxiv_version.tex#thm:global-proof@L1207-L1292
+CONTRACT_ID: paper.thm:global.of-lojasiewicz
+CONTRACT_VERSION: 1
+SOURCE_HYPOTHESES: LojasiewiczGradientInequality; d >= 1; m >= 2; 0 < r; 0 < kappa < 1; ||f|| = 1; kappa <= abs(V_f f) on B_r; dim V = m; E nonempty
+SOURCE_QUANTIFIERS: for all d, m, r, kappa; exists C; for all f, V; exists eps_0; for all 0 < eps < eps_0
+SOURCE_CONCLUSION: d_H(E(f,V), E_eps(f,V)) <= C eps^{1/m^2}
+CONSTANT_SCOPE: C depends on d, m, r, kappa
+FROZEN_FILE: HRTLean/Frozen/Thm51Loj.lean
+FROZEN_DECL: HRT.hausdorffEDist_effExceptionalSet_le_of_lojasiewicz
+FROZEN_ANCHOR_ID: hausdorffEDist_effExceptionalSet_le_of_lojasiewicz_v1
+FROZEN_ABI_SHA256: bdbbc47d66666bc108e3b84dbcd0c16945d8e7e4c7a0aebe93469fd83e985325
+DEPS: -
+ROUTES: thm:global#l2ball
+ROUTE_FOR: -
+EDGE: thm:global#l2ball | external:HRTLean-DEVIATIONS#PR-20 | Lean route
+TOPOLOGY_STATUS: PROPOSED
+EXTRACTOR: orchestrator-session-01R5qLAp
+REVIEWER: -
+LEAN_STATUS: PROVED_RELATIVE
+LEAN_REF: HRT.hausdorffEDist_effExceptionalSet_le_of_lojasiewicz
+LEAN_NOTE: sealed 839206e (by exact HRT.Provider.hausdorffEDist_effExceptionalSet_le_of_lojasiewicz hL hd hm hr hk0 hk1); proved relative to ext:lojasiewicz (R24); independent seal audit PASS
+NOTE: Not a proof of thm:global: it carries the external input as a hypothesis (D-22).
+
+NODE: prop:gauss-hausdorff
+KIND: proposition
+TITLE: Proposition 5.2, rate: d_H(E(g_d,V), E_eps(g_d,V)) <= C eps^{1/m}
+STATEMENT_SOURCE: source/arxiv_version.tex#prop:gauss-hausdorff@L1296-L1300
+PROOF_SOURCE: source/arxiv_version.tex#prop:gauss-hausdorff-proof@L1304-L1306
+CONTRACT_ID: paper.prop:gauss-hausdorff.rate
+CONTRACT_VERSION: 1
+SOURCE_HYPOTHESES: d >= 1; m >= 2; dim V = m; E(g_d,V) nonempty
+SOURCE_QUANTIFIERS: for all d, m; exists C(d,m); for all V; exists eps_0(V); for all 0 < eps < eps_0
+SOURCE_CONCLUSION: d_H(E(g_d,V), E_eps(g_d,V)) <= C eps^{1/m}
+CONSTANT_SCOPE: C depends on d and m; eps_0 on V
+FROZEN_FILE: HRTLean/Frozen/Prop52Rate.lean
+FROZEN_DECL: HRT.hausdorffEDist_effExceptionalSet_gaussWin_le
+FROZEN_ANCHOR_ID: hausdorffEDist_effExceptionalSet_gaussWin_le_v1
+FROZEN_ABI_SHA256: 6615e441faf1ce38393277a20c093a444fc1dcd1e7d0125a16c9bdc17447eb24
+DEPS: eq:hermite-coef, ext:lojasiewicz, cor:gauss-measure.bound
+ROUTES: -
+ROUTE_FOR: -
+EDGE: eq:hermite-coef | source/arxiv_version.tex#prop:gauss-hausdorff-proof@L1305-L1305 | dist(pi(z)g_d,V)^2 is real analytic
+EDGE: ext:lojasiewicz | source/arxiv_version.tex#prop:gauss-hausdorff-proof@L1305-L1305 | the Lojasiewicz argument of Theorem 5.1
+EDGE: cor:gauss-measure.bound | source/arxiv_version.tex#prop:gauss-hausdorff-proof@L1305-L1305 | delta-separated subsets have at most m points
+TOPOLOGY_STATUS: PROPOSED
+EXTRACTOR: orchestrator-session-01R5qLAp
+REVIEWER: -
+LEAN_STATUS: FROZEN_UNPROVED
+LEAN_REF: HRT.hausdorffEDist_effExceptionalSet_gaussWin_le
+LEAN_NOTE: DRAFT_SORRY by ruling R24; the relative version is prop:gauss-hausdorff#loj
+NOTE: Frozen as printed; one of the two allowlisted Phase 4 sorrys (D-22).
+
+NODE: prop:gauss-hausdorff#analytic
+KIND: route
+TITLE: Proposition 5.2 rate assuming Lojasiewicz, Lean route PR-21: phi = dist^2 analytic via the exponential series, Theorem 4.3 cover
+STATEMENT_SOURCE: source/arxiv_version.tex#prop:gauss-hausdorff@L1296-L1300
+PROOF_SOURCE: external:HRTLean-DEVIATIONS#PR-21
+CONTRACT_ID: src.prop:gauss-hausdorff#analytic
+CONTRACT_VERSION: 1
+SOURCE_HYPOTHESES: hL; d >= 1; m >= 2; dim V = m
+SOURCE_QUANTIFIERS: for all V, eps
+SOURCE_CONCLUSION: d_H <= C eps^{1/m}, C = 2 m eps_0^{-1/m}
+CONSTANT_SCOPE: C depends on d and m
+FROZEN_FILE: -
+FROZEN_DECL: -
+FROZEN_ANCHOR_ID: -
+FROZEN_ABI_SHA256: -
+DEPS: ext:lojasiewicz, cor:gauss-measure.bound
+ROUTES: -
+ROUTE_FOR: prop:gauss-hausdorff#loj
+EDGE: ext:lojasiewicz | external:HRTLean-DEVIATIONS#PR-21 | nabla phi nonzero near zeros
+EDGE: cor:gauss-measure.bound | external:HRTLean-DEVIATIONS#PR-21 | cover of E_eps by m balls of radius (eps/eps_0)^{1/m}
+TOPOLOGY_STATUS: PROPOSED
+EXTRACTOR: orchestrator-session-01R5qLAp
+REVIEWER: -
+LEAN_STATUS: PROVED_HELPER_BY_ROUTE
+LEAN_REF: HRT.Provider.RateLoj.analyticOnNhd_phiG, HRT.ExpInt.analyticOnNhd_integral_mul_exp, HRT.ExcDist.eventually_effExceptionalSet_subset
+LEAN_NOTE: no Hermite expansion: analyticity from integrals against e^{L(t) z}; sublevel sets compact by STFT decay
+NOTE: Not in the source; added for the Lean proof (ledger row PR-21).
+
+NODE: prop:gauss-hausdorff#loj
+KIND: claim
+TITLE: Proposition 5.2 rate assuming the Lojasiewicz gradient inequality (hypothesis hL)
+STATEMENT_SOURCE: source/arxiv_version.tex#prop:gauss-hausdorff@L1296-L1300
+PROOF_SOURCE: source/arxiv_version.tex#prop:gauss-hausdorff-proof@L1304-L1306
+CONTRACT_ID: paper.prop:gauss-hausdorff.rate.of-lojasiewicz
+CONTRACT_VERSION: 1
+SOURCE_HYPOTHESES: LojasiewiczGradientInequality; d >= 1; m >= 2; dim V = m; E(g_d,V) nonempty
+SOURCE_QUANTIFIERS: for all d, m; exists C; for all V; exists eps_0; for all 0 < eps < eps_0
+SOURCE_CONCLUSION: d_H(E(g_d,V), E_eps(g_d,V)) <= C eps^{1/m}
+CONSTANT_SCOPE: C depends on d and m
+FROZEN_FILE: HRTLean/Frozen/Prop52RateLoj.lean
+FROZEN_DECL: HRT.hausdorffEDist_effExceptionalSet_gaussWin_le_of_lojasiewicz
+FROZEN_ANCHOR_ID: hausdorffEDist_effExceptionalSet_gaussWin_le_of_lojasiewicz_v1
+FROZEN_ABI_SHA256: 2c7be5f853d8e35e76929df2cc4a88c09f44a89f9a1e33f1b7aa4b44110c2aaa
+DEPS: -
+ROUTES: prop:gauss-hausdorff#analytic
+ROUTE_FOR: -
+EDGE: prop:gauss-hausdorff#analytic | external:HRTLean-DEVIATIONS#PR-21 | Lean route
+TOPOLOGY_STATUS: PROPOSED
+EXTRACTOR: orchestrator-session-01R5qLAp
+REVIEWER: -
+LEAN_STATUS: PROVED_RELATIVE
+LEAN_REF: HRT.hausdorffEDist_effExceptionalSet_gaussWin_le_of_lojasiewicz
+LEAN_NOTE: sealed 839206e (by exact HRT.Provider.hausdorffEDist_effExceptionalSet_gaussWin_le_of_lojasiewicz hL hd hm); proved relative to ext:lojasiewicz (R24); independent seal audit PASS
+NOTE: Not a proof of prop:gauss-hausdorff: it carries the external input as a hypothesis (D-22).
+
+NODE: prop:gauss-hausdorff#sharp-source
+KIND: route
+TITLE: Proposition 5.2 sharpness, source route: V_m = span h_{(k,0,...,0)} and Remark 4.4
+STATEMENT_SOURCE: source/arxiv_version.tex#prop:gauss-hausdorff@L1296-L1300
+PROOF_SOURCE: source/arxiv_version.tex#prop:gauss-hausdorff-proof@L1305-L1305
+CONTRACT_ID: src.prop:gauss-hausdorff#sharp-source
+CONTRACT_VERSION: 1
+SOURCE_HYPOTHESES: V_m = span{h_{(k,0,...,0)} : k < m}
+SOURCE_QUANTIFIERS: for all d, m
+SOURCE_CONCLUSION: E(g_d,V_m) = {0}; E_eps(g_d,V_m) has points at distance of order eps^{1/m} from 0
+CONSTANT_SCOPE: none
+FROZEN_FILE: -
+FROZEN_DECL: -
+FROZEN_ANCHOR_ID: -
+FROZEN_ABI_SHA256: -
+DEPS: eq:hermite-coef, eq:Rk
+ROUTES: -
+ROUTE_FOR: prop:gauss-hausdorff#sharp
+EDGE: eq:hermite-coef | source/arxiv_version.tex#prop:gauss-hausdorff-proof@L1305-L1305 | dist(pi(z)g_d,V_m)^2 = R_m(abs(zeta_1)^2)
+EDGE: eq:Rk | source/arxiv_version.tex#prop:gauss-hausdorff-proof@L1305-L1305 | R_m(s) of order s^m (Remark 4.4)
+TOPOLOGY_STATUS: PROPOSED
+EXTRACTOR: orchestrator-session-01R5qLAp
+REVIEWER: -
+LEAN_STATUS: NOT_STARTED
+LEAN_REF: -
+LEAN_NOTE: not used in Lean (the Lean proof takes prop:gauss-hausdorff#sharp-witness)
+NOTE: The printed argument.
+
+NODE: prop:gauss-hausdorff#sharp-witness
+KIND: route
+TITLE: Proposition 5.2 sharpness, Lean route PR-22: witness V_m = span{x_1^k g_d : k < m}, Taylor bound along (t e_1, 0)
+STATEMENT_SOURCE: source/arxiv_version.tex#prop:gauss-hausdorff@L1296-L1300
+PROOF_SOURCE: external:HRTLean-DEVIATIONS#PR-22
+CONTRACT_ID: src.prop:gauss-hausdorff#sharp-witness
+CONTRACT_VERSION: 1
+SOURCE_HYPOTHESES: V_m = span{x_1^k g_d : k < m}
+SOURCE_QUANTIFIERS: for all d, m
+SOURCE_CONCLUSION: dist(pi(t e_1,0)g_d, V_m)^2 <= K t^{2m} and E(g_d,V_m) nonempty
+CONSTANT_SCOPE: none
+FROZEN_FILE: -
+FROZEN_DECL: -
+FROZEN_ANCHOR_ID: -
+FROZEN_ABI_SHA256: -
+DEPS: -
+ROUTES: -
+ROUTE_FOR: prop:gauss-hausdorff#sharp
+TOPOLOGY_STATUS: PROPOSED
+EXTRACTOR: orchestrator-session-01R5qLAp
+REVIEWER: -
+LEAN_STATUS: PROVED_HELPER_BY_ROUTE
+LEAN_REF: HRT.Shape.Sharp.sharp
+LEAN_NOTE: the Taylor estimate of PR-17 in the first coordinate; constant c smaller than the printed pi^{-1/2}(m!)^{1/2m}; the statement is existential
+NOTE: Not in the source; added for the Lean proof (ledger row PR-22).
+
+NODE: prop:gauss-hausdorff#sharp
+KIND: claim
+TITLE: Proposition 5.2, the exponent 1/m is sharp: some m-dimensional V has d_H >= c eps^{1/m}
+STATEMENT_SOURCE: source/arxiv_version.tex#prop:gauss-hausdorff@L1301-L1301
+PROOF_SOURCE: source/arxiv_version.tex#prop:gauss-hausdorff-proof@L1305-L1305
+CONTRACT_ID: paper.prop:gauss-hausdorff.sharp
+CONTRACT_VERSION: 1
+SOURCE_HYPOTHESES: d >= 1; m >= 2
+SOURCE_QUANTIFIERS: for all d, m; exists V, c, eps_1; for all 0 < eps < eps_1
+SOURCE_CONCLUSION: dim V = m, E(g_d,V) nonempty and d_H(E(g_d,V), E_eps(g_d,V)) >= c eps^{1/m}
+CONSTANT_SCOPE: none
+FROZEN_FILE: HRTLean/Frozen/Prop52Sharp.lean
+FROZEN_DECL: HRT.exists_le_hausdorffEDist_effExceptionalSet_gaussWin
+FROZEN_ANCHOR_ID: exists_le_hausdorffEDist_effExceptionalSet_gaussWin_v1
+FROZEN_ABI_SHA256: a470b9bb43446b0e1405ff5245d929e0c0697693cc61360407c1c798613eaa20
+DEPS: -
+ROUTES: prop:gauss-hausdorff#sharp-source, prop:gauss-hausdorff#sharp-witness
+ROUTE_FOR: -
+EDGE: prop:gauss-hausdorff#sharp-source | source/arxiv_version.tex#prop:gauss-hausdorff-proof@L1305-L1305 | source route
+EDGE: prop:gauss-hausdorff#sharp-witness | external:HRTLean-DEVIATIONS#PR-22 | Lean route
+TOPOLOGY_STATUS: PROPOSED
+EXTRACTOR: orchestrator-session-01R5qLAp
+REVIEWER: -
+LEAN_STATUS: PROVED
+LEAN_REF: HRT.exists_le_hausdorffEDist_effExceptionalSet_gaussWin
+LEAN_NOTE: sealed 839206e (by exact HRT.Provider.exists_le_hausdorffEDist_effExceptionalSet_gaussWin hd hm); route PR-22; independent seal audit PASS
+NOTE: Sharpness in every dimension (ruling R26, D-23).
+
+NODE: prop:ellipsoid#source
+KIND: route
+TITLE: Proposition 5.3, source route: (eq:first-order), the sandwich (eq:sandwich) and the smallest eigenvalue of M
+STATEMENT_SOURCE: source/arxiv_version.tex#prop:ellipsoid@L1356-L1362
+PROOF_SOURCE: source/arxiv_version.tex#prop:ellipsoid-proof@L1364-L1374
+CONTRACT_ID: src.prop:ellipsoid#source
+CONTRACT_VERSION: 1
+SOURCE_HYPOTHESES: f in H^1, abs(x) f in L^2; z_0 in E; M positive definite
+SOURCE_QUANTIFIERS: for all eta in (0,1/2)
+SOURCE_CONCLUSION: (1+eta)^{-1} K_M within S_eps within (1-eta)^{-1} K_M; abs(K_M) = omega_{2d} det(M)^{-1/2}
+CONSTANT_SCOPE: none
+FROZEN_FILE: -
+FROZEN_DECL: -
+FROZEN_ANCHOR_ID: -
+FROZEN_ABI_SHA256: -
+DEPS: eq:first-order
+ROUTES: -
+ROUTE_FOR: prop:ellipsoid
+EDGE: eq:first-order | source/arxiv_version.tex#prop:ellipsoid-proof@L1365-L1368 | two-sided comparison with the square root of z^t M z
+TOPOLOGY_STATUS: PROPOSED
+EXTRACTOR: orchestrator-session-01R5qLAp
+REVIEWER: -
+LEAN_STATUS: NOT_STARTED
+LEAN_REF: -
+LEAN_NOTE: not used in Lean (the Lean proof takes prop:ellipsoid#fourier)
+NOTE: The printed argument.
+
+NODE: prop:ellipsoid#fourier
+KIND: route
+TITLE: Proposition 5.3, Lean route PR-19: derivative of z -> pi(z)f through the Fourier transform; sandwich through S = M^{1/2}
+STATEMENT_SOURCE: source/arxiv_version.tex#prop:ellipsoid@L1356-L1362
+PROOF_SOURCE: external:HRTLean-DEVIATIONS#PR-19
+CONTRACT_ID: src.prop:ellipsoid#fourier
+CONTRACT_VERSION: 1
+SOURCE_HYPOTHESES: memH1 f; abs(x) f in L^2; z_0 in E; nondegMatrix positive definite
+SOURCE_QUANTIFIERS: for all eta in (0,1/2)
+SOURCE_CONCLUSION: z -> pi(z_0+z)f differentiable at 0; S_eps squeezed between dilates of K_M; abs(K_M) = omega_{2d} det(M)^{-1/2}
+CONSTANT_SCOPE: none
+FROZEN_FILE: -
+FROZEN_DECL: -
+FROZEN_ANCHOR_ID: -
+FROZEN_ABI_SHA256: -
+DEPS: sec1#H1-weak, sec2.1#weyl
+ROUTES: -
+ROUTE_FOR: prop:ellipsoid
+EDGE: sec1#H1-weak | external:HRTLean-DEVIATIONS#PR-19 | abs(xi) times the Fourier transform of f is in L^2
+EDGE: sec2.1#weyl | external:HRTLean-DEVIATIONS#PR-19 | pi(z_0+z) = phase pi(z_0) pi(z) for the derivative at z_0
+TOPOLOGY_STATUS: PROPOSED
+EXTRACTOR: orchestrator-session-01R5qLAp
+REVIEWER: -
+LEAN_STATUS: PROVED_HELPER_BY_ROUTE
+LEAN_REF: HRT.Shape.differentiableAt_tfShift_add_of_memSobolev, HRT.Shape.hasFDerivAt_tfShift, HRT.Shape.exists_ball_sandwich, HRT.Shape.eventually_sandwich, HRT.Shape.prop53_of_differentiableAt
+LEAN_NOTE: M_{z_0} is defined through the derivative (D-15); volume of K_M by Haar change of variables
+NOTE: Not in the source; added for the Lean proof (ledger row PR-19).
+
+NODE: prop:ellipsoid
+KIND: proposition
+TITLE: Proposition 5.3 (Theorem D (2)): rescaled E_eps near z_0 converges to K_M; abs(E_eps cap (z_0+U)) ~ omega_{2d} det(M)^{-1/2} eps^{2d}
+STATEMENT_SOURCE: source/arxiv_version.tex#prop:ellipsoid@L1356-L1362
+PROOF_SOURCE: source/arxiv_version.tex#prop:ellipsoid-proof@L1364-L1374
+CONTRACT_ID: paper.prop:ellipsoid
+CONTRACT_VERSION: 1
+SOURCE_HYPOTHESES: d >= 1; ||f|| = 1; f in H^1; abs(x) f in L^2; dim V = m >= 2; z_0 in E(f,V); M_{z_0} positive definite
+SOURCE_QUANTIFIERS: for all f, V, z_0; exists rho > 0; for all neighbourhoods U of 0 inside B(0,rho)
+SOURCE_CONCLUSION: eps^{-1}((E_eps cap (z_0+U)) - z_0) -> K_M in d_H; abs(E_eps cap (z_0+U)) ~ omega_{2d} det(M)^{-1/2} eps^{2d}
+CONSTANT_SCOPE: none
+FROZEN_FILE: HRTLean/Frozen/Prop53.lean
+FROZEN_DECL: HRT.tendsto_hausdorffEDist_ellipsoid
+FROZEN_ANCHOR_ID: tendsto_hausdorffEDist_ellipsoid_v1
+FROZEN_ABI_SHA256: e00f1f2c7e55d817d1c4e5974cc4ece8f6e42d22df0ced9b7e88d98b9e02fc91
+DEPS: -
+ROUTES: prop:ellipsoid#source, prop:ellipsoid#fourier
+ROUTE_FOR: -
+EDGE: prop:ellipsoid#source | source/arxiv_version.tex#prop:ellipsoid-proof@L1364-L1374 | source route
+EDGE: prop:ellipsoid#fourier | external:HRTLean-DEVIATIONS#PR-19 | Lean route
+TOPOLOGY_STATUS: PROPOSED
+EXTRACTOR: orchestrator-session-01R5qLAp
+REVIEWER: -
+LEAN_STATUS: PROVED
+LEAN_REF: HRT.tendsto_hausdorffEDist_ellipsoid
+LEAN_NOTE: sealed 839206e (by exact HRT.Provider.tendsto_hausdorffEDist_ellipsoid hd f hf hH1 hx hm V hV z0 hz0 hM); route PR-19; independent seal audit PASS
+NOTE: "Every sufficiently small neighbourhood" read as exists rho (ruling R21, D-19).
+
+NODE: cor:total-volume
+KIND: corollary
+TITLE: Corollary 5.4 (Theorem D (3)): abs(E_eps) ~ omega_{2d} eps^{2d} sum over E of det(M_{z_0})^{-1/2}
+STATEMENT_SOURCE: source/arxiv_version.tex#cor:total-volume@L1379-L1384
+PROOF_SOURCE: source/arxiv_version.tex#cor:total-volume-proof@L1386-L1388
+CONTRACT_ID: paper.cor:total-volume
+CONTRACT_VERSION: 1
+SOURCE_HYPOTHESES: d >= 1; ||f|| = 1; f in H^1; abs(x) f in L^2; dim V = m >= 2; E nonempty; every M_{z_0} positive definite
+SOURCE_QUANTIFIERS: for all f, V
+SOURCE_CONCLUSION: abs(E_eps(f,V)) ~ omega_{2d} eps^{2d} sum_{z_0 in E} det(M_{z_0})^{-1/2} as eps -> 0
+CONSTANT_SCOPE: none
+FROZEN_FILE: HRTLean/Frozen/Cor54.lean
+FROZEN_DECL: HRT.volume_effExceptionalSet_isEquivalent
+FROZEN_ANCHOR_ID: volume_effExceptionalSet_isEquivalent_v1
+FROZEN_ABI_SHA256: 50352d4b0575b6b30512451392fa9941c9cabb3307dd02fef0296f58d384f0d7
+DEPS: prop:ellipsoid, thm:count
+ROUTES: -
+ROUTE_FOR: -
+EDGE: prop:ellipsoid | source/arxiv_version.tex#cor:total-volume-proof@L1387-L1387 | volume asymptotics near each z_0
+EDGE: thm:count | source/arxiv_version.tex#cor:total-volume-proof@L1387-L1387 | E is finite, so disjoint neighbourhoods exist
+TOPOLOGY_STATUS: PROPOSED
+EXTRACTOR: orchestrator-session-01R5qLAp
+REVIEWER: -
+LEAN_STATUS: PROVED
+LEAN_REF: HRT.volume_effExceptionalSet_isEquivalent
+LEAN_NOTE: sealed 839206e (by exact HRT.Provider.volume_effExceptionalSet_isEquivalent hd f hf hH1 hx hm V hV hE hM); source route through HRT.Shape.cor54_of_differentiableAt; independent seal audit PASS
+NOTE: Asymptotic equivalence along eps -> 0+ (ruling R22, D-20).
+
+NODE: sec5.2#gauss-shift-order
+KIND: claim
+TITLE: Gaussian-shift spans: d_H(E, E_eps) of exact order eps and the volume asymptotics of Corollary 5.4
+STATEMENT_SOURCE: source/arxiv_version.tex#sec5.2-gauss-shift@L1404-L1404
+PROOF_SOURCE: source/arxiv_version.tex#sec5.2-gauss-shift@L1404-L1404
+CONTRACT_ID: paper.sec5.2#gauss-shift-order
+CONTRACT_VERSION: 1
+SOURCE_HYPOTHESES: d >= 1; Lambda finite with at least 2 points; V = span{pi(lambda) g_d}
+SOURCE_QUANTIFIERS: for all d, Lambda; exists c, C, eps_0
+SOURCE_CONCLUSION: c eps <= d_H(E, E_eps) <= C eps for small eps; abs(E_eps) ~ omega_{2d} eps^{2d} sum_lambda det(M_lambda)^{-1/2}
+CONSTANT_SCOPE: c, C, eps_0 depend on Lambda
+FROZEN_FILE: HRTLean/Frozen/GaborSpanGaussOrder.lean
+FROZEN_DECL: HRT.hausdorffEDist_volume_effExceptionalSet_gaborSpan_gaussWin
+FROZEN_ANCHOR_ID: hausdorffEDist_volume_effExceptionalSet_gaborSpan_gaussWin_v1
+FROZEN_ABI_SHA256: df513fe1921c01e0120a320117ce8e962469459b10198b0b3026f50b60611727
+DEPS: prop:gauss-nondeg, prop:ellipsoid, cor:total-volume
+ROUTES: -
+ROUTE_FOR: -
+EDGE: prop:gauss-nondeg | source/arxiv_version.tex#sec5.2-gauss-shift@L1404-L1404 | E = Lambda and every M_lambda positive definite
+EDGE: prop:ellipsoid | source/arxiv_version.tex#sec5.2-gauss-shift@L1404-L1404 | local ellipsoid shape gives d_H of order eps
+EDGE: cor:total-volume | source/arxiv_version.tex#sec5.2-gauss-shift@L1404-L1404 | total volume asymptotics
+TOPOLOGY_STATUS: PROPOSED
+EXTRACTOR: orchestrator-session-01R5qLAp
+REVIEWER: -
+LEAN_STATUS: PROVED
+LEAN_REF: HRT.hausdorffEDist_volume_effExceptionalSet_gaborSpan_gaussWin
+LEAN_NOTE: sealed 839206e (by exact HRT.Provider.hausdorffEDist_volume_effExceptionalSet_gaborSpan_gaussWin hd Lam hLam); HRT.Shape.gaussShiftOrder; independent seal audit PASS
+NOTE: Also stated at L234 and L969 (ruling R27, D-24).
+
+NODE: sec5.2#hermite-M0
+KIND: claim
+TITLE: M_0 = 0 for V_m (d = 1, m >= 2): positive definiteness can fail
+STATEMENT_SOURCE: source/arxiv_version.tex#sec5.2-hermite-M0@L1404-L1404
+PROOF_SOURCE: source/arxiv_version.tex#sec5.2-hermite-M0@L1404-L1404
+CONTRACT_ID: paper.sec5.2#hermite-M0
+CONTRACT_VERSION: 1
+SOURCE_HYPOTHESES: d = 1; m >= 2; V_m = span{x^k g_1 : k < m}
+SOURCE_QUANTIFIERS: for all m
+SOURCE_CONCLUSION: z -> pi(z)g_1 differentiable at 0 and nondegMatrix g_1 V_m 0 = 0
+CONSTANT_SCOPE: none
+FROZEN_FILE: HRTLean/Frozen/HermiteM0.lean
+FROZEN_DECL: HRT.nondegMatrix_hermiteSpan_eq_zero
+FROZEN_ANCHOR_ID: nondegMatrix_hermiteSpan_eq_zero_v1
+FROZEN_ABI_SHA256: 5518fa5f552eb402065e83b9c8361b22b2deba00c185acf41c695b4b0d846ee8
+DEPS: sec5.2#Vm-dim
+ROUTES: -
+ROUTE_FOR: -
+EDGE: sec5.2#Vm-dim | source/arxiv_version.tex#sec5.2-hermite-M0@L1404-L1404 | V_m is the m-dimensional Hermite span
+TOPOLOGY_STATUS: PROPOSED
+EXTRACTOR: orchestrator-session-01R5qLAp
+REVIEWER: -
+LEAN_STATUS: PROVED
+LEAN_REF: HRT.nondegMatrix_hermiteSpan_eq_zero
+LEAN_NOTE: sealed a029dc0 (by exact HRT.Provider.nondegMatrix_hermiteSpan_eq_zero hm); x g_1 and g_1 lie in V_m; independent seal audit PASS
+NOTE: Docstrings cite l.1405; the remark is the end of L1404 (D-25). The disk claim is not frozen (S-4).
+
 ## Append-only structural amendments
 
 <!-- BEGIN PROOF DEPGRAPH GENERATED -->
@@ -2082,16 +2582,16 @@ Regenerated by `proof_depgraph.py`; do not hand-edit.
 
 ### Dashboard
 
-* Total nodes: **74**
-* Frozen anchors: **22**
-* Versioned statement contracts: **74**
-* Total edges: **133**
-* Root-closure nodes: **74**
-* Dependency leaves in root closure: **25**
+* Total nodes: **92**
+* Frozen anchors: **33**
+* Versioned statement contracts: **92**
+* Total edges: **165**
+* Root-closure nodes: **92**
+* Dependency leaves in root closure: **29**
 * Assumption boundary leaves: **0**
-* External boundary leaves: **8**
-* Alternative routes: **14**
-* Topology review queue: **74**
+* External boundary leaves: **9**
+* Alternative routes: **20**
+* Topology review queue: **92**
 * Explicit source gaps: **0**
 
 ### Roots
@@ -2116,6 +2616,17 @@ Regenerated by `proof_depgraph.py`; do not hand-edit.
 * `cor:gauss-measure.sharp` [PROPOSED; frozen] — contract `paper.cor:gauss-measure.sharp@1`
 * `prop:gauss-nondeg` [PROPOSED; frozen] — contract `paper.prop:gauss-nondeg@1`
 * `sec4.1#gauss-norm` [PROPOSED; frozen] — contract `paper.def.gaussWin.norm@1`
+* `thm:global` [PROPOSED; frozen] — contract `paper.thm:global@1`
+* `thm:global#loj` [PROPOSED; frozen] — contract `paper.thm:global.of-lojasiewicz@1`
+* `prop:gauss-hausdorff` [PROPOSED; frozen] — contract `paper.prop:gauss-hausdorff.rate@1`
+* `prop:gauss-hausdorff#loj` [PROPOSED; frozen] — contract `paper.prop:gauss-hausdorff.rate.of-lojasiewicz@1`
+* `prop:gauss-hausdorff#sharp` [PROPOSED; frozen] — contract `paper.prop:gauss-hausdorff.sharp@1`
+* `prop:ellipsoid` [PROPOSED; frozen] — contract `paper.prop:ellipsoid@1`
+* `cor:total-volume` [PROPOSED; frozen] — contract `paper.cor:total-volume@1`
+* `sec5.2#gauss-shift-order` [PROPOSED; frozen] — contract `paper.sec5.2#gauss-shift-order@1`
+* `sec5.2#hermite-M0` [PROPOSED; frozen] — contract `paper.sec5.2#hermite-M0@1`
+* `sec1#H1-weak` [PROPOSED; frozen] — contract `paper.def.H1.weak-derivatives@1`
+* `sec5.2#Vm-dim` [PROPOSED; frozen] — contract `paper.def.V_m.finrank@1`
 
 ### Topology review queue
 
@@ -2129,6 +2640,7 @@ Regenerated by `proof_depgraph.py`; do not hand-edit.
 * `cor:quant.dist-sum` [PROPOSED] — Corollary 4.9 (4.3): sum_i dist(pi(z_i)f,V)^2 >= (N - m^2) beta / 2
 * `cor:quant.in-particular` [PROPOSED] — Corollary 4.9 (second part): delta-separated subsets of E_eps have at most m^2 points
 * `cor:rank` [PROPOSED] — dim span G(f,Lambda) >= ceil(sqrt(N+1))
+* `cor:total-volume` [PROPOSED] — Corollary 5.4 (Theorem D (3)): abs(E_eps) ~ omega_{2d} eps^{2d} sum over E of det(M_{z_0})^{-1/2}
 * `eq:Rk` [PROPOSED] — R_n(s) = 1 - e^{-s} sum_{l<n} s^l/l! <= s^n/n!
 * `eq:first-order` [PROPOSED] — dist(pi(z_0+z)f, V) = ||(I - P_V) L_z g|| + o(|z|)
 * `eq:fock-orth` [PROPOSED] — Orthogonality of monomials in the Fock space L^2(C^d, mu_d)
@@ -2139,6 +2651,7 @@ Regenerated by `proof_depgraph.py`; do not hand-edit.
 * `ext:exppoly-indep` [PROPOSED] — The functions x^gamma e^{w.x} (gamma in N_0^d, w in C^d) are linearly independent on R^d
 * `ext:hrt96` [PROPOSED] — Finite Gabor systems of the Gaussian are linearly independent
 * `ext:kyfan` [PROPOSED] — Ky Fan maximum principle
+* `ext:lojasiewicz` [PROPOSED] — Lojasiewicz gradient inequality for real-analytic functions
 * `ext:moyal` [PROPOSED] — Moyal's identity for the short-time Fourier transform
 * `ext:poincare-separation` [PROPOSED] — Poincare separation theorem (Cauchy interlacing for compressions)
 * `ext:reciprocal-exppoly` [PROPOSED] — Reciprocal exponential polynomials are monomials
@@ -2152,12 +2665,21 @@ Regenerated by `proof_depgraph.py`; do not hand-edit.
 * `prop:counting-covering` [PROPOSED] — Proposition 4.8: N_{d,f}(m) is the least K with uniform K-ball covers of E_eps
 * `prop:counting-covering#blocks` [PROPOSED] — Proposition 4.8 covering part, source route through Lemma 2.2 and the compactness Lemma 4.5
 * `prop:counting-covering#riesz` [PROPOSED] — Proposition 4.8 covering part, Lean route PR-12: spanning subsets of separated configurations with a uniform Riesz bound
+* `prop:ellipsoid` [PROPOSED] — Proposition 5.3 (Theorem D (2)): rescaled E_eps near z_0 converges to K_M; abs(E_eps cap (z_0+U)) ~ omega_{2d} det(M)^{-1/2} eps^{2d}
+* `prop:ellipsoid#fourier` [PROPOSED] — Proposition 5.3, Lean route PR-19: derivative of z -> pi(z)f through the Fourier transform; sandwich through S = M^{1/2}
+* `prop:ellipsoid#source` [PROPOSED] — Proposition 5.3, source route: (eq:first-order), the sandwich (eq:sandwich) and the smallest eigenvalue of M
 * `prop:gauss-eig#hermite` [PROPOSED] — Proposition 4.2 (eq:gauss-k), source route: Hermite dual vectors u_i, Fock norm and Holder
 * `prop:gauss-eig#moments` [PROPOSED] — Proposition 4.2 (eq:gauss-k), Lean route PR-15: explicit Gaussian Gram formula, moment expansion, Cauchy-Schwarz
 * `prop:gauss-eig.lower` [PROPOSED] — Proposition 4.2 (eq:gauss-k): lambda_k(G_{g_d}(Z)) >= 1/(k Theta_{k-1}(delta)); c(k) delta^{2k-2} for delta <= 1
 * `prop:gauss-eig.order` [PROPOSED] — Proposition 4.2 (eq:gauss-order): inf_Z lambda_k(G_{g_d}(Z)) <= C delta^{2k-2}
 * `prop:gauss-eig.order#hermite` [PROPOSED] — Proposition 4.2 (eq:gauss-order), source route: Hermite span V_{k-1}, (eq:Rk) and Lemma 2.2
 * `prop:gauss-eig.order#moments` [PROPOSED] — Proposition 4.2 (eq:gauss-order), Lean route PR-16: moment-kernel constraint and Courant-Fischer upper half
+* `prop:gauss-hausdorff` [PROPOSED] — Proposition 5.2, rate: d_H(E(g_d,V), E_eps(g_d,V)) <= C eps^{1/m}
+* `prop:gauss-hausdorff#analytic` [PROPOSED] — Proposition 5.2 rate assuming Lojasiewicz, Lean route PR-21: phi = dist^2 analytic via the exponential series, Theorem 4.3 cover
+* `prop:gauss-hausdorff#loj` [PROPOSED] — Proposition 5.2 rate assuming the Lojasiewicz gradient inequality (hypothesis hL)
+* `prop:gauss-hausdorff#sharp` [PROPOSED] — Proposition 5.2, the exponent 1/m is sharp: some m-dimensional V has d_H >= c eps^{1/m}
+* `prop:gauss-hausdorff#sharp-source` [PROPOSED] — Proposition 5.2 sharpness, source route: V_m = span h_{(k,0,...,0)} and Remark 4.4
+* `prop:gauss-hausdorff#sharp-witness` [PROPOSED] — Proposition 5.2 sharpness, Lean route PR-22: witness V_m = span{x_1^k g_d : k < m}, Taylor bound along (t e_1, 0)
 * `prop:gauss-nondeg` [PROPOSED] — Proposition 5.5: for V spanned by distinct Gaussian shifts, E(g_d,V) = Lambda and every M_lambda is positive definite
 * `prop:gauss-nondeg#coeff` [PROPOSED] — Proposition 5.5, Lean route PR-18: coefficient bound, explicit L^2 derivative, o(s) contradiction
 * `prop:gauss-nondeg#source` [PROPOSED] — Proposition 5.5, source route: [HRT96], (eq:first-order) and independence of x^gamma e^{w.x}
@@ -2172,6 +2694,7 @@ Regenerated by `proof_depgraph.py`; do not hand-edit.
 * `prop:superadd` [PROPOSED] — Superadditivity of N_{d,f}
 * `prop:superadd#decay` [PROPOSED] — |<u, pi(z)v>| -> 0 as |z| -> infinity
 * `rem:sharp` [PROPOSED] — Theorem 4.3 sharpness, source route (Remark 4.4): exact dist(pi(z)g_1, V_m)^2 = R_m(pi|z|^2)
+* `sec1#H1-weak` [PROPOSED] — H^1 (Sobolev H^{1,2}) iff every distributional first derivative is an L^2 function
 * `sec2.1#weyl` [PROPOSED] — Composition law of time-frequency shifts
 * `sec2.3#gram-eig` [PROPOSED] — Gram matrix is Hermitian PSD with nonincreasing eigenvalues lambda_1 >= ... >= lambda_N >= 0
 * `sec3#N1` [PROPOSED] — N_{d,f}(1) = 1 and N_{d,f}(m) >= m
@@ -2180,11 +2703,17 @@ Regenerated by `proof_depgraph.py`; do not hand-edit.
 * `sec4#packing` [PROPOSED] — Maximal delta-separated subsets: at most k points cover by k closed delta-balls
 * `sec4.1#gauss-moments` [PROPOSED] — Explicit Gaussian Gram formula and moment expansion of norm(sum_j c_j pi(z_j)g_d)^2
 * `sec4.1#gauss-norm` [PROPOSED] — The Gaussian window g_d(x) = 2^{d/4} e^{-pi|x|^2} has norm 1
+* `sec5.2#Vm-dim` [PROPOSED] — dim V_m = m for V_m = span{x^k g_1 : k < m}
+* `sec5.2#gauss-shift-order` [PROPOSED] — Gaussian-shift spans: d_H(E, E_eps) of exact order eps and the volume asymptotics of Corollary 5.4
+* `sec5.2#hermite-M0` [PROPOSED] — M_0 = 0 for V_m (d = 1, m >= 2): positive definiteness can fail
 * `thm:count` [PROPOSED] — Theorem A: #E(f,V) <= m^2 - 1
 * `thm:count#analytic` [PROPOSED] — p(w)q(w+z') = 1 for all w
 * `thm:count#le-msq` [PROPOSED] — #E(f,V) <= m^2 via End(V)
 * `thm:count#pq` [PROPOSED] — V_ff(w+z') = p(w)V_ff(w) and V_ff(w-z') = q(w)V_ff(w)
 * `thm:count#translate` [PROPOSED] — E(f, pi(z)V) = z + E(f,V)
+* `thm:global` [PROPOSED] — Theorem 5.1 (Theorem D (1)): d_H(E, E_eps) <= C eps^{1/m^2} for 0 < eps < eps_0(f,V)
+* `thm:global#l2ball` [PROPOSED] — Theorem 5.1 assuming Lojasiewicz, Lean route PR-20: squared distance in L^2(B_r), Riesz bound, packing, gap argument
+* `thm:global#loj` [PROPOSED] — Theorem 5.1 assuming the Lojasiewicz gradient inequality (hypothesis hL)
 * `thm:gram-projections` [PROPOSED] — Theorem 3.3: A = (|<pi(z_i)f, pi(z_j)f>|^2) >= beta I_N with explicit beta
 * `thm:gram-projections#cAc` [PROPOSED] — <Ac,c> = int |V_ff(w)|^2 |sum_j c_j e^{2 pi i omega(z_j,w)}|^2 dw
 * `thm:gram-projections#dual` [PROPOSED] — |c_i| int phi <= ||F||_{L^2(Q)} ||psi_i||_{L^2}
@@ -2207,18 +2736,22 @@ Regenerated by `proof_depgraph.py`; do not hand-edit.
 * `ext:exppoly-indep` [PROPOSED] — The functions x^gamma e^{w.x} (gamma in N_0^d, w in C^d) are linearly independent on R^d
 * `ext:hrt96` [PROPOSED] — Finite Gabor systems of the Gaussian are linearly independent
 * `ext:kyfan` [PROPOSED] — Ky Fan maximum principle
+* `ext:lojasiewicz` [PROPOSED] — Lojasiewicz gradient inequality for real-analytic functions
 * `ext:moyal` [PROPOSED] — Moyal's identity for the short-time Fourier transform
 * `ext:poincare-separation` [PROPOSED] — Poincare separation theorem (Cauchy interlacing for compressions)
 * `ext:reciprocal-exppoly` [PROPOSED] — Reciprocal exponential polynomials are monomials
 * `ext:strong-continuity` [PROPOSED] — Strong continuity of z -> pi(z)f in L^2
 * `lem:chi.1` [PROPOSED] — V_f f(0) = 1
+* `prop:gauss-hausdorff#sharp-witness` [PROPOSED] — Proposition 5.2 sharpness, Lean route PR-22: witness V_m = span{x_1^k g_d : k < m}, Taylor bound along (t e_1, 0)
 * `prop:indep#expsum` [PROPOSED] — Exponential sums with distinct frequencies vanishing near 0 have zero coefficients
+* `sec1#H1-weak` [PROPOSED] — H^1 (Sobolev H^{1,2}) iff every distributional first derivative is an L^2 function
 * `sec2.1#weyl` [PROPOSED] — Composition law of time-frequency shifts
 * `sec2.3#gram-eig` [PROPOSED] — Gram matrix is Hermitian PSD with nonincreasing eigenvalues lambda_1 >= ... >= lambda_N >= 0
 * `sec4#ballvol` [PROPOSED] — |union of k balls of radius delta| <= k omega_{2d} delta^{2d}
 * `sec4#packing` [PROPOSED] — Maximal delta-separated subsets: at most k points cover by k closed delta-balls
 * `sec4.1#gauss-moments` [PROPOSED] — Explicit Gaussian Gram formula and moment expansion of norm(sum_j c_j pi(z_j)g_d)^2
 * `sec4.1#gauss-norm` [PROPOSED] — The Gaussian window g_d(x) = 2^{d/4} e^{-pi|x|^2} has norm 1
+* `sec5.2#Vm-dim` [PROPOSED] — dim V_m = m for V_m = span{x^k g_1 : k < m}
 * `thm:gram-projections#intphi` [PROPOSED] — Cutoff phi = prod cos^N on Q: C^{N-1}, derivatives vanish on dQ, int phi >= (2s/(N+1))^{2d}
 * `thm:gram-projections#psinorm` [PROPOSED] — ||psi_i||_2^2 <= (2s)^{2d} (1 + dN/(2 r delta))^{2(N-1)}
 
@@ -2232,6 +2765,7 @@ Regenerated by `proof_depgraph.py`; do not hand-edit.
 * `ext:exppoly-indep` [PROPOSED] — The functions x^gamma e^{w.x} (gamma in N_0^d, w in C^d) are linearly independent on R^d
 * `ext:hrt96` [PROPOSED] — Finite Gabor systems of the Gaussian are linearly independent
 * `ext:kyfan` [PROPOSED] — Ky Fan maximum principle
+* `ext:lojasiewicz` [PROPOSED] — Lojasiewicz gradient inequality for real-analytic functions
 * `ext:moyal` [PROPOSED] — Moyal's identity for the short-time Fourier transform
 * `ext:poincare-separation` [PROPOSED] — Poincare separation theorem (Cauchy interlacing for compressions)
 * `ext:reciprocal-exppoly` [PROPOSED] — Reciprocal exponential polynomials are monomials
@@ -2249,6 +2783,7 @@ Regenerated by `proof_depgraph.py`; do not hand-edit.
 * `cor:quant.dist-sum` [PROPOSED] — Corollary 4.9 (4.3): sum_i dist(pi(z_i)f,V)^2 >= (N - m^2) beta / 2
 * `cor:quant.in-particular` [PROPOSED] — Corollary 4.9 (second part): delta-separated subsets of E_eps have at most m^2 points
 * `cor:rank` [PROPOSED] — dim span G(f,Lambda) >= ceil(sqrt(N+1))
+* `cor:total-volume` [PROPOSED] — Corollary 5.4 (Theorem D (3)): abs(E_eps) ~ omega_{2d} eps^{2d} sum over E of det(M_{z_0})^{-1/2}
 * `eq:Rk` [PROPOSED] — R_n(s) = 1 - e^{-s} sum_{l<n} s^l/l! <= s^n/n!
 * `eq:first-order` [PROPOSED] — dist(pi(z_0+z)f, V) = ||(I - P_V) L_z g|| + o(|z|)
 * `eq:fock-orth` [PROPOSED] — Orthogonality of monomials in the Fock space L^2(C^d, mu_d)
@@ -2259,6 +2794,7 @@ Regenerated by `proof_depgraph.py`; do not hand-edit.
 * `ext:exppoly-indep` [PROPOSED] — The functions x^gamma e^{w.x} (gamma in N_0^d, w in C^d) are linearly independent on R^d
 * `ext:hrt96` [PROPOSED] — Finite Gabor systems of the Gaussian are linearly independent
 * `ext:kyfan` [PROPOSED] — Ky Fan maximum principle
+* `ext:lojasiewicz` [PROPOSED] — Lojasiewicz gradient inequality for real-analytic functions
 * `ext:moyal` [PROPOSED] — Moyal's identity for the short-time Fourier transform
 * `ext:poincare-separation` [PROPOSED] — Poincare separation theorem (Cauchy interlacing for compressions)
 * `ext:reciprocal-exppoly` [PROPOSED] — Reciprocal exponential polynomials are monomials
@@ -2272,12 +2808,21 @@ Regenerated by `proof_depgraph.py`; do not hand-edit.
 * `prop:counting-covering` [PROPOSED] — Proposition 4.8: N_{d,f}(m) is the least K with uniform K-ball covers of E_eps
 * `prop:counting-covering#blocks` [PROPOSED] — Proposition 4.8 covering part, source route through Lemma 2.2 and the compactness Lemma 4.5
 * `prop:counting-covering#riesz` [PROPOSED] — Proposition 4.8 covering part, Lean route PR-12: spanning subsets of separated configurations with a uniform Riesz bound
+* `prop:ellipsoid` [PROPOSED] — Proposition 5.3 (Theorem D (2)): rescaled E_eps near z_0 converges to K_M; abs(E_eps cap (z_0+U)) ~ omega_{2d} det(M)^{-1/2} eps^{2d}
+* `prop:ellipsoid#fourier` [PROPOSED] — Proposition 5.3, Lean route PR-19: derivative of z -> pi(z)f through the Fourier transform; sandwich through S = M^{1/2}
+* `prop:ellipsoid#source` [PROPOSED] — Proposition 5.3, source route: (eq:first-order), the sandwich (eq:sandwich) and the smallest eigenvalue of M
 * `prop:gauss-eig#hermite` [PROPOSED] — Proposition 4.2 (eq:gauss-k), source route: Hermite dual vectors u_i, Fock norm and Holder
 * `prop:gauss-eig#moments` [PROPOSED] — Proposition 4.2 (eq:gauss-k), Lean route PR-15: explicit Gaussian Gram formula, moment expansion, Cauchy-Schwarz
 * `prop:gauss-eig.lower` [PROPOSED] — Proposition 4.2 (eq:gauss-k): lambda_k(G_{g_d}(Z)) >= 1/(k Theta_{k-1}(delta)); c(k) delta^{2k-2} for delta <= 1
 * `prop:gauss-eig.order` [PROPOSED] — Proposition 4.2 (eq:gauss-order): inf_Z lambda_k(G_{g_d}(Z)) <= C delta^{2k-2}
 * `prop:gauss-eig.order#hermite` [PROPOSED] — Proposition 4.2 (eq:gauss-order), source route: Hermite span V_{k-1}, (eq:Rk) and Lemma 2.2
 * `prop:gauss-eig.order#moments` [PROPOSED] — Proposition 4.2 (eq:gauss-order), Lean route PR-16: moment-kernel constraint and Courant-Fischer upper half
+* `prop:gauss-hausdorff` [PROPOSED] — Proposition 5.2, rate: d_H(E(g_d,V), E_eps(g_d,V)) <= C eps^{1/m}
+* `prop:gauss-hausdorff#analytic` [PROPOSED] — Proposition 5.2 rate assuming Lojasiewicz, Lean route PR-21: phi = dist^2 analytic via the exponential series, Theorem 4.3 cover
+* `prop:gauss-hausdorff#loj` [PROPOSED] — Proposition 5.2 rate assuming the Lojasiewicz gradient inequality (hypothesis hL)
+* `prop:gauss-hausdorff#sharp` [PROPOSED] — Proposition 5.2, the exponent 1/m is sharp: some m-dimensional V has d_H >= c eps^{1/m}
+* `prop:gauss-hausdorff#sharp-source` [PROPOSED] — Proposition 5.2 sharpness, source route: V_m = span h_{(k,0,...,0)} and Remark 4.4
+* `prop:gauss-hausdorff#sharp-witness` [PROPOSED] — Proposition 5.2 sharpness, Lean route PR-22: witness V_m = span{x_1^k g_d : k < m}, Taylor bound along (t e_1, 0)
 * `prop:gauss-nondeg` [PROPOSED] — Proposition 5.5: for V spanned by distinct Gaussian shifts, E(g_d,V) = Lambda and every M_lambda is positive definite
 * `prop:gauss-nondeg#coeff` [PROPOSED] — Proposition 5.5, Lean route PR-18: coefficient bound, explicit L^2 derivative, o(s) contradiction
 * `prop:gauss-nondeg#source` [PROPOSED] — Proposition 5.5, source route: [HRT96], (eq:first-order) and independence of x^gamma e^{w.x}
@@ -2292,6 +2837,7 @@ Regenerated by `proof_depgraph.py`; do not hand-edit.
 * `prop:superadd` [PROPOSED] — Superadditivity of N_{d,f}
 * `prop:superadd#decay` [PROPOSED] — |<u, pi(z)v>| -> 0 as |z| -> infinity
 * `rem:sharp` [PROPOSED] — Theorem 4.3 sharpness, source route (Remark 4.4): exact dist(pi(z)g_1, V_m)^2 = R_m(pi|z|^2)
+* `sec1#H1-weak` [PROPOSED] — H^1 (Sobolev H^{1,2}) iff every distributional first derivative is an L^2 function
 * `sec2.1#weyl` [PROPOSED] — Composition law of time-frequency shifts
 * `sec2.3#gram-eig` [PROPOSED] — Gram matrix is Hermitian PSD with nonincreasing eigenvalues lambda_1 >= ... >= lambda_N >= 0
 * `sec3#N1` [PROPOSED] — N_{d,f}(1) = 1 and N_{d,f}(m) >= m
@@ -2300,11 +2846,17 @@ Regenerated by `proof_depgraph.py`; do not hand-edit.
 * `sec4#packing` [PROPOSED] — Maximal delta-separated subsets: at most k points cover by k closed delta-balls
 * `sec4.1#gauss-moments` [PROPOSED] — Explicit Gaussian Gram formula and moment expansion of norm(sum_j c_j pi(z_j)g_d)^2
 * `sec4.1#gauss-norm` [PROPOSED] — The Gaussian window g_d(x) = 2^{d/4} e^{-pi|x|^2} has norm 1
+* `sec5.2#Vm-dim` [PROPOSED] — dim V_m = m for V_m = span{x^k g_1 : k < m}
+* `sec5.2#gauss-shift-order` [PROPOSED] — Gaussian-shift spans: d_H(E, E_eps) of exact order eps and the volume asymptotics of Corollary 5.4
+* `sec5.2#hermite-M0` [PROPOSED] — M_0 = 0 for V_m (d = 1, m >= 2): positive definiteness can fail
 * `thm:count` [PROPOSED] — Theorem A: #E(f,V) <= m^2 - 1
 * `thm:count#analytic` [PROPOSED] — p(w)q(w+z') = 1 for all w
 * `thm:count#le-msq` [PROPOSED] — #E(f,V) <= m^2 via End(V)
 * `thm:count#pq` [PROPOSED] — V_ff(w+z') = p(w)V_ff(w) and V_ff(w-z') = q(w)V_ff(w)
 * `thm:count#translate` [PROPOSED] — E(f, pi(z)V) = z + E(f,V)
+* `thm:global` [PROPOSED] — Theorem 5.1 (Theorem D (1)): d_H(E, E_eps) <= C eps^{1/m^2} for 0 < eps < eps_0(f,V)
+* `thm:global#l2ball` [PROPOSED] — Theorem 5.1 assuming Lojasiewicz, Lean route PR-20: squared distance in L^2(B_r), Riesz bound, packing, gap argument
+* `thm:global#loj` [PROPOSED] — Theorem 5.1 assuming the Lojasiewicz gradient inequality (hypothesis hL)
 * `thm:gram-projections` [PROPOSED] — Theorem 3.3: A = (|<pi(z_i)f, pi(z_j)f>|^2) >= beta I_N with explicit beta
 * `thm:gram-projections#cAc` [PROPOSED] — <Ac,c> = int |V_ff(w)|^2 |sum_j c_j e^{2 pi i omega(z_j,w)}|^2 dw
 * `thm:gram-projections#dual` [PROPOSED] — |c_i| int phi <= ||F||_{L^2(Q)} ||psi_i||_{L^2}

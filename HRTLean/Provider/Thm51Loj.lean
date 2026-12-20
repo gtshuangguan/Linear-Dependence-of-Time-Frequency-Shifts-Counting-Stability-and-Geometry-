@@ -8,6 +8,7 @@ public import HRTLean.Frozen.Defs.EffExceptionalSet
 public import HRTLean.Frozen.Defs.GramBeta
 public import HRTLean.Frozen.Defs.GramEig
 public import HRTLean.Frozen.GramEigSpec
+public import HRTLean.Frozen.Lemma22
 public import HRTLean.Infra.ExcDist
 public import HRTLean.Infra.ExpIntegral
 public import HRTLean.Infra.ExpSum
@@ -74,7 +75,7 @@ theorem sum_infDist_sq_ge_of_riesz {N : ℕ} (v : Fin N → H) {β : ℝ}
     HRT.Provider.le_gramEig_last_of_riesz v hN hR
   have hall : ∀ i, β ≤ gramEig v i := fun i =>
     hlast.trans ((HRT.gramEig_spec v).1 (Fin.mk_le_mk.mpr (by omega)))
-  obtain ⟨-, hKF⟩ := HRT.Provider.gramEig_le_sum_infDist_sq v k hkN W hW
+  obtain ⟨-, hKF⟩ := _root_.HRT.gramEig_le_sum_infDist_sq v k hkN W hW
   have hlow : ((N : ℝ) - k) * β ≤ ∑ i : Fin N with k ≤ i.val, gramEig v i := by
     calc ((N : ℝ) - k) * β = ∑ i : Fin N with k ≤ i.val, β := by
           rw [Finset.sum_const, HRT.Provider.card_filter_le_val, nsmul_eq_mul,
