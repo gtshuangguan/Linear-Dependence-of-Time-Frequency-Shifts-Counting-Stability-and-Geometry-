@@ -152,8 +152,7 @@ proposition is proved as `HRT.Loj.lojasiewiczGradientInequality`.
 
 ## Scope and differences from the paper
 
-- **Conventions.** Every statement assumes $d \ge 1$ (for $d = 0$ Corollary 3.6 and
-  Proposition 3.9 are false). Cardinalities are `Set.encard`, so upper bounds also assert
+- **Conventions.** Every statement assumes $d \ge 1$. Cardinalities are `Set.encard`, so upper bounds also assert
   finiteness; "dimension $m$" is `Module.finrank ℂ V = m`; Hausdorff distances are Mathlib's
   `hausdorffEDist`, with values in $[0,\infty]$; "$\sim$" is `Asymptotics.IsEquivalent` along
   $\varepsilon \to 0^+$. The dependence of each constant is encoded by the order of the
