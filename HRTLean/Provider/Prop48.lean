@@ -524,7 +524,12 @@ theorem countingFn_eq_least_cover (hd : 1 ≤ d) (f : L2 d) (hf : ‖f‖ = 1) {
           have : (∑ i ∈ S, ‖c i‖) ^ 2 ≤ (K + 1) * T :=
             hCS.trans (mul_le_mul_of_nonneg_right hSK hT)
           exact mul_le_mul_of_nonneg_right this (by positivity)
-        have hT0 : T = 0 := by nlinarith
+        have hT0 : T = 0 := by
+          have h5 := h1.trans (h2.trans h3)
+          rw [show ((K : ℝ) + 1) * T * (4 * ε ^ 2) = 4 * (K + 1) * ε ^ 2 * T by ring, hε2] at h5
+          have h6 : T ≤ 0 :=
+            le_of_mul_le_mul_left (by linarith : η / 2 * T ≤ η / 2 * 0) (by positivity)
+          exact le_antisymm h6 hT
         intro i hi
         have := (Finset.sum_eq_zero_iff_of_nonneg (fun j _ => by positivity)).1 hT0 i hi
         simpa using this
