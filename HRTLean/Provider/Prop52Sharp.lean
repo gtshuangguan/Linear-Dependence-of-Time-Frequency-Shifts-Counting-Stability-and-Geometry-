@@ -40,7 +40,7 @@ def hfunD (i : Fin d) (ℓ : ℕ) (t : Rd d) : ℂ := ((t i : ℝ) : ℂ) ^ ℓ 
 theorem memLp_hfunD (i : Fin d) (ℓ : ℕ) : MemLp (hfunD i ℓ) 2 volume := by
   have hc : Continuous (hfunD i ℓ) := by unfold hfunD gfun; fun_prop
   refine (memLp_two_iff_integrable_sq_norm hc.aestronglyMeasurable).2 ?_
-  refine ((integrable_dom (d := d) (2 * ℓ) le_rfl).const_mul
+  refine ((integrable_dom (d := d) (2 * ℓ) (c := 0)).const_mul
     (((2 : ℝ) ^ ((d : ℝ) / 4)) ^ 2)).mono' (by fun_prop) (ae_of_all _ fun t => ?_)
   simp only [domF, zero_mul, Real.exp_zero, mul_one]
   rw [Real.norm_eq_abs, abs_of_nonneg (by positivity), hfunD, norm_mul, mul_pow, norm_pow,
@@ -231,7 +231,7 @@ theorem norm_sub_vzD_sq_le (i : Fin d) (m : ℕ) {s : ℝ} (hs : |s| ≤ 1) :
     hdiff.mono fun t ht => by simp only [ht]
   rw [norm_sq_eq_integral, integral_congr_ae hdiff2]
   have hint :=
-    ((integrable_dom (d := d) (2 * m) (c := 4 * π) (by positivity)).const_mul
+    ((integrable_dom (d := d) (2 * m) (c := 4 * π)).const_mul
       (((2 : ℝ) ^ ((d : ℝ) / 4)) ^ 2)).const_mul ((2 * π * |s|) ^ (2 * m))
   calc ∫ t, ‖(e : ℂ) * (Complex.exp (((2 * π * s * t i : ℝ) : ℂ)) -
         ∑ n ∈ range m, (((2 * π * s * t i : ℝ) : ℂ)) ^ n / (n.factorial : ℂ)) * gfun d t‖ ^ 2

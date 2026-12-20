@@ -29,7 +29,7 @@ open HRT
 
 variable {d : ℕ}
 
-theorem inv_le_gramEig_gaussWin (hd : 1 ≤ d) {N : ℕ} {δ : ℝ} (hδ : 0 < δ)
+theorem inv_le_gramEig_gaussWin (_hd : 1 ≤ d) {N : ℕ} {δ : ℝ} (hδ : 0 < δ)
     (Z : Fin N → Phase d) (hZ : ∀ i j, i ≠ j → δ ≤ dist (Z i) (Z j)) (k : Fin N) :
     ((k.val + 1) * thetaGauss k δ)⁻¹ ≤ gramEig (fun i => tfShift (Z i) (gaussWin d)) k ∧
       (δ ≤ 1 → ((k.val + 1) * thetaGauss k 1)⁻¹ * δ ^ (2 * k.val) ≤

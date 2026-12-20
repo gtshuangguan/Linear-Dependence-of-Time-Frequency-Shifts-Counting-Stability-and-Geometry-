@@ -45,7 +45,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
 
 /-- Coordinates, in the family `b`, of the rank-one operator `x ⊗ y*`
 (entry `(k, l)` is `⟪b k, x⟫ · conj ⟪b l, y⟫`). -/
-noncomputable def rankOneCoord {ι : Type*} [Fintype ι] (b : ι → E) (x y : E) :
+noncomputable def rankOneCoord {ι : Type*} (b : ι → E) (x y : E) :
     EuclideanSpace ℂ (ι × ι) :=
   WithLp.toLp 2 (fun p => inner ℂ (b p.1) x * starRingEnd ℂ (inner ℂ (b p.2) y))
 
@@ -65,7 +65,7 @@ theorem inner_rankOneCoord {W : Submodule ℂ E} {ι : Type*} [Fintype ι]
   ring
 
 
-theorem rankOneCoord_sum {ι κ : Type*} [Fintype ι] (b : ι → E) (s : Finset κ) (a c : κ → ℂ)
+theorem rankOneCoord_sum {ι κ : Type*} (b : ι → E) (s : Finset κ) (a c : κ → ℂ)
     (x y : κ → E) :
     rankOneCoord b (∑ i ∈ s, a i • x i) (∑ j ∈ s, c j • y j) =
       ∑ i ∈ s, ∑ j ∈ s, (a i * starRingEnd ℂ (c j)) • rankOneCoord b (x i) (y j) := by
@@ -75,7 +75,7 @@ theorem rankOneCoord_sum {ι κ : Type*} [Fintype ι] (b : ι → E) (s : Finset
   ring
 
 /-- `x ⊗ x*` for `x ∈ V` lies in the span of the `b_s ⊗ b_t*` over an orthonormal basis of `V`. -/
-theorem rankOneCoord_mem_span {ι : Type*} [Fintype ι] (b : ι → E) (V : Submodule ℂ E)
+theorem rankOneCoord_mem_span {ι : Type*} (b : ι → E) (V : Submodule ℂ E)
     [FiniteDimensional ℂ V] {v : E} (hv : v ∈ V) :
     rankOneCoord b v v ∈ Submodule.span ℂ (Set.range fun st :
       Fin (Module.finrank ℂ V) × Fin (Module.finrank ℂ V) =>

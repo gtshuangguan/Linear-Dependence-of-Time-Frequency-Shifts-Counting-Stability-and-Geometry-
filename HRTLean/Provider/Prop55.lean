@@ -30,7 +30,7 @@ open HRT
 variable {d : ℕ}
 
 /-- Proposition 5.5. -/
-theorem exceptionalSet_gaborSpan_gaussWin (hd : 1 ≤ d) (Λ : Finset (Phase d)) :
+theorem exceptionalSet_gaborSpan_gaussWin (_hd : 1 ≤ d) (Λ : Finset (Phase d)) :
     exceptionalSet (gaussWin d) (gaborSpan (gaussWin d) Λ) = ↑Λ ∧
       ∀ w ∈ Λ, DifferentiableAt ℝ (fun z : Phase d => tfShift (w + z) (gaussWin d)) 0 ∧
         (nondegMatrix (gaussWin d) (gaborSpan (gaussWin d) Λ) w).PosDef :=

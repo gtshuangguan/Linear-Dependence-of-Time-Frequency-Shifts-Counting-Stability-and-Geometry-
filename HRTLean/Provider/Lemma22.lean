@@ -202,7 +202,7 @@ theorem sum_norm_starProjection_sq_le {N : ℕ} (g : Fin N → H) (lam : Fin N �
     _ ≤ t * Module.finrank ℂ V + ∑ k, max (lam k - t) 0 := by gcongr
 
 /-- Lemma 2.2 (`lem:kyfan`). -/
-theorem gramEig_le_sum_infDist_sq [CompleteSpace H] {N : ℕ} (v : Fin N → H) (m : ℕ) (hm : m < N)
+theorem gramEig_le_sum_infDist_sq {N : ℕ} (v : Fin N → H) (m : ℕ) (hm : m < N)
     (V : Submodule ℂ H) [FiniteDimensional ℂ V] (hV : Module.finrank ℂ V ≤ m) :
     gramEig v ⟨m, hm⟩ ≤ ∑ i : Fin N with m ≤ i.val, gramEig v i ∧
       ∑ i : Fin N with m ≤ i.val, gramEig v i ≤ ∑ j, infDist (v j) (V : Set H) ^ 2 := by

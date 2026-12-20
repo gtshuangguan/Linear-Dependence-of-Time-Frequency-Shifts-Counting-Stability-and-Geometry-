@@ -154,7 +154,7 @@ theorem tfShift_notMem_gaborSpan (Λ : Finset (Phase d)) {z : Phase d} (hz : z �
 theorem exceptionalSet_gaborSpan_gauss (Λ : Finset (Phase d)) :
     exceptionalSet (gaussWin d) (gaborSpan (gaussWin d) Λ) = ↑Λ := by
   ext z
-  simp only [exceptionalSet, Set.mem_setOf_eq, Finset.mem_coe]
+  simp only [exceptionalSet, Set.mem_ofPred_eq, Finset.mem_coe]
   constructor
   · intro hz
     by_contra h
@@ -206,7 +206,7 @@ def xfun (l : Fin d) (t : Rd d) : ℂ := ((t l : ℝ) : ℂ) * gfun d t
 theorem memLp_xfun (l : Fin d) : MemLp (xfun l) 2 volume := by
   have hc : Continuous (xfun (d := d) l) := by unfold xfun gfun; fun_prop
   refine (memLp_two_iff_integrable_sq_norm hc.aestronglyMeasurable).2 ?_
-  refine ((integrable_dom (d := d) 2 le_rfl).const_mul
+  refine ((integrable_dom (d := d) 2 (c := 0)).const_mul
     (((2 : ℝ) ^ ((d : ℝ) / 4)) ^ 2)).mono' (by fun_prop) (ae_of_all _ fun t => ?_)
   simp only [domF, zero_mul, Real.exp_zero, mul_one]
   rw [Real.norm_eq_abs, abs_of_nonneg (by positivity), xfun, norm_mul, mul_pow,
@@ -265,10 +265,6 @@ theorem coeFn_D0 (h : Phase d) :
 def Krem (d : ℕ) : ℝ :=
   (4 * π ^ 2 * Real.exp π + π) ^ 2 * ((2 : ℝ) ^ ((d : ℝ) / 4)) ^ 2 *
     ∫ t : Rd d, domF 4 (4 * π) t
-
-theorem Krem_nonneg : 0 ≤ Krem d := by
-  unfold Krem
-  exact mul_nonneg (by positivity) (integral_nonneg fun t => domF_nonneg _ _ t)
 
 theorem norm_rem_sq_le (h : Phase d) (hh : ‖h‖ ≤ 1) :
     ‖tfShift h (gaussWin d) - gaussWin d - D0 h‖ ^ 2 ≤ ‖h‖ ^ 4 * Krem d := by
@@ -370,7 +366,7 @@ theorem norm_rem_sq_le (h : Phase d) (hh : ‖h‖ ≤ 1) :
   have hdiff2 : (fun t => ‖(⇑(tfShift h (gaussWin d) - gaussWin d - D0 h) : Rd d → ℂ) t‖ ^ 2)
       =ᵐ[volume] fun t => ‖F t‖ ^ 2 := hdiff.mono fun t ht => by simp only [ht]
   rw [norm_sq_eq_integral, integral_congr_ae hdiff2]
-  have hint := ((integrable_dom (d := d) 4 (c := 4 * π) (by positivity)).const_mul
+  have hint := ((integrable_dom (d := d) 4 (c := 4 * π)).const_mul
     (K₀ ^ 2 * c2)).const_mul (s ^ 4)
   calc ∫ t, ‖F t‖ ^ 2 ≤ ∫ t, s ^ 4 * (K₀ ^ 2 * c2 * domF 4 (4 * π) t) :=
         integral_mono_of_nonneg (ae_of_all _ fun t => by positivity) hint (ae_of_all _ hbound)
@@ -541,11 +537,11 @@ theorem fderiv_notMem_gaborSpan (Λ : Finset (Phase d)) {w : Phase d} (hw : w �
         B * (if (i : Phase d) = w then (r ^ 2)⁻¹ else 1) := by
       intro i
       by_cases hiw : (i : Phase d) = w
-      · rw [if_pos hiw, hiw, dist_eq_norm, sub_add_cancel_left, norm_neg, hsv]
+      · rw [ite_eq_left hiw, hiw, dist_eq_norm, sub_add_cancel_left, norm_neg, hsv]
         have hr2 : 1 ≤ (r ^ 2)⁻¹ := one_le_inv₀ (by positivity) |>.2 (by nlinarith)
         rw [max_eq_right hr2]
         exact le_mul_of_one_le_left (by positivity) hB1
-      · rw [if_neg hiw, mul_one]
+      · rw [ite_eq_right hiw, mul_one]
         have h1 := hρw _ i.2 hiw
         have h2 : ρ / 2 ≤ dist (i : Phase d) (w + s • v) := by
           have := dist_triangle (i : Phase d) (w + s • v) w

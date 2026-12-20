@@ -110,11 +110,11 @@ theorem norm_gaussL_le (t : Rd d) : ‖gaussL t‖ ≤ 4 * π * ‖t‖ := by
 theorem continuous_gfun : Continuous (gfun d) := by
   unfold gfun; fun_prop
 
-theorem memLp_gfun_mul_exp (c : ℝ) (hc : 0 ≤ c) :
+theorem memLp_gfun_mul_exp (c : ℝ) :
     MemLp (fun t : Rd d => ‖gfun d t‖ * Real.exp (c * ‖t‖)) 2 volume := by
   refine (memLp_two_iff_integrable_sq
     ((continuous_gfun.norm.mul (by fun_prop)).aestronglyMeasurable)).2 ?_
-  refine ((integrable_dom (d := d) 0 (c := 2 * c) (by positivity)).const_mul
+  refine ((integrable_dom (d := d) 0 (c := 2 * c)).const_mul
     (((2 : ℝ) ^ ((d : ℝ) / 4)) ^ 2)).congr (ae_of_all _ fun t => ?_)
   simp only [domF, pow_zero, one_mul, Pi.mul_apply]
   have h2 : Real.exp (c * ‖t‖) ^ 2 = Real.exp (2 * c * ‖t‖) := by
@@ -126,7 +126,7 @@ theorem integrable_expInt_gauss (v : L2 d) (R : ℝ) :
     Integrable (fun t => ‖starRingEnd ℂ ((v : Rd d → ℂ) t) * gfun d t‖ *
       Real.exp (R * ‖gaussL t‖)) volume := by
   have hv : MemLp (fun t => ‖(v : Rd d → ℂ) t‖) 2 volume := (Lp.memLp v).norm
-  have hG := memLp_gfun_mul_exp (d := d) (4 * π * |R|) (by positivity)
+  have hG := memLp_gfun_mul_exp (d := d) (4 * π * |R|)
   have hprod := hv.integrable_mul hG
   refine hprod.mono' ?_ (ae_of_all _ fun t => ?_)
   · refine ((((Lp.memLp v).aestronglyMeasurable.star).mul

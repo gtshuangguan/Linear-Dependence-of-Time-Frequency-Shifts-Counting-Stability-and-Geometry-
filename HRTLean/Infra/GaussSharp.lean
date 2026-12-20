@@ -68,7 +68,7 @@ def domF (p : ℕ) (c : ℝ) (t : Rd d) : ℝ :=
 theorem domF_nonneg (p : ℕ) (c : ℝ) (t : Rd d) : 0 ≤ domF p c t := by
   unfold domF; positivity
 
-theorem integrable_dom (p : ℕ) {c : ℝ} (hc : 0 ≤ c) :
+theorem integrable_dom (p : ℕ) {c : ℝ} :
     Integrable (fun t : Rd d => domF p c t) := by
   unfold domF
   set C := (p.factorial : ℝ) * Real.exp (1 + (1 + c) ^ 2 / (4 * π)) with hC
@@ -112,7 +112,7 @@ def hfun (ℓ : ℕ) (t : Rd 1) : ℂ := ((t 0 : ℝ) : ℂ) ^ ℓ * gfun 1 t
 theorem memLp_hfun (ℓ : ℕ) : MemLp (hfun ℓ) 2 volume := by
   have hc : Continuous (hfun ℓ) := by unfold hfun gfun; fun_prop
   refine (memLp_two_iff_integrable_sq_norm hc.aestronglyMeasurable).2 ?_
-  refine ((integrable_dom (d := 1) (2 * ℓ) le_rfl).const_mul 4).mono'
+  refine ((integrable_dom (d := 1) (2 * ℓ) (c := 0)).const_mul 4).mono'
     (by fun_prop) (ae_of_all _ fun t => ?_)
   simp only [domF, zero_mul, Real.exp_zero, mul_one]
   rw [Real.norm_eq_abs, abs_of_nonneg (by positivity), hfun, norm_mul, mul_pow, norm_pow,
@@ -160,7 +160,7 @@ theorem linearIndependent_hL (m : ℕ) : LinearIndependent ℂ (fun ℓ : Fin m 
       refine (P.roots.toFinset.finite_toSet.preimage
         (Complex.ofReal_injective.injOn)).subset ?_
       intro x hx
-      simp only [Set.mem_setOf_eq] at hx
+      simp only [Set.mem_ofPred_eq] at hx
       simp [Polynomial.mem_roots hP0, hx]
     have hinj : Function.Injective (fun t : Rd 1 => t 0) := by
       intro s t hst
@@ -205,7 +205,7 @@ theorem tfShift_gaussWin_one_ae (z : Phase 1) :
   apply key
   have hn : ∀ s : Rd 1, ‖s‖ ^ 2 = (s 0) ^ 2 := fun s => by rw [norm_rd_one, sq_abs]
   have hi : inner ℝ (WithLp.ofLp z).2 t = (WithLp.ofLp z).2 0 * t 0 := by
-    simp [EuclideanSpace.inner_eq_star_dotProduct, dotProduct, Fin.sum_univ_one, mul_comm]
+    simp [EuclideanSpace.inner_eq_star_dotProduct, dotProduct, mul_comm]
   rw [hi, hn, hn]
   simp only [cpx, PiLp.sub_apply]
   push_cast
@@ -282,7 +282,7 @@ theorem norm_sub_vz_sq_le (m : ℕ) (z : Phase 1) (hz : ‖z‖ ≤ 1) :
       calc ‖Complex.exp u - ∑ n ∈ range m, u ^ n / (n.factorial : ℂ)‖ ^ 2
           ≤ (‖u‖ ^ m * Real.exp ‖u‖) ^ 2 := by gcongr
         _ = (2 * π * ‖z‖) ^ (2 * m) * (‖t‖ ^ (2 * m) * Real.exp (2 * ‖u‖)) := by
-            rw [mul_pow, ← Real.exp_nat_mul, hun]; push_cast; ring
+            rw [mul_pow, ← Real.exp_natCast_mul, hun]; push_cast; ring
         _ ≤ (2 * π * ‖z‖) ^ (2 * m) * ((1 + ‖t‖) ^ (2 * m) * Real.exp (4 * π * ‖t‖)) := by
             refine mul_le_mul_of_nonneg_left (mul_le_mul
               (pow_le_pow_left₀ (norm_nonneg t) (by linarith [norm_nonneg t]) _)
@@ -302,7 +302,7 @@ theorem norm_sub_vz_sq_le (m : ℕ) (z : Phase 1) (hz : ‖z‖ ≤ 1) :
     hdiff.mono fun t ht => by simp only [ht]
   rw [norm_sq_eq_integral, integral_congr_ae hdiff2]
   have hint :=
-    ((integrable_dom (d := 1) (2 * m) (c := 4 * π) (by positivity)).const_mul 4).const_mul
+    ((integrable_dom (d := 1) (2 * m) (c := 4 * π)).const_mul 4).const_mul
     ((2 * π * ‖z‖) ^ (2 * m))
   calc ∫ t, ‖(e : ℂ) * (Complex.exp (2 * π * W * ((t 0 : ℝ) : ℂ)) -
         ∑ n ∈ range m, (2 * π * W * ((t 0 : ℝ) : ℂ)) ^ n / (n.factorial : ℂ)) * gfun 1 t‖ ^ 2

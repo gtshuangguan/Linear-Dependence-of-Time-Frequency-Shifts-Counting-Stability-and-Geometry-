@@ -44,7 +44,7 @@ section Riesz
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
 
 /-- A linearly independent finite family has a positive Riesz constant. -/
-theorem exists_riesz_of_li {ι : Type*} [Fintype ι] (S : Finset ι) (v : ι → H)
+theorem exists_riesz_of_li {ι : Type*} (S : Finset ι) (v : ι → H)
     (h : ∀ c : ι → ℂ, ∑ i ∈ S, c i • v i = 0 → ∀ i ∈ S, c i = 0) :
     ∃ η > 0, ∀ c : ι → ℂ, η * ∑ i ∈ S, ‖c i‖ ^ 2 ≤ ‖∑ i ∈ S, c i • v i‖ ^ 2 := by
   classical
@@ -131,7 +131,7 @@ end Riesz
 variable {d : ℕ}
 
 /-- A Riesz bound persists, with a quarter of the constant, near a configuration. -/
-theorem eventually_riesz {ι : Type*} [Fintype ι] (S : Finset ι) (f : L2 d) (Z₀ : ι → Phase d)
+theorem eventually_riesz {ι : Type*} (S : Finset ι) (f : L2 d) (Z₀ : ι → Phase d)
     {η : ℝ} (hη : 0 < η)
     (h : ∀ c : ι → ℂ, η * ∑ i ∈ S, ‖c i‖ ^ 2 ≤ ‖∑ i ∈ S, c i • tfShift (Z₀ i) f‖ ^ 2) :
     ∀ᶠ Z in 𝓝 Z₀, ∀ c : ι → ℂ,
@@ -249,7 +249,7 @@ theorem exists_spanning_subset {ι : Type*} (f : L2 d) (hf : f ≠ 0) (A : Finse
 inside `closedBall 0 R` has a nonempty subset `S ⊆ A` (when `A` is nonempty) with Riesz constant
 `η` and `#A ≤ N_{d,f}(#S)`. `S` comes from `exists_spanning_subset` at a nearby configuration, so it
 need not span at `Z` itself. -/
-theorem exists_spanning_riesz_bounded {ι : Type*} [Fintype ι] (f : L2 d) (hf : f ≠ 0)
+theorem exists_spanning_riesz_bounded {ι : Type*} (f : L2 d) (hf : f ≠ 0)
     (A : Finset ι) {δ : ℝ} (hδ : 0 < δ) (R : ℝ) :
     ∃ η > 0, ∀ Z : ι → Phase d, (∀ i ∈ A, ∀ j ∈ A, i ≠ j → δ ≤ dist (Z i) (Z j)) →
       (∀ i ∈ A, ‖Z i‖ ≤ R) → ∃ S ⊆ A, (A.Nonempty → S.Nonempty) ∧

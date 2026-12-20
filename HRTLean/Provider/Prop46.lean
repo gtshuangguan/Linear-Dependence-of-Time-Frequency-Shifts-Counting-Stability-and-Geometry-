@@ -263,7 +263,7 @@ theorem eq_zero_of_sum_tfShift_eq_zero (hd : 1 ≤ d) (f : L2 d) {m : ℕ}
 /-- The bounded case, by compactness: if separated configurations on `A` have independent shifts,
 there is a uniform Riesz bound for those inside `closedBall 0 R` (minimize
 `‖∑_{A} cᵢ π(zᵢ) f‖²` over the compact set of such configurations and unit `c`). -/
-theorem exists_riesz_bounded {ι : Type*} [Fintype ι] (f : L2 d) (A : Finset ι)
+theorem exists_riesz_bounded {ι : Type*} (f : L2 d) (A : Finset ι)
     {δ : ℝ} (R : ℝ)
     (hind : ∀ Z : ι → Phase d, (∀ i ∈ A, ∀ j ∈ A, i ≠ j → δ ≤ dist (Z i) (Z j)) →
       ∀ c : ι → ℂ, ∑ i ∈ A, c i • tfShift (Z i) f = 0 → ∀ i ∈ A, c i = 0) :

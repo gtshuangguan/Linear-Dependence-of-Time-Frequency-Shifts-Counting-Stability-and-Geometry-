@@ -427,9 +427,9 @@ theorem le_gramEig_of_riesz_on {N : ℕ} (v : Fin N → H) (k : Fin N) (S : Fins
         ∑ l, ((‖α l‖ ^ 2 * hA.eigenvalues l : ℝ) : ℂ) := by
       simp_rw [sum_inner, inner_sum, inner_smul_left, inner_smul_right, hgg]
       refine Finset.sum_congr rfl fun l _ => ?_
-      rw [Finset.sum_eq_single l (fun l' _ hl' => by rw [if_neg (Ne.symm hl')]; ring)
+      rw [Finset.sum_eq_single l (fun l' _ hl' => by rw [ite_eq_right (Ne.symm hl')]; ring)
         (by simp)]
-      rw [if_pos rfl]
+      rw [ite_eq_left rfl]
       push_cast
       rw [← Complex.conj_mul']
       ring
