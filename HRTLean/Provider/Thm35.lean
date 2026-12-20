@@ -267,7 +267,7 @@ theorem exceptionalSet_encard_le (hd : 1 ≤ d) (f : L2 d) (hf : f ≠ 0)
     refine false_of_card_eq_finrank f₁ hf₁n V E hmemV hli ?_ ?_
     · rw [h, hfinrEnd]
     · rw [h]
-      nlinarith
+      exact lt_of_lt_of_le (by norm_num) (Nat.mul_le_mul hm hm)
   have hlt : Fintype.card E ≤ m ^ 2 - 1 := by
     rw [sq]
     omega
