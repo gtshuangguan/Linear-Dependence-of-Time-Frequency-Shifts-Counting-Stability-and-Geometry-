@@ -20,6 +20,105 @@ COVERAGE_STATUS: PROPOSED
 EXTRACTOR: orchestrator-session-01R5qLAp
 REVIEWER: -
 
+ITEM: figures
+KIND: claim
+SOURCE: source/arxiv_version.tex#fig:concentration@L1190-L1195
+DISPOSITION: EXCLUDED
+REASON: figure captions (fig:concentration L1190-L1195; fig:fpvv, fig:fpvv-local, fig:oussa-global, fig:oussa-local, fig:cover L1418-L1479) illustrate Theorem 5.1, Props 4.1, 5.3, 5.5 and Section 6 numerics; no in-scope proof uses them
+COVERAGE_STATUS: PROPOSED
+EXTRACTOR: global-review-2
+REVIEWER: -
+
+ITEM: sec1#hausdorff-dist
+KIND: definition
+SOURCE: source/arxiv_version.tex#sec1-H1@L204-L204
+DISPOSITION: NODE thm:global, prop:gauss-hausdorff, prop:gauss-hausdorff#sharp, sec5.2#gauss-shift-order
+REASON: d_H (L204, recalled at L1198), read as Metric.hausdorffEDist (R20, D-18)
+COVERAGE_STATUS: PROPOSED
+EXTRACTOR: global-review-2
+REVIEWER: -
+
+ITEM: sec1#thmD-sketch
+KIND: claim
+SOURCE: source/arxiv_version.tex#sec:1.2@L232-L238
+DISPOSITION: EXCLUDED
+REASON: proof sketch of Theorem D (restated by the Section 5 proofs, which are itemized) and numerical remarks (L234 last sentence, L236-L238) about Section 6; the L234 order claims are item sec1#thmD-gauss-order
+COVERAGE_STATUS: PROPOSED
+EXTRACTOR: global-review-2
+REVIEWER: -
+
+ITEM: sec1#thmD-gauss-order
+KIND: claim
+SOURCE: source/arxiv_version.tex#sec:1.2@L234-L234
+DISPOSITION: NODE sec5.2#gauss-shift-order
+REASON: "the Hausdorff distance ... is of order eps, and the volume ... of order eps^{2d}" for Gaussian-shift spans; source of the frozen lower bound c eps (R27, D-24)
+COVERAGE_STATUS: PROPOSED
+EXTRACTOR: global-review-2
+REVIEWER: -
+
+ITEM: sec1.3#notation
+KIND: definition
+SOURCE: source/arxiv_version.tex#notation@L249-L310
+DISPOSITION: NODE eq:modulus, eq:fwp, thm:gram-projections#hs
+REASON: operator, HS and trace notation (L249), STFT V_g f (L284), Fourier-Wigner S X (L307-L310)
+COVERAGE_STATUS: PROPOSED
+EXTRACTOR: global-review-1
+REVIEWER: -
+
+ITEM: sec1#proof-idea
+KIND: claim
+SOURCE: source/arxiv_version.tex#sec1-proof-idea@L186-L186
+DISPOSITION: EXCLUDED
+REASON: introductory proof sketch of Theorem B; the proof itself is covered by cor:measure
+COVERAGE_STATUS: PROPOSED
+EXTRACTOR: global-review-1
+REVIEWER: -
+
+ITEM: sec1#thickening
+KIND: claim
+SOURCE: source/arxiv_version.tex#sec1-thickening@L137-L137
+DISPOSITION: EXCLUDED
+REASON: introductory remarks (E subset E_eps, thickening); used by no in-scope proof
+COVERAGE_STATUS: PROPOSED
+EXTRACTOR: global-review-1
+REVIEWER: -
+
+ITEM: sec4#augmented
+KIND: claim
+SOURCE: source/arxiv_version.tex#sec4-augmented@L822-L822
+DISPOSITION: EXCLUDED
+REASON: motivating remark on augmented systems; used by no in-scope proof
+COVERAGE_STATUS: PROPOSED
+EXTRACTOR: global-review-1
+REVIEWER: -
+
+ITEM: sec3#hs-gram
+KIND: claim
+SOURCE: source/arxiv_version.tex#sec3-hs-gram@L389-L393
+DISPOSITION: NODE thm:gram-projections, cor:quant#hs
+REASON: A is the HS Gram matrix of the P_{z_j}; entry identity used by cor:quant#hs
+COVERAGE_STATUS: PROPOSED
+EXTRACTOR: global-review-1
+REVIEWER: -
+
+ITEM: sec4#sigma
+KIND: definition
+SOURCE: source/arxiv_version.tex#sec4-sigma@L999-L1002
+DISPOSITION: NODE prop:hrt-equiv, thm:hrt-volume
+REASON: sigma_f(m,delta), inf of lambda_{m+1} over delta-separated Z (R8, D-8)
+COVERAGE_STATUS: PROPOSED
+EXTRACTOR: global-review-1
+REVIEWER: -
+
+ITEM: sec4#defs
+KIND: definition
+SOURCE: source/arxiv_version.tex#sec4-defs@L812-L819
+DISPOSITION: NODE prop:localization, prop:hrt-equiv, thm:hrt-volume, cor:measure
+REASON: norm(f) = 1, Gram matrix G_f(Z), E_eps(f,V); in every Section 4 statement
+COVERAGE_STATUS: PROPOSED
+EXTRACTOR: global-review-1
+REVIEWER: -
+
 ITEM: sec1#bijection
 KIND: claim
 SOURCE: source/arxiv_version.tex#sec:1.1@L85-L89
@@ -42,7 +141,7 @@ ITEM: sec1#eff-exceptional-set
 KIND: definition
 SOURCE: source/arxiv_version.tex#sec1-eff-exceptional-set@L129-L135
 DISPOSITION: EXCLUDED
-REASON: introductory; the operative definition is restated at L816-L819 (Section 4, slice B)
+REASON: introductory; operative definition L812-L819 is covered by item sec4#defs
 COVERAGE_STATUS: PROPOSED
 EXTRACTOR: slice-review-A
 REVIEWER: -
@@ -195,7 +294,7 @@ ITEM: rem:tensor-counting
 KIND: claim
 SOURCE: source/arxiv_version.tex#rem:tensor-counting@L759-L800
 DISPOSITION: EXCLUDED
-REASON: remark, not frozen (scope rulings S-1 to S-4) and used by no in-scope proof
+REASON: Remark 3.10, not frozen, unused by any in-scope proof; no scope row S-1..S-4 names it (open question for the author, as for sec3#growth)
 COVERAGE_STATUS: PROPOSED
 EXTRACTOR: orchestrator-session-01R5qLAp
 REVIEWER: -
@@ -598,7 +697,7 @@ REVIEWER: -
 
 ITEM: eq:linearboundEg
 KIND: display
-SOURCE: source/arxiv_version.tex#eq:linearboundEg@L105-L105
+SOURCE: source/arxiv_version.tex#eq:linearboundEg@L104-L113
 DISPOSITION: EXCLUDED
 REASON: background or exposition in the introduction; no in-scope proof uses it
 COVERAGE_STATUS: PROPOSED
@@ -870,7 +969,7 @@ ITEM: cite:HRT96
 KIND: citation
 SOURCE: external:HRT96#cited
 DISPOSITION: NODE ext:hrt96
-REASON: linear independence of Gaussian Gabor systems, used by Proposition 5.5 (L876); the intro uses (L91, L93) are the conjecture, and L713/L715 cite other [HRT96] results in the unused growth discussion
+REASON: linear independence of Gaussian Gabor systems, used by Proposition 5.5 (fact at L876); the uses at L93, L99, L101 (introduction) and L713, L715 (other [HRT96] results in the unused growth discussion) are used by no in-scope proof
 COVERAGE_STATUS: PROPOSED
 EXTRACTOR: orchestrator-session-01R5qLAp
 REVIEWER: -
@@ -1103,7 +1202,7 @@ REVIEWER: -
 ITEM: cite:Gr01
 KIND: citation
 SOURCE: external:Gr01#cited
-DISPOSITION: NODE lem:chi.1, lem:chi.2, lem:chi.3, lem:chi.4, ext:moyal, eq:hermite-coef, eq:fock-orth
+DISPOSITION: NODE lem:chi.1, lem:chi.2, lem:chi.3, lem:chi.4, ext:moyal, eq:hermite-coef, eq:fock-orth, ext:stft-c0
 REASON: Lemma 2.1 (L292), Moyal's identity (L311, L1215), Hermite/Bargmann facts (L899); strong continuity (L604) is uncited
 COVERAGE_STATUS: PROPOSED
 EXTRACTOR: orchestrator-session-01R5qLAp
@@ -1112,7 +1211,7 @@ REVIEWER: -
 ITEM: cite:BAKO20
 KIND: citation
 SOURCE: external:BAKO20#cited
-DISPOSITION: NODE lem:chi.1, lem:chi.2, lem:chi.3, lem:chi.4
+DISPOSITION: NODE lem:chi.1, lem:chi.2, lem:chi.3, lem:chi.4, ext:stft-c0
 REASON: co-cited with [Gr01, Ch.3] for all of Lemma 2.1 (L292)
 COVERAGE_STATUS: PROPOSED
 EXTRACTOR: orchestrator-session-01R5qLAp
@@ -1392,7 +1491,7 @@ ITEM: heading#numerical-experiments
 KIND: heading
 SOURCE: source/arxiv_version.tex#heading-numerical-experiments@L1407-L1407
 DISPOSITION: EXCLUDED
-REASON: section heading; its results are inventoried separately
+REASON: section heading; Section 6 is outside the graph scope (Sections 2-5). The prose at L1408-L1410 and L1471 (numerical observations; the rigorous L1410 claims rest on [Li99] and the cited relations of [FPVV26, Ou26a]) is used by no in-scope proof; the examples are items ex:fpvv and ex:oussa
 COVERAGE_STATUS: PROPOSED
 EXTRACTOR: orchestrator-session-01R5qLAp
 REVIEWER: -
@@ -1410,7 +1509,7 @@ ITEM: heading#details-of-the-computations
 KIND: heading
 SOURCE: source/arxiv_version.tex#heading-details-of-the-computations@L1497-L1497
 DISPOSITION: EXCLUDED
-REASON: section heading; its results are inventoried separately
+REASON: subsection heading; L1498-L1506 describe the numerical method only and are used by no in-scope proof
 COVERAGE_STATUS: PROPOSED
 EXTRACTOR: orchestrator-session-01R5qLAp
 REVIEWER: -
