@@ -190,7 +190,7 @@ theorem eventually_sandwich (S : E →ₗ[ℝ] E) {c : ℝ} (hc : 0 < c)
       have := (abs_le.1 h1).1; linarith
     have hsmall : ‖ε • y‖ < ρη := by
       have := hcS (ε • y)
-      have hc' : c * ‖ε • y‖ < c * ρη := by nlinarith
+      have hc' : c * ‖ε • y‖ < c * ρη := by linarith
       exact lt_of_mul_lt_mul_left hc' hc.le
     have h2 := hρηs (ε • y) hsmall
     have h3 : (1 - η) * ‖S (ε • y)‖ ≤ ε := by
@@ -203,7 +203,8 @@ theorem eventually_sandwich (S : E →ₗ[ℝ] E) {c : ℝ} (hc : 0 < c)
   · intro hSy
     have hy1 : ‖S y‖ ≤ 1 := hSy.trans (inv_le_one_of_one_le₀ (by linarith))
     have hcy : c * ‖y‖ ≤ 1 := (hcS y).trans hy1
-    have hεy : c * ‖ε • y‖ ≤ ε := by rw [hnε]; nlinarith [norm_nonneg y]
+    have hεy : c * ‖ε • y‖ ≤ ε := by
+      rw [hnε, mul_left_comm]; exact mul_le_of_le_one_right hε0.le hcy
     have hr' : ‖ε • y‖ < r := by
       have : c * ‖ε • y‖ < c * r := by linarith
       exact lt_of_mul_lt_mul_left this hc.le
@@ -337,12 +338,12 @@ theorem tendsto_and_isEquivalent_of_sandwich {S : E →ₗ[ℝ] E} (hdet : Linea
     rw [div_le_iff₀ hc]
     have e1 : (1 - η)⁻¹ - 1 ≤ 2 * η := by
       rw [inv_eq_one_div, div_sub_one (by linarith), div_le_iff₀ (by linarith)]
-      nlinarith
+      linarith [mul_le_mul_of_nonneg_left hη2 hη0.le]
     have e2 : 1 - (1 + η)⁻¹ ≤ 2 * η := by
       rw [inv_eq_one_div, one_sub_div (by linarith), div_le_iff₀ (by linarith)]
-      nlinarith
+      linarith [mul_nonneg hη0.le hη0.le]
     have := max_le e1 e2
-    nlinarith
+    linarith
   · have hK0 := measure_preimage_closedBall_pos μ hdet
     have hKt := measure_preimage_closedBall_lt_top μ hdet
     have hKr : 0 < (μ (S ⁻¹' closedBall 0 1)).toReal := ENNReal.toReal_pos hK0.ne' hKt.ne
