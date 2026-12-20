@@ -194,7 +194,7 @@ theorem eventually_inf_map_tfShift_eq_bot (V₁ V₂ : Submodule ℂ (L2 d)) [Fi
   rw [hnv, hself] at hbound
   have hz' : (∑ j, ∑ k, ‖inner ℂ ((b j : V₁) : L2 d)
       ((tfShift z).toLinearMap ((c k : V₂) : L2 d))‖) < 1 := hz
-  nlinarith [mul_pos (mul_pos hx0' hx0') (sub_pos.2 hz')]
+  linarith [mul_pos (mul_pos hx0' hx0') (sub_pos.2 hz')]
 
 end HRT
 
