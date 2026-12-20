@@ -36,7 +36,7 @@ theorem hausdorffEDist_effExceptionalSet_le (hd : 1 ≤ d) {m : ℕ} (hm : 2 ≤
           hausdorffEDist (exceptionalSet f V) (effExceptionalSet f V ε) ≤
             ENNReal.ofReal (C * ε ^ (1 / (m ^ 2 : ℝ))) :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact HRT.Provider.hausdorffEDist_effExceptionalSet_le hd hm hr hκ0 hκ1
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

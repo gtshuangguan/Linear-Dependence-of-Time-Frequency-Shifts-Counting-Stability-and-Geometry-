@@ -7,7 +7,7 @@ CONVENTIONS: inner product linear in the first slot (source L249; Lean `inner` i
 STANDING_ASSUMPTIONS: -
 EXTERNAL_POLICY: cited results are EXTERNAL nodes; each must be proved in Lean (no axioms) before any dependent node is credited
 FROZEN_ANCHORS: prop:indep, thm:count, cor:ae, cor:rank, prop:superadd, lem:kyfan, thm:gram-projections, prop:localization, prop:hrt-equiv, thm:hrt-volume, prop:counting-covering, cor:quant.dist-sum, cor:quant.in-particular, cor:measure, sec2.3#gram-eig, sec4#Rf, prop:gauss-eig.lower, prop:gauss-eig.order, cor:gauss-measure.bound, cor:gauss-measure.sharp, prop:gauss-nondeg, sec4.1#gauss-norm, thm:global, thm:global#loj, prop:gauss-hausdorff, prop:gauss-hausdorff#loj, prop:gauss-hausdorff#sharp, prop:ellipsoid, cor:total-volume, sec5.2#gauss-shift-order, sec5.2#hermite-M0, sec1#H1-weak, sec5.2#Vm-dim
-FROZEN_MANIFEST: manifest/frozen-anchors.json | sha256:c28910adced1719af66e0f66e351d8ac918a31c618842ac3c42b26e9653c5f0d
+FROZEN_MANIFEST: manifest/frozen-anchors.json | sha256:48bdbefe17d3e93807c57fd3a85ad9a8ee2d211ebed2d8dcb7ac9ba60d52735f
 WRITER: orchestrator-session-01R5qLAp
 GLOBAL_REVIEWER: -
 GLOBAL_REVIEW_REF: -
@@ -2096,10 +2096,10 @@ ROUTE_FOR: -
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: orchestrator-session-01R5qLAp
 REVIEWER: -
-LEAN_STATUS: EXTERNAL
-LEAN_REF: HRT.LojasiewiczGradientInequality
-LEAN_NOTE: frozen as a proposition (definition anchor LojasiewiczGradientInequality_v1, R24, D-22); not proved in Lean and not an axiom; used only as the hypothesis hL of the #loj anchors
-NOTE: Cited at L1234 as [Loj63, Loj84, Kur98]. By EXTERNAL_POLICY no dependent source node is credited until it is proved in Lean.
+LEAN_STATUS: PROVED_EXTERNAL
+LEAN_REF: HRT.Loj.lojasiewiczGradientInequality
+LEAN_NOTE: the frozen proposition LojasiewiczGradientInequality (definition anchor LojasiewiczGradientInequality_v1, R24, D-22) is proved in HRTLean/Infra/LojasiewiczProof.lean from Real.exists_lojasiewicz_gradient_of_analyticAt in vendor/PaperLib (google-deepmind/formal-papers 6fbdced1 on TauCeti v4.37.0), route PR-23; standard axioms only
+NOTE: Cited at L1234 as [Loj63, Loj84, Kur98]. By EXTERNAL_POLICY no dependent source node is credited until it is proved in Lean; it is proved in Lean by route PR-23 (2026-12-20).
 
 NODE: sec1#H1-weak
 KIND: claim
@@ -2169,8 +2169,9 @@ FROZEN_DECL: HRT.hausdorffEDist_effExceptionalSet_le
 FROZEN_ANCHOR_ID: hausdorffEDist_effExceptionalSet_le_v1
 FROZEN_ABI_SHA256: b38e7e1da8b32ddc7a5dc0c45d8445cd467836956bd7429814cd1abdce0afc45
 DEPS: ext:lojasiewicz, thm:gram-projections, lem:kyfan, cor:measure, sec4#packing
-ROUTES: -
+ROUTES: thm:global#pr23
 ROUTE_FOR: -
+EDGE: thm:global#pr23 | external:HRTLean-DEVIATIONS#PR-23 | Lean route
 EDGE: ext:lojasiewicz | source/arxiv_version.tex#thm:global-proof@L1234-L1235 | nabla h nonzero near the zero set of the analytic h
 EDGE: thm:gram-projections | source/arxiv_version.tex#thm:global-proof@L1238-L1240 | Riesz lower bound for the shifted V_{u_z}u_z on Q
 EDGE: lem:kyfan | source/arxiv_version.tex#thm:global-proof@L1243-L1248 | lambda_N(A) <= sum_j h(z_j)
@@ -2179,10 +2180,38 @@ EDGE: sec4#packing | source/arxiv_version.tex#thm:global-proof@L1253-L1258 | m^2
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: orchestrator-session-01R5qLAp
 REVIEWER: -
-LEAN_STATUS: FROZEN_UNPROVED
+LEAN_STATUS: PROVED
 LEAN_REF: HRT.hausdorffEDist_effExceptionalSet_le
-LEAN_NOTE: DRAFT_SORRY by ruling R24: needs the Lojasiewicz inequality in Lean; the relative version is thm:global#loj
-NOTE: Frozen as printed; one of the two allowlisted Phase 4 sorrys (D-22). Theorem D (1) is this node at kappa = 1/2 (S-4).
+LEAN_NOTE: sealed 2026-12-20 (by exact HRT.Provider.hausdorffEDist_effExceptionalSet_le hd hm hr hk0 hk1); route PR-23 (thm:global#pr23)
+NOTE: Frozen as printed. Was DRAFT_SORRY by ruling R24 until route PR-23 (D-22). Theorem D (1) is this node at kappa = 1/2 (S-4).
+
+NODE: thm:global#pr23
+KIND: route
+TITLE: Theorem 5.1, Lean route PR-23: thm:global#loj applied to the Lean proof of the Lojasiewicz gradient inequality
+STATEMENT_SOURCE: source/arxiv_version.tex#thm:global@L1200-L1205
+PROOF_SOURCE: external:HRTLean-DEVIATIONS#PR-23
+CONTRACT_ID: src.thm:global#pr23
+CONTRACT_VERSION: 1
+SOURCE_HYPOTHESES: d >= 1; m >= 2; 0 < r; 0 < kappa < 1; ||f|| = 1; kappa <= abs(V_f f) on B_r; dim V = m; E nonempty
+SOURCE_QUANTIFIERS: for all d, m, r, kappa; exists C; for all f, V; exists eps_0; for all 0 < eps < eps_0
+SOURCE_CONCLUSION: d_H(E(f,V), E_eps(f,V)) <= C eps^{1/m^2}
+CONSTANT_SCOPE: C depends on d, m, r, kappa
+FROZEN_FILE: -
+FROZEN_DECL: -
+FROZEN_ANCHOR_ID: -
+FROZEN_ABI_SHA256: -
+DEPS: thm:global#loj, ext:lojasiewicz
+ROUTES: -
+ROUTE_FOR: thm:global
+EDGE: thm:global#loj | external:HRTLean-DEVIATIONS#PR-23 | the sealed relative theorem with hypothesis hL
+EDGE: ext:lojasiewicz | external:HRTLean-DEVIATIONS#PR-23 | discharges hL
+TOPOLOGY_STATUS: PROPOSED
+EXTRACTOR: orchestrator-session-01R5qLAp
+REVIEWER: -
+LEAN_STATUS: PROVED_HELPER_BY_ROUTE
+LEAN_REF: HRT.Provider.hausdorffEDist_effExceptionalSet_le, HRT.Loj.lojasiewiczGradientInequality
+LEAN_NOTE: provider body is _root_.HRT.hausdorffEDist_effExceptionalSet_le_of_lojasiewicz HRT.Loj.lojasiewiczGradientInequality hd hm hr hk0 hk1
+NOTE: Not in the source; added for the Lean proof (ledger row PR-23).
 
 NODE: thm:global#l2ball
 KIND: route
@@ -2258,18 +2287,47 @@ FROZEN_DECL: HRT.hausdorffEDist_effExceptionalSet_gaussWin_le
 FROZEN_ANCHOR_ID: hausdorffEDist_effExceptionalSet_gaussWin_le_v1
 FROZEN_ABI_SHA256: 6615e441faf1ce38393277a20c093a444fc1dcd1e7d0125a16c9bdc17447eb24
 DEPS: eq:hermite-coef, ext:lojasiewicz, cor:gauss-measure.bound
-ROUTES: -
+ROUTES: prop:gauss-hausdorff#pr23
 ROUTE_FOR: -
+EDGE: prop:gauss-hausdorff#pr23 | external:HRTLean-DEVIATIONS#PR-23 | Lean route
 EDGE: eq:hermite-coef | source/arxiv_version.tex#prop:gauss-hausdorff-proof@L1305-L1305 | dist(pi(z)g_d,V)^2 is real analytic
 EDGE: ext:lojasiewicz | source/arxiv_version.tex#prop:gauss-hausdorff-proof@L1305-L1305 | the Lojasiewicz argument of Theorem 5.1
 EDGE: cor:gauss-measure.bound | source/arxiv_version.tex#prop:gauss-hausdorff-proof@L1305-L1305 | delta-separated subsets have at most m points
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: orchestrator-session-01R5qLAp
 REVIEWER: -
-LEAN_STATUS: FROZEN_UNPROVED
+LEAN_STATUS: PROVED
 LEAN_REF: HRT.hausdorffEDist_effExceptionalSet_gaussWin_le
-LEAN_NOTE: DRAFT_SORRY by ruling R24; the relative version is prop:gauss-hausdorff#loj
-NOTE: Frozen as printed; one of the two allowlisted Phase 4 sorrys (D-22).
+LEAN_NOTE: sealed 2026-12-20 (by exact HRT.Provider.hausdorffEDist_effExceptionalSet_gaussWin_le hd hm); route PR-23 (prop:gauss-hausdorff#pr23)
+NOTE: Frozen as printed. Was DRAFT_SORRY by ruling R24 until route PR-23 (D-22).
+
+NODE: prop:gauss-hausdorff#pr23
+KIND: route
+TITLE: Proposition 5.2 rate, Lean route PR-23: prop:gauss-hausdorff#loj applied to the Lean proof of the Lojasiewicz gradient inequality
+STATEMENT_SOURCE: source/arxiv_version.tex#prop:gauss-hausdorff@L1296-L1300
+PROOF_SOURCE: external:HRTLean-DEVIATIONS#PR-23
+CONTRACT_ID: src.prop:gauss-hausdorff#pr23
+CONTRACT_VERSION: 1
+SOURCE_HYPOTHESES: d >= 1; m >= 2; dim V = m; E(g_d,V) nonempty
+SOURCE_QUANTIFIERS: for all d, m; exists C; for all V; exists eps_0; for all 0 < eps < eps_0
+SOURCE_CONCLUSION: d_H(E(g_d,V), E_eps(g_d,V)) <= C eps^{1/m}
+CONSTANT_SCOPE: C depends on d and m
+FROZEN_FILE: -
+FROZEN_DECL: -
+FROZEN_ANCHOR_ID: -
+FROZEN_ABI_SHA256: -
+DEPS: prop:gauss-hausdorff#loj, ext:lojasiewicz
+ROUTES: -
+ROUTE_FOR: prop:gauss-hausdorff
+EDGE: prop:gauss-hausdorff#loj | external:HRTLean-DEVIATIONS#PR-23 | the sealed relative proposition with hypothesis hL
+EDGE: ext:lojasiewicz | external:HRTLean-DEVIATIONS#PR-23 | discharges hL
+TOPOLOGY_STATUS: PROPOSED
+EXTRACTOR: orchestrator-session-01R5qLAp
+REVIEWER: -
+LEAN_STATUS: PROVED_HELPER_BY_ROUTE
+LEAN_REF: HRT.Provider.hausdorffEDist_effExceptionalSet_gaussWin_le, HRT.Loj.lojasiewiczGradientInequality
+LEAN_NOTE: provider body is _root_.HRT.hausdorffEDist_effExceptionalSet_gaussWin_le_of_lojasiewicz HRT.Loj.lojasiewiczGradientInequality hd hm
+NOTE: Not in the source; added for the Lean proof (ledger row PR-23).
 
 NODE: prop:gauss-hausdorff#analytic
 KIND: route
@@ -2582,16 +2640,16 @@ Regenerated by `proof_depgraph.py`; do not hand-edit.
 
 ### Dashboard
 
-* Total nodes: **92**
+* Total nodes: **94**
 * Frozen anchors: **33**
-* Versioned statement contracts: **92**
-* Total edges: **165**
-* Root-closure nodes: **92**
+* Versioned statement contracts: **94**
+* Total edges: **171**
+* Root-closure nodes: **94**
 * Dependency leaves in root closure: **29**
 * Assumption boundary leaves: **0**
 * External boundary leaves: **9**
-* Alternative routes: **20**
-* Topology review queue: **92**
+* Alternative routes: **22**
+* Topology review queue: **94**
 * Explicit source gaps: **0**
 
 ### Roots
@@ -2677,6 +2735,7 @@ Regenerated by `proof_depgraph.py`; do not hand-edit.
 * `prop:gauss-hausdorff` [PROPOSED] — Proposition 5.2, rate: d_H(E(g_d,V), E_eps(g_d,V)) <= C eps^{1/m}
 * `prop:gauss-hausdorff#analytic` [PROPOSED] — Proposition 5.2 rate assuming Lojasiewicz, Lean route PR-21: phi = dist^2 analytic via the exponential series, Theorem 4.3 cover
 * `prop:gauss-hausdorff#loj` [PROPOSED] — Proposition 5.2 rate assuming the Lojasiewicz gradient inequality (hypothesis hL)
+* `prop:gauss-hausdorff#pr23` [PROPOSED] — Proposition 5.2 rate, Lean route PR-23: prop:gauss-hausdorff#loj applied to the Lean proof of the Lojasiewicz gradient inequality
 * `prop:gauss-hausdorff#sharp` [PROPOSED] — Proposition 5.2, the exponent 1/m is sharp: some m-dimensional V has d_H >= c eps^{1/m}
 * `prop:gauss-hausdorff#sharp-source` [PROPOSED] — Proposition 5.2 sharpness, source route: V_m = span h_{(k,0,...,0)} and Remark 4.4
 * `prop:gauss-hausdorff#sharp-witness` [PROPOSED] — Proposition 5.2 sharpness, Lean route PR-22: witness V_m = span{x_1^k g_d : k < m}, Taylor bound along (t e_1, 0)
@@ -2714,6 +2773,7 @@ Regenerated by `proof_depgraph.py`; do not hand-edit.
 * `thm:global` [PROPOSED] — Theorem 5.1 (Theorem D (1)): d_H(E, E_eps) <= C eps^{1/m^2} for 0 < eps < eps_0(f,V)
 * `thm:global#l2ball` [PROPOSED] — Theorem 5.1 assuming Lojasiewicz, Lean route PR-20: squared distance in L^2(B_r), Riesz bound, packing, gap argument
 * `thm:global#loj` [PROPOSED] — Theorem 5.1 assuming the Lojasiewicz gradient inequality (hypothesis hL)
+* `thm:global#pr23` [PROPOSED] — Theorem 5.1, Lean route PR-23: thm:global#loj applied to the Lean proof of the Lojasiewicz gradient inequality
 * `thm:gram-projections` [PROPOSED] — Theorem 3.3: A = (|<pi(z_i)f, pi(z_j)f>|^2) >= beta I_N with explicit beta
 * `thm:gram-projections#cAc` [PROPOSED] — <Ac,c> = int |V_ff(w)|^2 |sum_j c_j e^{2 pi i omega(z_j,w)}|^2 dw
 * `thm:gram-projections#dual` [PROPOSED] — |c_i| int phi <= ||F||_{L^2(Q)} ||psi_i||_{L^2}
@@ -2820,6 +2880,7 @@ Regenerated by `proof_depgraph.py`; do not hand-edit.
 * `prop:gauss-hausdorff` [PROPOSED] — Proposition 5.2, rate: d_H(E(g_d,V), E_eps(g_d,V)) <= C eps^{1/m}
 * `prop:gauss-hausdorff#analytic` [PROPOSED] — Proposition 5.2 rate assuming Lojasiewicz, Lean route PR-21: phi = dist^2 analytic via the exponential series, Theorem 4.3 cover
 * `prop:gauss-hausdorff#loj` [PROPOSED] — Proposition 5.2 rate assuming the Lojasiewicz gradient inequality (hypothesis hL)
+* `prop:gauss-hausdorff#pr23` [PROPOSED] — Proposition 5.2 rate, Lean route PR-23: prop:gauss-hausdorff#loj applied to the Lean proof of the Lojasiewicz gradient inequality
 * `prop:gauss-hausdorff#sharp` [PROPOSED] — Proposition 5.2, the exponent 1/m is sharp: some m-dimensional V has d_H >= c eps^{1/m}
 * `prop:gauss-hausdorff#sharp-source` [PROPOSED] — Proposition 5.2 sharpness, source route: V_m = span h_{(k,0,...,0)} and Remark 4.4
 * `prop:gauss-hausdorff#sharp-witness` [PROPOSED] — Proposition 5.2 sharpness, Lean route PR-22: witness V_m = span{x_1^k g_d : k < m}, Taylor bound along (t e_1, 0)
@@ -2857,6 +2918,7 @@ Regenerated by `proof_depgraph.py`; do not hand-edit.
 * `thm:global` [PROPOSED] — Theorem 5.1 (Theorem D (1)): d_H(E, E_eps) <= C eps^{1/m^2} for 0 < eps < eps_0(f,V)
 * `thm:global#l2ball` [PROPOSED] — Theorem 5.1 assuming Lojasiewicz, Lean route PR-20: squared distance in L^2(B_r), Riesz bound, packing, gap argument
 * `thm:global#loj` [PROPOSED] — Theorem 5.1 assuming the Lojasiewicz gradient inequality (hypothesis hL)
+* `thm:global#pr23` [PROPOSED] — Theorem 5.1, Lean route PR-23: thm:global#loj applied to the Lean proof of the Lojasiewicz gradient inequality
 * `thm:gram-projections` [PROPOSED] — Theorem 3.3: A = (|<pi(z_i)f, pi(z_j)f>|^2) >= beta I_N with explicit beta
 * `thm:gram-projections#cAc` [PROPOSED] — <Ac,c> = int |V_ff(w)|^2 |sum_j c_j e^{2 pi i omega(z_j,w)}|^2 dw
 * `thm:gram-projections#dual` [PROPOSED] — |c_i| int phi <= ||F||_{L^2(Q)} ||psi_i||_{L^2}

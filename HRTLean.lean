@@ -46,6 +46,7 @@ public import HRTLean.Frozen.Prop42Lower
 public import HRTLean.Frozen.Prop42Order
 public import HRTLean.Frozen.Prop46
 public import HRTLean.Frozen.Prop48
+public import HRTLean.Frozen.Prop52Rate
 public import HRTLean.Frozen.Prop52RateLoj
 public import HRTLean.Frozen.Prop52Sharp
 public import HRTLean.Frozen.Prop53
@@ -57,6 +58,7 @@ public import HRTLean.Frozen.Thm410
 public import HRTLean.Frozen.Thm43
 public import HRTLean.Frozen.Thm43Sharp
 public import HRTLean.Frozen.Thm47
+public import HRTLean.Frozen.Thm51
 public import HRTLean.Frozen.Thm51Loj
 public import HRTLean.Infra.Character
 public import HRTLean.Infra.CountingFn
@@ -72,6 +74,7 @@ public import HRTLean.Infra.GaussSharp
 public import HRTLean.Infra.GaussUpper
 public import HRTLean.Infra.GramBeta
 public import HRTLean.Infra.Lojasiewicz
+public import HRTLean.Infra.LojasiewiczProof
 public import HRTLean.Infra.Moyal
 public import HRTLean.Infra.Packing
 public import HRTLean.Infra.SobolevFourier
@@ -99,6 +102,7 @@ public import HRTLean.Provider.Prop42Lower
 public import HRTLean.Provider.Prop42Order
 public import HRTLean.Provider.Prop46
 public import HRTLean.Provider.Prop48
+public import HRTLean.Provider.Prop52Rate
 public import HRTLean.Provider.Prop52RateLoj
 public import HRTLean.Provider.Prop52Sharp
 public import HRTLean.Provider.Prop53
@@ -110,4 +114,5 @@ public import HRTLean.Provider.Thm410
 public import HRTLean.Provider.Thm43
 public import HRTLean.Provider.Thm43Sharp
 public import HRTLean.Provider.Thm47
+public import HRTLean.Provider.Thm51
 public import HRTLean.Provider.Thm51Loj
