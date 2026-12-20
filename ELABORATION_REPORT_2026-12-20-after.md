@@ -207,8 +207,8 @@ pairs.
 Seal checks on `d7cd059`: build 0 errors; frozen-anchor guard OK; module check PASS; duplicate
 names PASSED; graph gate exit 0; `git diff 551cf7f d7cd059 -- HRTLean/Frozen manifest` empty;
 ABI 60/60; `check_trust_base.py`: token scan OK (157 files), closure walk OK (61 roots, standard
-axioms only, 279 supplying modules, the same count as before the cleanup); leanchecker replay:
-see the commit that follows this report.
+axioms only, 279 supplying modules, the same count as before the cleanup), leanchecker replay
+279/279 modules pass: TRUST-BASE CHECK OK.
 
 ## 12. Pointers
 
