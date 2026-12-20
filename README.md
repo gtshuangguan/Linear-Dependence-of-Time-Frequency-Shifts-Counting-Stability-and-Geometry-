@@ -5,7 +5,8 @@ Stability, and Geometry* (Guan, Okoudjou, Ren), following the frozen-anchor work
 Scott Armstrong's LeanAutoformalizationSkills (`lean-orchestrator`, `lean-statement-audit`).
 
 - Pinned source: `source/arxiv_version.tex` (hash in `source/SHA256SUMS`).
-- Toolchain: Lean 4.37.1, Mathlib v4.37.1. Every Lean file is a module.
+- Toolchain: Lean 4.37.1, Mathlib v4.37.1, and TauCeti v4.37.0 for the vendored Łojasiewicz
+  proof (`vendor/PaperLib/`, route PR-23). Every Lean file is a module.
 
 ## Status (2026-12-20)
 
@@ -78,12 +79,12 @@ the whole-phase closure check), and their findings are resolved.
 | Paper | Lean export | State |
 |---|---|---|
 | H¹, K_M, V_m (definitions) | `HRT.memH1`, `HRT.ellipsoid`, `HRT.hermiteSpan` | FROZEN |
-| Łojasiewicz gradient inequality (external input, l.1234) | `HRT.LojasiewiczGradientInequality` | FROZEN proposition, not proved here (R24) |
+| Łojasiewicz gradient inequality (external input, l.1234) | `HRT.LojasiewiczGradientInequality` | FROZEN proposition (R24); PROVED as `HRT.Loj.lojasiewiczGradientInequality` from DeepMind's PaperLib (route PR-23) |
 | H¹ by weak derivatives (companion) | `HRT.memH1_iff_lineDeriv` | PROVED (sealed, independent seal audit PASS) |
 | dim V_m = m (companion) | `HRT.finrank_hermiteSpan` | PROVED (sealed at freeze) |
-| Thm 5.1 (Theorem D (1), general window) | `HRT.hausdorffEDist_effExceptionalSet_le` | FROZEN, OPEN (needs Łojasiewicz) |
+| Thm 5.1 (Theorem D (1), general window) | `HRT.hausdorffEDist_effExceptionalSet_le` | PROVED (sealed, route PR-23; independent seal audit pending) |
 | Thm 5.1 assuming Łojasiewicz | `HRT.hausdorffEDist_effExceptionalSet_le_of_lojasiewicz` | PROVED relative to Łojasiewicz (hypothesis `hL`, R24; sealed, independent seal audit PASS) |
-| Prop 5.2, rate ε^{1/m} | `HRT.hausdorffEDist_effExceptionalSet_gaussWin_le` | FROZEN, OPEN (needs Łojasiewicz) |
+| Prop 5.2, rate ε^{1/m} | `HRT.hausdorffEDist_effExceptionalSet_gaussWin_le` | PROVED (sealed, route PR-23; independent seal audit pending) |
 | Prop 5.2, rate assuming Łojasiewicz | `HRT.hausdorffEDist_effExceptionalSet_gaussWin_le_of_lojasiewicz` | PROVED relative to Łojasiewicz (hypothesis `hL`, R24; sealed, independent seal audit PASS) |
 | Prop 5.2, 1/m is sharp | `HRT.exists_le_hausdorffEDist_effExceptionalSet_gaussWin` | PROVED (sealed, independent seal audit PASS) |
 | Prop 5.3 (Theorem D (2)) | `HRT.tendsto_hausdorffEDist_ellipsoid` | PROVED (sealed, independent seal audit PASS) |
@@ -94,15 +95,20 @@ the whole-phase closure check), and their findings are resolved.
 Rulings R19–R29: `docs/approvals/2026-12-19-phase4.md`, `docs/DEVIATIONS.md` (D-17 to D-26,
 S-4). The author chose to prove all of Theorem D except the Łojasiewicz step: Theorem 5.1 and
 the rate in Proposition 5.2 stay open as printed, and their `_of_lojasiewicz` forms, which take
-`LojasiewiczGradientInequality` as a hypothesis, are the ones Phase 4 proves. The DRAFT_SORRY
-anchors are not imported by `HRTLean.lean`, so the library root has no `sorry`.
+`LojasiewiczGradientInequality` as a hypothesis, are the ones Phase 4 proved first.
+
+On 2026-12-20 the author approved route PR-23 (`docs/approvals/2026-12-19-routes.md`, fifth
+approval): the Łojasiewicz gradient inequality is proved in Lean by Google DeepMind's PaperLib
+(`Real.exists_lojasiewicz_gradient_of_analyticAt`, Apache-2.0, vendored with 6 port fixes under
+`vendor/PaperLib/`, see its `NOTICE.md`), and Theorem 5.1 and the Prop 5.2 rate are the
+`_of_lojasiewicz` anchors applied to that proof. Every Phase 4 anchor is now sealed and the
+project has no `sorry`. The trust base now includes the TauCeti library (v4.37.0) and the 41
+vendored PaperLib files; both use only `propext`, `Classical.choice` and `Quot.sound`.
 
 Proof routes PR-19 to PR-22 are author-approved (`docs/approvals/2026-12-19-routes.md`, fourth
-approval). Every Phase 4 anchor except the two open ones is sealed, and every sealed export uses
-only `propext`, `Classical.choice` and `Quot.sound`. The independent seal audit
+approval), and every export uses only `propext`, `Classical.choice` and `Quot.sound`. The
+independent seal audit of the first eight Phase 4 seals
 (`docs/audits/2026-12-20-phase4-seal-audit.md`) passed; its three low findings are resolved.
-The two open statements stay open until the Łojasiewicz inequality is formalized; nothing sealed
-depends on them.
 
 ## Layout
 
@@ -110,6 +116,9 @@ depends on them.
   a theorem's proof body may change, and only to `by exact <provider export>`.
 - `HRTLean/Provider/` — proofs, below the anchors in the import graph.
 - `HRTLean/Infra/` — supporting lemmas.
+- `vendor/PaperLib/` — third-party Łojasiewicz proof from google-deepmind/formal-papers
+  (Apache-2.0, `LICENSE` and `NOTICE.md` there); only `HRTLean/Infra/LojasiewiczProof.lean`
+  imports it.
 - `manifest/frozen-anchors.json` — hashes, source ranges, approvals.
 - `docs/` — rulings and deviations, findings ledger, approvals, audits.
 - `scripts/` — guards from LeanAutoformalizationSkills (CC BY 4.0, see
