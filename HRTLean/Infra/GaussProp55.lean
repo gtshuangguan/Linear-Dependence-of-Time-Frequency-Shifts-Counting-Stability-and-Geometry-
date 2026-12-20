@@ -302,9 +302,9 @@ theorem norm_rem_sq_le (h : Phase d) (hh : ‖h‖ ≤ 1) :
         exact pow_le_pow_left₀ (abs_nonneg _) (abs_real_inner_le_norm b t) 2
       have h3 : ‖W‖ ^ 2 ≤ (s * r) ^ 2 := by
         rw [hW, Complex.sq_norm, Complex.normSq_add_mul_I, mul_pow, ← hab]
-        nlinarith
+        linarith
       exact (pow_le_pow_iff_left₀ (norm_nonneg _) (by positivity) two_ne_zero).1 h3
-    have ha2 : ‖a‖ ^ 2 ≤ s ^ 2 := by nlinarith [sq_nonneg ‖b‖]
+    have ha2 : ‖a‖ ^ 2 ≤ s ^ 2 := by linarith [sq_nonneg ‖b‖]
     set u : ℂ := (2 * π : ℂ) * W - ((π * ‖a‖ ^ 2 : ℝ) : ℂ) with hu
     have hun : ‖u‖ ≤ s * (π * (2 * r + 1)) := by
       calc ‖u‖ ≤ ‖(2 * π : ℂ) * W‖ + ‖((π * ‖a‖ ^ 2 : ℝ) : ℂ)‖ := norm_sub_le _ _
@@ -313,11 +313,11 @@ theorem norm_rem_sq_le (h : Phase d) (hh : ‖h‖ ≤ 1) :
             norm_num [abs_of_pos Real.pi_pos]
         _ ≤ 2 * π * (s * r) + π * s ^ 2 := by gcongr
         _ ≤ 2 * π * (s * r) + π * s := by
-            gcongr; nlinarith
+            gcongr; exact pow_le_of_le_one hs0 hh two_ne_zero
         _ = s * (π * (2 * r + 1)) := by ring
     set L := π * (2 * r + 1) with hL
     have hL0 : 0 ≤ L := by positivity
-    have huL : ‖u‖ ≤ L := hun.trans (by nlinarith)
+    have huL : ‖u‖ ≤ L := hun.trans (mul_le_of_le_one_left hL0 hh)
     have hX : (((Real.exp (-π * ‖a‖ ^ 2) : ℝ) : ℂ) * Complex.exp (2 * π * W) - 1 -
         (2 * π : ℂ) * W) = (Complex.exp u - ∑ n ∈ range 2, u ^ n / (n.factorial : ℂ)) -
           ((π * ‖a‖ ^ 2 : ℝ) : ℂ) := by
@@ -332,17 +332,19 @@ theorem norm_rem_sq_le (h : Phase d) (hh : ‖h‖ ≤ 1) :
       rw [hX]
       have hR := Complex.norm_exp_sub_sum_le_norm_mul_exp u 2
       have he : Real.exp ‖u‖ ≤ Real.exp π * Real.exp (2 * π * r) := by
-        rw [← Real.exp_add]; exact Real.exp_le_exp.2 (by nlinarith)
+        rw [← Real.exp_add]; exact Real.exp_le_exp.2 (by linarith)
       have hpa : ‖((π * ‖a‖ ^ 2 : ℝ) : ℂ)‖ ≤ π * s ^ 2 := by
         rw [Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg (by positivity)]
         gcongr
       have hu2 : ‖u‖ ^ 2 ≤ s ^ 2 * (4 * π ^ 2 * (1 + r) ^ 2) := by
         calc ‖u‖ ^ 2 ≤ (s * (π * (2 * r + 1))) ^ 2 := by gcongr
           _ ≤ s ^ 2 * (4 * π ^ 2 * (1 + r) ^ 2) := by
-              rw [mul_pow]; gcongr; nlinarith [Real.pi_pos]
+              rw [mul_pow]; gcongr
+              exact (pow_le_pow_left₀ (by positivity) (mul_le_mul_of_nonneg_left
+                (by linarith : 2 * r + 1 ≤ 2 * (1 + r)) Real.pi_pos.le) 2).trans_eq (by ring)
       have h1 : 1 ≤ (1 + r) ^ 2 * Real.exp (2 * π * r) := by
         have := Real.one_le_exp (by positivity : 0 ≤ 2 * π * r)
-        nlinarith [sq_nonneg r]
+        exact one_le_mul_of_one_le_of_one_le (one_le_pow₀ (by linarith)) this
       calc ‖(Complex.exp u - ∑ n ∈ range 2, u ^ n / (n.factorial : ℂ)) -
             ((π * ‖a‖ ^ 2 : ℝ) : ℂ)‖
           ≤ ‖u‖ ^ 2 * Real.exp ‖u‖ + π * s ^ 2 := (norm_sub_le _ _).trans (add_le_add hR hpa)
