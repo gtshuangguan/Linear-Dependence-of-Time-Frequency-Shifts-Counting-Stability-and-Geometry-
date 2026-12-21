@@ -3,7 +3,7 @@
 A complete, machine-checked proof of the main theorems of
 
 > S. Guan, K. A. Okoudjou and F. Ren, *Linear Dependence of Time-Frequency Shifts: Counting,
-> Stability, and Geometry*
+> Stability, and Geometry* https://arxiv.org/abs/2612.29997
 
 (the version formalized is pinned as [source/arxiv_version.tex](source/arxiv_version.tex),
 with its hash in [source/SHA256SUMS](source/SHA256SUMS)), together with the principal
