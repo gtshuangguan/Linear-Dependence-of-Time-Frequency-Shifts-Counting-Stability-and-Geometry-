@@ -18,7 +18,7 @@ $V \subset L^2(\mathbb R^d)$ of dimension $m$ it studies the exceptional set and
 effective version,
 
 $$\mathcal E(f,V) = \lbrace z \in \mathbb R^{2d} : \pi(z)f \in V \rbrace, \qquad
-\mathcal E_\varepsilon(f,V) = \lbrace z \in \mathbb R^{2d} : \operatorname{dist}(\pi(z)f, V)
+\mathcal E_\varepsilon(f,V) = \lbrace z \in \mathbb R^{2d} : \text{dist}(\pi(z)f, V)
 \le \varepsilon \rbrace .$$
 
 It proves that $\mathcal E(f,V)$ has at most $m^2 - 1$ points, gives covering and volume
