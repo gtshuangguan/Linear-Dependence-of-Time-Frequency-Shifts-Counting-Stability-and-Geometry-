@@ -125,7 +125,7 @@ The statements use the following definitions, all in
 | `tfShift z` | $\pi(a,b) f(t) = e^{2\pi i b \cdot t} f(t-a)$ as a linear isometry of $L^2$, built from `translation` and `modulation` |
 | `stft g f w` | $V_g f(w) = \langle f, \pi(w) g \rangle$, linear in $f$; in Mathlib's convention this is `inner ℂ (tfShift w g) f` |
 | `exceptionalSet f V` | $\mathcal E(f,V) = \lbrace z : \pi(z) f \in V \rbrace$ |
-| `effExceptionalSet f V ε` | $\mathcal E_\varepsilon(f,V) = \lbrace z : \operatorname{dist}(\pi(z) f, V) \le \varepsilon \rbrace$ |
+| `effExceptionalSet f V ε` | $\mathcal E_\varepsilon(f,V) = \lbrace z : \text{dist}(\pi(z) f, V) \le \varepsilon \rbrace$ |
 | `gaborSpan f Λ` | the span of the finite Gabor system $\lbrace \pi(z) f : z \in \Lambda \rbrace$ |
 | `countingFn f m` | $N_{d,f}(m)$, the supremum in $\mathbb N \cup \lbrace \infty \rbrace$ of the number of points of $\mathcal E(f,V)$ over spans $V$ of finite Gabor systems with $\dim V = m$ |
 | `projTF f z` | $P_z$, the orthogonal projection onto the span of $\pi(z) f$ |
