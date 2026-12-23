@@ -274,7 +274,8 @@ theorem essExceptionalSet_twelvePoint_of_subset (f : L2 1) (hf : f ≠ 0) (I : F
 /-- The application of Proposition 3.10 to the twelve-point configuration of [13]. -/
 theorem essExceptionalSet_twelvePoint (f : L2 1) (hf : f ≠ 0) (Λ : Finset (Phase 1))
     (hΛ : (Λ : Set (Phase 1)) = (fun p : ℤ × ℤ =>
-      phasePt ((2 : ℝ) ^ (1 / 3 : ℝ) - 1 + p.1) ((((2 : ℝ) ^ (1 / 3 : ℝ)) ^ 2 - 1) / 2 + p.2 / 2)) ''
+      phasePt ((2 : ℝ) ^ (1 / 3 : ℝ) - 1 + p.1)
+        ((((2 : ℝ) ^ (1 / 3 : ℝ)) ^ 2 - 1) / 2 + p.2 / 2)) ''
         {(0, -4), (0, -2), (0, -1), (0, 0), (0, 1),
           (-1, -3), (-1, -2), (-1, -1), (-1, 0), (-1, 1), (-1, 2)})
     (h0 : 0 ∈ essExceptionalSet f Λ) :

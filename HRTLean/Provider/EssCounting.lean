@@ -117,8 +117,8 @@ theorem essCountingFn_attained (hd : 1 ≤ d) (f : L2 d) (hf : f ≠ 0) (m : ℕ
   have hlt := countingFn_lt_top hd f hf hm
   have hbdd : ∀ Λ : ι, (essExceptionalSet f Λ.1).encard ≤ countingFn f m := fun Λ =>
     le_self_add.trans (encard_essExceptionalSet_add_le f Λ.2.1 Λ.2.2)
-  obtain ⟨Λ, hΛ⟩ := ENat.exists_eq_iSup_of_lt_top (f := fun Λ : ι => (essExceptionalSet f Λ.1).encard)
-    ((iSup_le hbdd).trans_lt hlt)
+  obtain ⟨Λ, hΛ⟩ := ENat.exists_eq_iSup_of_lt_top
+    (f := fun Λ : ι => (essExceptionalSet f Λ.1).encard) ((iSup_le hbdd).trans_lt hlt)
   have hΛ' : (essExceptionalSet f Λ.1).encard = essCountingFn f m := hΛ.trans heq.symm
   refine ⟨⟨Λ.1, Λ.2.1, Λ.2.2, ?_, hΛ'⟩, ?_⟩
   · exact Set.encard_lt_top_iff.1 ((hbdd Λ).trans_lt hlt)

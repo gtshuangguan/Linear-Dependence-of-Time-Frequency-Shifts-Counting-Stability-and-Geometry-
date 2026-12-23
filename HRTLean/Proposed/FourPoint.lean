@@ -21,9 +21,9 @@ open MeasureTheory Filter Topology
 namespace HRT
 
 /-- Example 6.2: let `ζ = (ϑ - 1, (ϑ² - 1)/2)` with `ϑ = 2^{1/3}`, `p₁ = ζ`, `p₂ = ζ + (1,0)`,
-`p₃ = ζ + (0,1/2)` and `V = span {π(p₁)g, π(p₂)g, π(p₃)g}`. If `0 ∈ E(g,V)`, which holds for the window
-of [36], then `dim V = 3`, `E(g,V) = {0, p₁, p₂, p₃}`, the origin is the only essential exceptional
-point relative to `{p₁, p₂, p₃}`, and `N_{1,g}(3) = 4`. -/
+`p₃ = ζ + (0,1/2)` and `V = span {π(p₁)g, π(p₂)g, π(p₃)g}`. If `0 ∈ E(g,V)`, which holds for the
+window of [36], then `dim V = 3`, `E(g,V) = {0, p₁, p₂, p₃}`, the origin is the only essential
+exceptional point relative to `{p₁, p₂, p₃}`, and `N_{1,g}(3) = 4`. -/
 theorem exceptionalSet_fourPoint (g : L2 1) (hg : g ≠ 0) (p₁ p₂ p₃ : Phase 1)
     (hp₁ : p₁ = phasePt ((2 : ℝ) ^ (1 / 3 : ℝ) - 1) ((((2 : ℝ) ^ (1 / 3 : ℝ)) ^ 2 - 1) / 2))
     (hp₂ : p₂ = p₁ + phasePt 1 0) (hp₃ : p₃ = p₁ + phasePt 0 (1 / 2)) (Λ : Finset (Phase 1))
