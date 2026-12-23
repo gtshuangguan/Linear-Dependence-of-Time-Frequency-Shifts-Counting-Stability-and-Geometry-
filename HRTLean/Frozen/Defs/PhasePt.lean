@@ -1,0 +1,28 @@
+module
+
+public import Mathlib
+public import HRTLean.Frozen.Defs.Phase
+
+/-!
+# Points of the phase space ℝ²
+
+Frozen definition anchor (see `manifest/frozen-anchors.json`). Do not edit.
+-/
+
+@[expose] public section
+
+noncomputable section
+
+open MeasureTheory Filter
+
+namespace HRT
+
+/-- The point `(x, y)` of the phase space `ℝ²` (dimension one). -/
+def phasePt (x y : ℝ) : Phase 1 :=
+  WithLp.toLp 2 (EuclideanSpace.single 0 x, EuclideanSpace.single 0 y)
+
+end HRT
+
+end
+
+end

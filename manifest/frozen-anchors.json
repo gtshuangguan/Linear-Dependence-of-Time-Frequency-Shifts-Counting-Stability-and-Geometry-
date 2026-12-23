@@ -3579,6 +3579,1505 @@
     "frozen_paths": [],
     "audit_paths": []
    }
+  },
+  {
+   "id": "sympForm_v1",
+   "kind": "definition",
+   "author_approval": {
+    "approved_by": "Shuang Guan",
+    "approved_at": "2026-12-23",
+    "approval_ref": "docs/approvals/2026-12-23-update.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "sha256:b62d729daccbd4a58a713795a115bc911c846c2bb7c8dd5df4cb2de920d62328",
+    "range": "draft of 2026-12-23 (PDF, not in this repository): Section 2.1, p. 6"
+   },
+   "contract": {
+    "id": "paper.def.sympForm",
+    "version": "1"
+   },
+   "path": "HRTLean/Frozen/Defs/SympForm.lean",
+   "export": "HRT.sympForm",
+   "split_policy": {
+    "source_group": "paper.def.sympForm",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/approvals/2026-12-23-update.md"
+   },
+   "abi_sha256": "c0f41cc819d032640bc8c625255d280e34b462ceb4c8580da3e4418166968679",
+   "definition_closure": [
+    {
+     "path": "HRTLean/Frozen/Defs/Phase.lean",
+     "sha256": "bb7869a115bb32ba4e58faa3fb50f2d8fe602730ae511aad8f74196693131a7d"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Rd.lean",
+     "sha256": "a65bf2cc0e8fa78774301b35784662b0566b2497a975a55eb04f3cc0d9f0e35b"
+    }
+   ],
+   "state": "SEALED",
+   "full_file_sha256": "90c15815f4b060522c44f63f5bcdd4de2800988ea8dcf43e3775458d5c7d6947"
+  },
+  {
+   "id": "phasePt_v1",
+   "kind": "definition",
+   "author_approval": {
+    "approved_by": "Shuang Guan",
+    "approved_at": "2026-12-23",
+    "approval_ref": "docs/approvals/2026-12-23-update.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "sha256:b62d729daccbd4a58a713795a115bc911c846c2bb7c8dd5df4cb2de920d62328",
+    "range": "draft of 2026-12-23 (PDF, not in this repository): points of R^2, Section 3, p. 15, and Section 6, p. 34"
+   },
+   "contract": {
+    "id": "paper.def.phasePt",
+    "version": "1"
+   },
+   "path": "HRTLean/Frozen/Defs/PhasePt.lean",
+   "export": "HRT.phasePt",
+   "split_policy": {
+    "source_group": "paper.def.phasePt",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/approvals/2026-12-23-update.md"
+   },
+   "abi_sha256": "a6b4ef7dd53136993f06609c0fbb278fdb6cf1be3add4da0567f46e22d2dc20a",
+   "definition_closure": [
+    {
+     "path": "HRTLean/Frozen/Defs/Phase.lean",
+     "sha256": "bb7869a115bb32ba4e58faa3fb50f2d8fe602730ae511aad8f74196693131a7d"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Rd.lean",
+     "sha256": "a65bf2cc0e8fa78774301b35784662b0566b2497a975a55eb04f3cc0d9f0e35b"
+    }
+   ],
+   "state": "SEALED",
+   "full_file_sha256": "ede7ea79a706005a172531b52afb06da781869641428c443aa275bbb2d3df7bb"
+  },
+  {
+   "id": "essExceptionalSet_v1",
+   "kind": "definition",
+   "author_approval": {
+    "approved_by": "Shuang Guan",
+    "approved_at": "2026-12-23",
+    "approval_ref": "docs/approvals/2026-12-23-update.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "sha256:b62d729daccbd4a58a713795a115bc911c846c2bb7c8dd5df4cb2de920d62328",
+    "range": "draft of 2026-12-23 (PDF, not in this repository): Section 1.1, p. 3, and Section 3, p. 14"
+   },
+   "contract": {
+    "id": "paper.def.E_ess",
+    "version": "1"
+   },
+   "path": "HRTLean/Frozen/Defs/EssExceptionalSet.lean",
+   "export": "HRT.essExceptionalSet",
+   "split_policy": {
+    "source_group": "paper.def.E_ess",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/approvals/2026-12-23-update.md"
+   },
+   "abi_sha256": "24f09ca59a9225eddbf2be6b4cc8e037177b7bebb9ae1f961e66c4a05d48c865",
+   "definition_closure": [
+    {
+     "path": "HRTLean/Frozen/Defs/Character.lean",
+     "sha256": "ae5e799d839a904a2deeb2e38e7c62ade4bef0561bf8b59d0116379f9c892c1d"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/L2.lean",
+     "sha256": "74a99b8d13f0d161051935a6a8519e23f65dd78713c65ce40523965d7b786e75"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Modulation.lean",
+     "sha256": "5be56cf3faa31353ac1c89b8f6a0e21ba95ceb30000c4294d8cf23e92376d9d1"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Phase.lean",
+     "sha256": "bb7869a115bb32ba4e58faa3fb50f2d8fe602730ae511aad8f74196693131a7d"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Rd.lean",
+     "sha256": "a65bf2cc0e8fa78774301b35784662b0566b2497a975a55eb04f3cc0d9f0e35b"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/TfShift.lean",
+     "sha256": "ed84f49135c21c73abbbd3f2b0fd26c145a44f8aa319a1f39319d0c2224ddb01"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Translation.lean",
+     "sha256": "d04a424a4000536229bfd2237aaab2f68602844e33750acad0ad376c74d0518d"
+    }
+   ],
+   "state": "SEALED",
+   "full_file_sha256": "04de8ac180839ed0ea86bb270997a6cc3bdf65f6cc15e3b21f59240b1aa12169"
+  },
+  {
+   "id": "essCountingFn_v1",
+   "kind": "definition",
+   "author_approval": {
+    "approved_by": "Shuang Guan",
+    "approved_at": "2026-12-23",
+    "approval_ref": "docs/approvals/2026-12-23-update.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "sha256:b62d729daccbd4a58a713795a115bc911c846c2bb7c8dd5df4cb2de920d62328",
+    "range": "draft of 2026-12-23 (PDF, not in this repository): Section 3, p. 15"
+   },
+   "contract": {
+    "id": "paper.def.N_ess",
+    "version": "1"
+   },
+   "path": "HRTLean/Frozen/Defs/EssCountingFn.lean",
+   "export": "HRT.essCountingFn",
+   "split_policy": {
+    "source_group": "paper.def.N_ess",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/approvals/2026-12-23-update.md"
+   },
+   "abi_sha256": "c3778b5e0f83ba37872806df324a14ddd094bfc9f0515bc8db3335202720e14f",
+   "definition_closure": [
+    {
+     "path": "HRTLean/Frozen/Defs/Character.lean",
+     "sha256": "ae5e799d839a904a2deeb2e38e7c62ade4bef0561bf8b59d0116379f9c892c1d"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/EssExceptionalSet.lean",
+     "sha256": "04de8ac180839ed0ea86bb270997a6cc3bdf65f6cc15e3b21f59240b1aa12169"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/L2.lean",
+     "sha256": "74a99b8d13f0d161051935a6a8519e23f65dd78713c65ce40523965d7b786e75"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Modulation.lean",
+     "sha256": "5be56cf3faa31353ac1c89b8f6a0e21ba95ceb30000c4294d8cf23e92376d9d1"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Phase.lean",
+     "sha256": "bb7869a115bb32ba4e58faa3fb50f2d8fe602730ae511aad8f74196693131a7d"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Rd.lean",
+     "sha256": "a65bf2cc0e8fa78774301b35784662b0566b2497a975a55eb04f3cc0d9f0e35b"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/TfShift.lean",
+     "sha256": "ed84f49135c21c73abbbd3f2b0fd26c145a44f8aa319a1f39319d0c2224ddb01"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Translation.lean",
+     "sha256": "d04a424a4000536229bfd2237aaab2f68602844e33750acad0ad376c74d0518d"
+    }
+   ],
+   "state": "SEALED",
+   "full_file_sha256": "a13c8d1acd3ea411eb446b16fb6874b0c3cd592bfd5e11c8d6f425cee81253e7"
+  },
+  {
+   "id": "mem_essExceptionalSet_iff_v1",
+   "kind": "theorem",
+   "author_approval": {
+    "approved_by": "Shuang Guan",
+    "approved_at": "2026-12-23",
+    "approval_ref": "docs/approvals/2026-12-23-update.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "sha256:b62d729daccbd4a58a713795a115bc911c846c2bb7c8dd5df4cb2de920d62328",
+    "range": "draft of 2026-12-23 (PDF, not in this repository): Section 1.1, p. 3, \"Equivalently\""
+   },
+   "contract": {
+    "id": "paper2.sec1.1#ess-equivalent",
+    "version": "1"
+   },
+   "path": "HRTLean/Frozen/EssCharacterization.lean",
+   "export": "HRT.mem_essExceptionalSet_iff",
+   "implementation": {
+    "module": "HRTLean.Provider.EssPoints",
+    "export": "HRT.Provider.mem_essExceptionalSet_iff"
+   },
+   "split_policy": {
+    "source_group": "paper2.sec1.1#ess-equivalent",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/approvals/2026-12-23-update.md"
+   },
+   "abi_sha256": "01d17f82e5c67dbf09d64991737f269caed72e92504d71360c8e1765ef4f3b48",
+   "definition_closure": [
+    {
+     "path": "HRTLean/Frozen/Defs/Character.lean",
+     "sha256": "ae5e799d839a904a2deeb2e38e7c62ade4bef0561bf8b59d0116379f9c892c1d"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/EssExceptionalSet.lean",
+     "sha256": "04de8ac180839ed0ea86bb270997a6cc3bdf65f6cc15e3b21f59240b1aa12169"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/L2.lean",
+     "sha256": "74a99b8d13f0d161051935a6a8519e23f65dd78713c65ce40523965d7b786e75"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Modulation.lean",
+     "sha256": "5be56cf3faa31353ac1c89b8f6a0e21ba95ceb30000c4294d8cf23e92376d9d1"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Phase.lean",
+     "sha256": "bb7869a115bb32ba4e58faa3fb50f2d8fe602730ae511aad8f74196693131a7d"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Rd.lean",
+     "sha256": "a65bf2cc0e8fa78774301b35784662b0566b2497a975a55eb04f3cc0d9f0e35b"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/TfShift.lean",
+     "sha256": "ed84f49135c21c73abbbd3f2b0fd26c145a44f8aa319a1f39319d0c2224ddb01"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Translation.lean",
+     "sha256": "d04a424a4000536229bfd2237aaab2f68602844e33750acad0ad376c74d0518d"
+    }
+   ],
+   "state": "SEALED",
+   "prefix_sha256": "e3df2104d96756042162ffa48ab13ad4dd2c7134422991baaf612fb2a456f7c0",
+   "suffix_sha256": "0c7ddba2a5d4ea659cdf6b9cc0cd6e6d22c4651feb8d5210a05c485699939df9",
+   "draft_allowlist": {
+    "frozen_paths": [],
+    "audit_paths": []
+   }
+  },
+  {
+   "id": "linearIndepOn_tfShift_of_lattice_v1",
+   "kind": "theorem",
+   "author_approval": {
+    "approved_by": "Shuang Guan",
+    "approved_at": "2026-12-23",
+    "approval_ref": "docs/approvals/2026-12-23-update.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "sha256:b62d729daccbd4a58a713795a115bc911c846c2bb7c8dd5df4cb2de920d62328",
+    "range": "draft of 2026-12-23 (PDF, not in this repository): Section 3, p. 13, cited as [27]"
+   },
+   "contract": {
+    "id": "paper2.sec3#linnell-lattice",
+    "version": "1"
+   },
+   "path": "HRTLean/Frozen/LinnellLattice.lean",
+   "export": "HRT.linearIndepOn_tfShift_of_lattice",
+   "implementation": {
+    "module": "HRTLean.Provider.LatticeIndependence",
+    "export": "HRT.Provider.linearIndepOn_tfShift_of_lattice"
+   },
+   "split_policy": {
+    "source_group": "paper2.sec3#linnell-lattice",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/approvals/2026-12-23-update.md"
+   },
+   "abi_sha256": "b8744168a7049a8e0fc96871d8650d68525f2b1902adf31a902076b26f966aa0",
+   "definition_closure": [
+    {
+     "path": "HRTLean/Frozen/Defs/Character.lean",
+     "sha256": "ae5e799d839a904a2deeb2e38e7c62ade4bef0561bf8b59d0116379f9c892c1d"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/L2.lean",
+     "sha256": "74a99b8d13f0d161051935a6a8519e23f65dd78713c65ce40523965d7b786e75"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Modulation.lean",
+     "sha256": "5be56cf3faa31353ac1c89b8f6a0e21ba95ceb30000c4294d8cf23e92376d9d1"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Phase.lean",
+     "sha256": "bb7869a115bb32ba4e58faa3fb50f2d8fe602730ae511aad8f74196693131a7d"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Rd.lean",
+     "sha256": "a65bf2cc0e8fa78774301b35784662b0566b2497a975a55eb04f3cc0d9f0e35b"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/TfShift.lean",
+     "sha256": "ed84f49135c21c73abbbd3f2b0fd26c145a44f8aa319a1f39319d0c2224ddb01"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Translation.lean",
+     "sha256": "d04a424a4000536229bfd2237aaab2f68602844e33750acad0ad376c74d0518d"
+    }
+   ],
+   "state": "SEALED",
+   "prefix_sha256": "c83387d10aaf4c619e67f1d817a351f9a71099c2a739302fb0520cb7445e7774",
+   "suffix_sha256": "0c7ddba2a5d4ea659cdf6b9cc0cd6e6d22c4651feb8d5210a05c485699939df9",
+   "draft_allowlist": {
+    "frozen_paths": [],
+    "audit_paths": []
+   }
+  },
+  {
+   "id": "linearIndepOn_tfShift_of_collinear_v1",
+   "kind": "theorem",
+   "author_approval": {
+    "approved_by": "Shuang Guan",
+    "approved_at": "2026-12-23",
+    "approval_ref": "docs/approvals/2026-12-23-update.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "sha256:b62d729daccbd4a58a713795a115bc911c846c2bb7c8dd5df4cb2de920d62328",
+    "range": "draft of 2026-12-23 (PDF, not in this repository): Section 3, p. 13, before Theorem 3.9"
+   },
+   "contract": {
+    "id": "paper2.sec3#collinear",
+    "version": "1"
+   },
+   "path": "HRTLean/Frozen/CollinearShifts.lean",
+   "export": "HRT.linearIndepOn_tfShift_of_collinear",
+   "implementation": {
+    "module": "HRTLean.Provider.CollinearIndependence",
+    "export": "HRT.Provider.linearIndepOn_tfShift_of_collinear"
+   },
+   "split_policy": {
+    "source_group": "paper2.sec3#collinear",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/approvals/2026-12-23-update.md"
+   },
+   "abi_sha256": "b535f26331ab5defc437c1f4efa87695190c790408b10c9f298f97b099073105",
+   "definition_closure": [
+    {
+     "path": "HRTLean/Frozen/Defs/Character.lean",
+     "sha256": "ae5e799d839a904a2deeb2e38e7c62ade4bef0561bf8b59d0116379f9c892c1d"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/L2.lean",
+     "sha256": "74a99b8d13f0d161051935a6a8519e23f65dd78713c65ce40523965d7b786e75"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Modulation.lean",
+     "sha256": "5be56cf3faa31353ac1c89b8f6a0e21ba95ceb30000c4294d8cf23e92376d9d1"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Phase.lean",
+     "sha256": "bb7869a115bb32ba4e58faa3fb50f2d8fe602730ae511aad8f74196693131a7d"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Rd.lean",
+     "sha256": "a65bf2cc0e8fa78774301b35784662b0566b2497a975a55eb04f3cc0d9f0e35b"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/TfShift.lean",
+     "sha256": "ed84f49135c21c73abbbd3f2b0fd26c145a44f8aa319a1f39319d0c2224ddb01"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Translation.lean",
+     "sha256": "d04a424a4000536229bfd2237aaab2f68602844e33750acad0ad376c74d0518d"
+    }
+   ],
+   "state": "SEALED",
+   "prefix_sha256": "936d9e3eb0a0a5b056f87d14ec01cc779dd634279c0dfa94e3df230ecb13db01",
+   "suffix_sha256": "0c7ddba2a5d4ea659cdf6b9cc0cd6e6d22c4651feb8d5210a05c485699939df9",
+   "draft_allowlist": {
+    "frozen_paths": [],
+    "audit_paths": []
+   }
+  },
+  {
+   "id": "linearIndepOn_tfShift_of_card_le_three_v1",
+   "kind": "theorem",
+   "author_approval": {
+    "approved_by": "Shuang Guan",
+    "approved_at": "2026-12-23",
+    "approval_ref": "docs/approvals/2026-12-23-update.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "sha256:b62d729daccbd4a58a713795a115bc911c846c2bb7c8dd5df4cb2de920d62328",
+    "range": "draft of 2026-12-23 (PDF, not in this repository): Section 3, p. 13, cited as [20]"
+   },
+   "contract": {
+    "id": "paper2.sec3#three-shifts",
+    "version": "1"
+   },
+   "path": "HRTLean/Frozen/ThreeShifts.lean",
+   "export": "HRT.linearIndepOn_tfShift_of_card_le_three",
+   "implementation": {
+    "module": "HRTLean.Provider.SmallConfigurations",
+    "export": "HRT.Provider.linearIndepOn_tfShift_of_card_le_three"
+   },
+   "split_policy": {
+    "source_group": "paper2.sec3#three-shifts",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/approvals/2026-12-23-update.md"
+   },
+   "abi_sha256": "cee93fd249e61e63f9429845d0112efec15821f74067be67d6a6dc703732f613",
+   "definition_closure": [
+    {
+     "path": "HRTLean/Frozen/Defs/Character.lean",
+     "sha256": "ae5e799d839a904a2deeb2e38e7c62ade4bef0561bf8b59d0116379f9c892c1d"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/L2.lean",
+     "sha256": "74a99b8d13f0d161051935a6a8519e23f65dd78713c65ce40523965d7b786e75"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Modulation.lean",
+     "sha256": "5be56cf3faa31353ac1c89b8f6a0e21ba95ceb30000c4294d8cf23e92376d9d1"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Phase.lean",
+     "sha256": "bb7869a115bb32ba4e58faa3fb50f2d8fe602730ae511aad8f74196693131a7d"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Rd.lean",
+     "sha256": "a65bf2cc0e8fa78774301b35784662b0566b2497a975a55eb04f3cc0d9f0e35b"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/TfShift.lean",
+     "sha256": "ed84f49135c21c73abbbd3f2b0fd26c145a44f8aa319a1f39319d0c2224ddb01"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Translation.lean",
+     "sha256": "d04a424a4000536229bfd2237aaab2f68602844e33750acad0ad376c74d0518d"
+    }
+   ],
+   "state": "SEALED",
+   "prefix_sha256": "c996b418cf2a5c2cfd96e73b88e3e9ae05c7a2b7fba724b1eb29d786be0b076f",
+   "suffix_sha256": "0c7ddba2a5d4ea659cdf6b9cc0cd6e6d22c4651feb8d5210a05c485699939df9",
+   "draft_allowlist": {
+    "frozen_paths": [],
+    "audit_paths": []
+   }
+  },
+  {
+   "id": "exists_int_sympForm_eq_v1",
+   "kind": "theorem",
+   "author_approval": {
+    "approved_by": "Shuang Guan",
+    "approved_at": "2026-12-23",
+    "approval_ref": "docs/approvals/2026-12-23-update.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "sha256:b62d729daccbd4a58a713795a115bc911c846c2bb7c8dd5df4cb2de920d62328",
+    "range": "draft of 2026-12-23 (PDF, not in this repository): Lemma 3.8, p. 12"
+   },
+   "contract": {
+    "id": "paper2.lem3.8",
+    "version": "1"
+   },
+   "path": "HRTLean/Frozen/SympInteger.lean",
+   "export": "HRT.exists_int_sympForm_eq",
+   "implementation": {
+    "module": "HRTLean.Provider.SympInteger",
+    "export": "HRT.Provider.exists_int_sympForm_eq"
+   },
+   "split_policy": {
+    "source_group": "paper2.lem3.8",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/approvals/2026-12-23-update.md"
+   },
+   "abi_sha256": "3787c4bfc32c3a37fec8687a9e63b5ca2d49475d8d9629f0bf559de298a9c35a",
+   "definition_closure": [
+    {
+     "path": "HRTLean/Frozen/Defs/Character.lean",
+     "sha256": "ae5e799d839a904a2deeb2e38e7c62ade4bef0561bf8b59d0116379f9c892c1d"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/L2.lean",
+     "sha256": "74a99b8d13f0d161051935a6a8519e23f65dd78713c65ce40523965d7b786e75"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Modulation.lean",
+     "sha256": "5be56cf3faa31353ac1c89b8f6a0e21ba95ceb30000c4294d8cf23e92376d9d1"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Phase.lean",
+     "sha256": "bb7869a115bb32ba4e58faa3fb50f2d8fe602730ae511aad8f74196693131a7d"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Rd.lean",
+     "sha256": "a65bf2cc0e8fa78774301b35784662b0566b2497a975a55eb04f3cc0d9f0e35b"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/SympForm.lean",
+     "sha256": "90c15815f4b060522c44f63f5bcdd4de2800988ea8dcf43e3775458d5c7d6947"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/TfShift.lean",
+     "sha256": "ed84f49135c21c73abbbd3f2b0fd26c145a44f8aa319a1f39319d0c2224ddb01"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Translation.lean",
+     "sha256": "d04a424a4000536229bfd2237aaab2f68602844e33750acad0ad376c74d0518d"
+    }
+   ],
+   "state": "SEALED",
+   "prefix_sha256": "f55918b2dd06b142333be70dd1dd9ecdaaa3cef8ba0dd31463e1dc10b73a0416",
+   "suffix_sha256": "0c7ddba2a5d4ea659cdf6b9cc0cd6e6d22c4651feb8d5210a05c485699939df9",
+   "draft_allowlist": {
+    "frozen_paths": [],
+    "audit_paths": []
+   }
+  },
+  {
+   "id": "four_le_finrank_gaborSpan_v1",
+   "kind": "theorem",
+   "author_approval": {
+    "approved_by": "Shuang Guan",
+    "approved_at": "2026-12-23",
+    "approval_ref": "docs/approvals/2026-12-23-update.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "sha256:b62d729daccbd4a58a713795a115bc911c846c2bb7c8dd5df4cb2de920d62328",
+    "range": "draft of 2026-12-23 (PDF, not in this repository): Theorem 3.9, p. 13, first assertion"
+   },
+   "contract": {
+    "id": "paper2.thm3.9#five-shifts",
+    "version": "1"
+   },
+   "path": "HRTLean/Frozen/FiveShifts.lean",
+   "export": "HRT.four_le_finrank_gaborSpan",
+   "implementation": {
+    "module": "HRTLean.Provider.FivePoints",
+    "export": "HRT.Provider.four_le_finrank_gaborSpan"
+   },
+   "split_policy": {
+    "source_group": "paper2.thm3.9",
+    "mode": "INDEPENDENT_BY_AUTHOR",
+    "ruling_ref": "docs/approvals/2026-12-23-update.md"
+   },
+   "abi_sha256": "c1afda237904071672a16d7095fd8500c03a444b60392f0310ce5c43d52e7471",
+   "definition_closure": [
+    {
+     "path": "HRTLean/Frozen/Defs/Character.lean",
+     "sha256": "ae5e799d839a904a2deeb2e38e7c62ade4bef0561bf8b59d0116379f9c892c1d"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/GaborSpan.lean",
+     "sha256": "3ebe299d6d0ac9fc9ebce5e86f0a49fc4534fb141ac8e7d910c5c88a29508ff8"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/L2.lean",
+     "sha256": "74a99b8d13f0d161051935a6a8519e23f65dd78713c65ce40523965d7b786e75"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Modulation.lean",
+     "sha256": "5be56cf3faa31353ac1c89b8f6a0e21ba95ceb30000c4294d8cf23e92376d9d1"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Phase.lean",
+     "sha256": "bb7869a115bb32ba4e58faa3fb50f2d8fe602730ae511aad8f74196693131a7d"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Rd.lean",
+     "sha256": "a65bf2cc0e8fa78774301b35784662b0566b2497a975a55eb04f3cc0d9f0e35b"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/TfShift.lean",
+     "sha256": "ed84f49135c21c73abbbd3f2b0fd26c145a44f8aa319a1f39319d0c2224ddb01"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Translation.lean",
+     "sha256": "d04a424a4000536229bfd2237aaab2f68602844e33750acad0ad376c74d0518d"
+    }
+   ],
+   "state": "SEALED",
+   "prefix_sha256": "97d5e16532eaafcad36e34f592039a109af5a69113d20d4a5bf34dd5d61b0376",
+   "suffix_sha256": "0c7ddba2a5d4ea659cdf6b9cc0cd6e6d22c4651feb8d5210a05c485699939df9",
+   "draft_allowlist": {
+    "frozen_paths": [],
+    "audit_paths": []
+   }
+  },
+  {
+   "id": "countingFn_three_v1",
+   "kind": "theorem",
+   "author_approval": {
+    "approved_by": "Shuang Guan",
+    "approved_at": "2026-12-23",
+    "approval_ref": "docs/approvals/2026-12-23-update.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "sha256:b62d729daccbd4a58a713795a115bc911c846c2bb7c8dd5df4cb2de920d62328",
+    "range": "draft of 2026-12-23 (PDF, not in this repository): Theorem 3.9, p. 13, value of N_{1,f}(3)"
+   },
+   "contract": {
+    "id": "paper2.thm3.9#value",
+    "version": "1"
+   },
+   "path": "HRTLean/Frozen/CountingFnThree.lean",
+   "export": "HRT.countingFn_three",
+   "implementation": {
+    "module": "HRTLean.Provider.FivePoints",
+    "export": "HRT.Provider.countingFn_three"
+   },
+   "split_policy": {
+    "source_group": "paper2.thm3.9",
+    "mode": "INDEPENDENT_BY_AUTHOR",
+    "ruling_ref": "docs/approvals/2026-12-23-update.md"
+   },
+   "abi_sha256": "0917ed4e3cdab7bfd4b3a534a3bcbfe07da7733615b9c6d5bf6b4597a3b9beb7",
+   "definition_closure": [
+    {
+     "path": "HRTLean/Frozen/Defs/Character.lean",
+     "sha256": "ae5e799d839a904a2deeb2e38e7c62ade4bef0561bf8b59d0116379f9c892c1d"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/CountingFn.lean",
+     "sha256": "4dd5c9ed91dbc248fa4b9db944c7032f1dcb7de0859cae242d0f732c84046b81"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/ExceptionalSet.lean",
+     "sha256": "f236bcec38f0ab4001561fcb0992a787ea0555eca4a1708193662e467f6bf834"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/GaborSpan.lean",
+     "sha256": "3ebe299d6d0ac9fc9ebce5e86f0a49fc4534fb141ac8e7d910c5c88a29508ff8"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/L2.lean",
+     "sha256": "74a99b8d13f0d161051935a6a8519e23f65dd78713c65ce40523965d7b786e75"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Modulation.lean",
+     "sha256": "5be56cf3faa31353ac1c89b8f6a0e21ba95ceb30000c4294d8cf23e92376d9d1"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Phase.lean",
+     "sha256": "bb7869a115bb32ba4e58faa3fb50f2d8fe602730ae511aad8f74196693131a7d"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Rd.lean",
+     "sha256": "a65bf2cc0e8fa78774301b35784662b0566b2497a975a55eb04f3cc0d9f0e35b"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/TfShift.lean",
+     "sha256": "ed84f49135c21c73abbbd3f2b0fd26c145a44f8aa319a1f39319d0c2224ddb01"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Translation.lean",
+     "sha256": "d04a424a4000536229bfd2237aaab2f68602844e33750acad0ad376c74d0518d"
+    }
+   ],
+   "state": "SEALED",
+   "prefix_sha256": "54f912417a5e561faad07c98b370bcbbd530b476da95ecf787ab08ef071f6a88",
+   "suffix_sha256": "0c7ddba2a5d4ea659cdf6b9cc0cd6e6d22c4651feb8d5210a05c485699939df9",
+   "draft_allowlist": {
+    "frozen_paths": [],
+    "audit_paths": []
+   }
+  },
+  {
+   "id": "iSup_countingFn_three_v1",
+   "kind": "theorem",
+   "author_approval": {
+    "approved_by": "Shuang Guan",
+    "approved_at": "2026-12-23",
+    "approval_ref": "docs/approvals/2026-12-23-update.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "sha256:b62d729daccbd4a58a713795a115bc911c846c2bb7c8dd5df4cb2de920d62328",
+    "range": "draft of 2026-12-23 (PDF, not in this repository): Theorem 3.9, p. 13, supremum over f"
+   },
+   "contract": {
+    "id": "paper2.thm3.9#sup",
+    "version": "1"
+   },
+   "path": "HRTLean/Frozen/CountingFnThreeSup.lean",
+   "export": "HRT.iSup_countingFn_three",
+   "implementation": {
+    "module": "HRTLean.Provider.FivePoints",
+    "export": "HRT.Provider.iSup_countingFn_three"
+   },
+   "split_policy": {
+    "source_group": "paper2.thm3.9",
+    "mode": "INDEPENDENT_BY_AUTHOR",
+    "ruling_ref": "docs/approvals/2026-12-23-update.md"
+   },
+   "abi_sha256": "d03a1de56c91a9f9c0bd6b9427b98d8b5bb51d1b621614f3e3a4d2131aff5d0a",
+   "definition_closure": [
+    {
+     "path": "HRTLean/Frozen/Defs/Character.lean",
+     "sha256": "ae5e799d839a904a2deeb2e38e7c62ade4bef0561bf8b59d0116379f9c892c1d"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/CountingFn.lean",
+     "sha256": "4dd5c9ed91dbc248fa4b9db944c7032f1dcb7de0859cae242d0f732c84046b81"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/ExceptionalSet.lean",
+     "sha256": "f236bcec38f0ab4001561fcb0992a787ea0555eca4a1708193662e467f6bf834"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/GaborSpan.lean",
+     "sha256": "3ebe299d6d0ac9fc9ebce5e86f0a49fc4534fb141ac8e7d910c5c88a29508ff8"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/L2.lean",
+     "sha256": "74a99b8d13f0d161051935a6a8519e23f65dd78713c65ce40523965d7b786e75"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Modulation.lean",
+     "sha256": "5be56cf3faa31353ac1c89b8f6a0e21ba95ceb30000c4294d8cf23e92376d9d1"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Phase.lean",
+     "sha256": "bb7869a115bb32ba4e58faa3fb50f2d8fe602730ae511aad8f74196693131a7d"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Rd.lean",
+     "sha256": "a65bf2cc0e8fa78774301b35784662b0566b2497a975a55eb04f3cc0d9f0e35b"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/TfShift.lean",
+     "sha256": "ed84f49135c21c73abbbd3f2b0fd26c145a44f8aa319a1f39319d0c2224ddb01"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Translation.lean",
+     "sha256": "d04a424a4000536229bfd2237aaab2f68602844e33750acad0ad376c74d0518d"
+    }
+   ],
+   "state": "SEALED",
+   "prefix_sha256": "4b47df76e4e8b0b3462c4d221291b1f2c4f4f9ff0b4616d65c24e1b98c4c45b4",
+   "suffix_sha256": "0c7ddba2a5d4ea659cdf6b9cc0cd6e6d22c4651feb8d5210a05c485699939df9",
+   "draft_allowlist": {
+    "frozen_paths": [],
+    "audit_paths": []
+   }
+  },
+  {
+   "id": "exceptionalSet_diff_of_card_eq_three_v1",
+   "kind": "theorem",
+   "author_approval": {
+    "approved_by": "Shuang Guan",
+    "approved_at": "2026-12-23",
+    "approval_ref": "docs/approvals/2026-12-23-update.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "sha256:b62d729daccbd4a58a713795a115bc911c846c2bb7c8dd5df4cb2de920d62328",
+    "range": "draft of 2026-12-23 (PDF, not in this repository): Section 3, p. 13, after Theorem 3.9"
+   },
+   "contract": {
+    "id": "paper2.sec3#three-point-span",
+    "version": "1"
+   },
+   "path": "HRTLean/Frozen/ThreePointSpan.lean",
+   "export": "HRT.exceptionalSet_diff_of_card_eq_three",
+   "implementation": {
+    "module": "HRTLean.Provider.FivePoints",
+    "export": "HRT.Provider.exceptionalSet_diff_of_card_eq_three"
+   },
+   "split_policy": {
+    "source_group": "paper2.sec3#three-point-span",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/approvals/2026-12-23-update.md"
+   },
+   "abi_sha256": "251870edaf658a227b1a2e0f73c1cb3f1945b3cceb634e94c5694b653a695c91",
+   "definition_closure": [
+    {
+     "path": "HRTLean/Frozen/Defs/Character.lean",
+     "sha256": "ae5e799d839a904a2deeb2e38e7c62ade4bef0561bf8b59d0116379f9c892c1d"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/CountingFn.lean",
+     "sha256": "4dd5c9ed91dbc248fa4b9db944c7032f1dcb7de0859cae242d0f732c84046b81"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/EssExceptionalSet.lean",
+     "sha256": "04de8ac180839ed0ea86bb270997a6cc3bdf65f6cc15e3b21f59240b1aa12169"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/ExceptionalSet.lean",
+     "sha256": "f236bcec38f0ab4001561fcb0992a787ea0555eca4a1708193662e467f6bf834"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/GaborSpan.lean",
+     "sha256": "3ebe299d6d0ac9fc9ebce5e86f0a49fc4534fb141ac8e7d910c5c88a29508ff8"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/L2.lean",
+     "sha256": "74a99b8d13f0d161051935a6a8519e23f65dd78713c65ce40523965d7b786e75"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Modulation.lean",
+     "sha256": "5be56cf3faa31353ac1c89b8f6a0e21ba95ceb30000c4294d8cf23e92376d9d1"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Phase.lean",
+     "sha256": "bb7869a115bb32ba4e58faa3fb50f2d8fe602730ae511aad8f74196693131a7d"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Rd.lean",
+     "sha256": "a65bf2cc0e8fa78774301b35784662b0566b2497a975a55eb04f3cc0d9f0e35b"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/TfShift.lean",
+     "sha256": "ed84f49135c21c73abbbd3f2b0fd26c145a44f8aa319a1f39319d0c2224ddb01"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Translation.lean",
+     "sha256": "d04a424a4000536229bfd2237aaab2f68602844e33750acad0ad376c74d0518d"
+    }
+   ],
+   "state": "SEALED",
+   "prefix_sha256": "f18f3c81c06f2a02207e07cdb63149815e735471c65470791fa3b17aa1649b67",
+   "suffix_sha256": "0c7ddba2a5d4ea659cdf6b9cc0cd6e6d22c4651feb8d5210a05c485699939df9",
+   "draft_allowlist": {
+    "frozen_paths": [],
+    "audit_paths": []
+   }
+  },
+  {
+   "id": "exceptionalSet_of_four_dependent_v1",
+   "kind": "theorem",
+   "author_approval": {
+    "approved_by": "Shuang Guan",
+    "approved_at": "2026-12-23",
+    "approval_ref": "docs/approvals/2026-12-23-update.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "sha256:b62d729daccbd4a58a713795a115bc911c846c2bb7c8dd5df4cb2de920d62328",
+    "range": "draft of 2026-12-23 (PDF, not in this repository): Section 3, p. 13, after Theorem 3.9"
+   },
+   "contract": {
+    "id": "paper2.sec3#four-dependent",
+    "version": "1"
+   },
+   "path": "HRTLean/Frozen/FourDependent.lean",
+   "export": "HRT.exceptionalSet_of_four_dependent",
+   "implementation": {
+    "module": "HRTLean.Provider.FivePoints",
+    "export": "HRT.Provider.exceptionalSet_of_four_dependent"
+   },
+   "split_policy": {
+    "source_group": "paper2.sec3#four-dependent",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/approvals/2026-12-23-update.md"
+   },
+   "abi_sha256": "3692f4d4889afbee5b7c867bf808a8c42edac2fe58ae397a73dd8aaba3831601",
+   "definition_closure": [
+    {
+     "path": "HRTLean/Frozen/Defs/Character.lean",
+     "sha256": "ae5e799d839a904a2deeb2e38e7c62ade4bef0561bf8b59d0116379f9c892c1d"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/CountingFn.lean",
+     "sha256": "4dd5c9ed91dbc248fa4b9db944c7032f1dcb7de0859cae242d0f732c84046b81"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/ExceptionalSet.lean",
+     "sha256": "f236bcec38f0ab4001561fcb0992a787ea0555eca4a1708193662e467f6bf834"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/GaborSpan.lean",
+     "sha256": "3ebe299d6d0ac9fc9ebce5e86f0a49fc4534fb141ac8e7d910c5c88a29508ff8"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/L2.lean",
+     "sha256": "74a99b8d13f0d161051935a6a8519e23f65dd78713c65ce40523965d7b786e75"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Modulation.lean",
+     "sha256": "5be56cf3faa31353ac1c89b8f6a0e21ba95ceb30000c4294d8cf23e92376d9d1"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Phase.lean",
+     "sha256": "bb7869a115bb32ba4e58faa3fb50f2d8fe602730ae511aad8f74196693131a7d"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Rd.lean",
+     "sha256": "a65bf2cc0e8fa78774301b35784662b0566b2497a975a55eb04f3cc0d9f0e35b"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/TfShift.lean",
+     "sha256": "ed84f49135c21c73abbbd3f2b0fd26c145a44f8aa319a1f39319d0c2224ddb01"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Translation.lean",
+     "sha256": "d04a424a4000536229bfd2237aaab2f68602844e33750acad0ad376c74d0518d"
+    }
+   ],
+   "state": "SEALED",
+   "prefix_sha256": "e0fe343a20b94bbf69f6e11704fcade7e4377c4d1a2a9860a21d18c48ec2eaf5",
+   "suffix_sha256": "0c7ddba2a5d4ea659cdf6b9cc0cd6e6d22c4651feb8d5210a05c485699939df9",
+   "draft_allowlist": {
+    "frozen_paths": [],
+    "audit_paths": []
+   }
+  },
+  {
+   "id": "countingFn_two_and_lower_bound_v1",
+   "kind": "theorem",
+   "author_approval": {
+    "approved_by": "Shuang Guan",
+    "approved_at": "2026-12-23",
+    "approval_ref": "docs/approvals/2026-12-23-update.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "sha256:b62d729daccbd4a58a713795a115bc911c846c2bb7c8dd5df4cb2de920d62328",
+    "range": "draft of 2026-12-23 (PDF, not in this repository): Section 3, pp. 13-14, after Theorem 3.9"
+   },
+   "contract": {
+    "id": "paper2.sec3#N1-lower",
+    "version": "1"
+   },
+   "path": "HRTLean/Frozen/CountingFnLower.lean",
+   "export": "HRT.countingFn_two_and_lower_bound",
+   "implementation": {
+    "module": "HRTLean.Provider.FivePoints",
+    "export": "HRT.Provider.countingFn_two_and_lower_bound"
+   },
+   "split_policy": {
+    "source_group": "paper2.sec3#N1-lower",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/approvals/2026-12-23-update.md"
+   },
+   "abi_sha256": "5f1a201dd0f592b6a5532585edc2eaa66587503909c826880284ba4893860ccf",
+   "definition_closure": [
+    {
+     "path": "HRTLean/Frozen/Defs/Character.lean",
+     "sha256": "ae5e799d839a904a2deeb2e38e7c62ade4bef0561bf8b59d0116379f9c892c1d"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/CountingFn.lean",
+     "sha256": "4dd5c9ed91dbc248fa4b9db944c7032f1dcb7de0859cae242d0f732c84046b81"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/ExceptionalSet.lean",
+     "sha256": "f236bcec38f0ab4001561fcb0992a787ea0555eca4a1708193662e467f6bf834"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/GaborSpan.lean",
+     "sha256": "3ebe299d6d0ac9fc9ebce5e86f0a49fc4534fb141ac8e7d910c5c88a29508ff8"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/L2.lean",
+     "sha256": "74a99b8d13f0d161051935a6a8519e23f65dd78713c65ce40523965d7b786e75"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Modulation.lean",
+     "sha256": "5be56cf3faa31353ac1c89b8f6a0e21ba95ceb30000c4294d8cf23e92376d9d1"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Phase.lean",
+     "sha256": "bb7869a115bb32ba4e58faa3fb50f2d8fe602730ae511aad8f74196693131a7d"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Rd.lean",
+     "sha256": "a65bf2cc0e8fa78774301b35784662b0566b2497a975a55eb04f3cc0d9f0e35b"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/TfShift.lean",
+     "sha256": "ed84f49135c21c73abbbd3f2b0fd26c145a44f8aa319a1f39319d0c2224ddb01"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Translation.lean",
+     "sha256": "d04a424a4000536229bfd2237aaab2f68602844e33750acad0ad376c74d0518d"
+    }
+   ],
+   "state": "SEALED",
+   "prefix_sha256": "93bd85f4b08c2d913ff8154300ebe34760a69bcefe86722f87460f019d6726c5",
+   "suffix_sha256": "0c7ddba2a5d4ea659cdf6b9cc0cd6e6d22c4651feb8d5210a05c485699939df9",
+   "draft_allowlist": {
+    "frozen_paths": [],
+    "audit_paths": []
+   }
+  },
+  {
+   "id": "tendsto_countingFn_div_v1",
+   "kind": "theorem",
+   "author_approval": {
+    "approved_by": "Shuang Guan",
+    "approved_at": "2026-12-23",
+    "approval_ref": "docs/approvals/2026-12-23-update.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "sha256:b62d729daccbd4a58a713795a115bc911c846c2bb7c8dd5df4cb2de920d62328",
+    "range": "draft of 2026-12-23 (PDF, not in this repository): Section 3, p. 14, the limit of N_{d,f}(m)/m"
+   },
+   "contract": {
+    "id": "paper2.sec3#limit",
+    "version": "1"
+   },
+   "path": "HRTLean/Frozen/CountingLimit.lean",
+   "export": "HRT.tendsto_countingFn_div",
+   "implementation": {
+    "module": "HRTLean.Provider.CountingLimit",
+    "export": "HRT.Provider.tendsto_countingFn_div"
+   },
+   "split_policy": {
+    "source_group": "paper2.sec3#limit",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/approvals/2026-12-23-update.md"
+   },
+   "abi_sha256": "ddd5ed08de2f3fa354d392c85c96cebe0e6aafabcf8972fd92f2257653e205ee",
+   "definition_closure": [
+    {
+     "path": "HRTLean/Frozen/Defs/Character.lean",
+     "sha256": "ae5e799d839a904a2deeb2e38e7c62ade4bef0561bf8b59d0116379f9c892c1d"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/CountingFn.lean",
+     "sha256": "4dd5c9ed91dbc248fa4b9db944c7032f1dcb7de0859cae242d0f732c84046b81"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/ExceptionalSet.lean",
+     "sha256": "f236bcec38f0ab4001561fcb0992a787ea0555eca4a1708193662e467f6bf834"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/GaborSpan.lean",
+     "sha256": "3ebe299d6d0ac9fc9ebce5e86f0a49fc4534fb141ac8e7d910c5c88a29508ff8"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/L2.lean",
+     "sha256": "74a99b8d13f0d161051935a6a8519e23f65dd78713c65ce40523965d7b786e75"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Modulation.lean",
+     "sha256": "5be56cf3faa31353ac1c89b8f6a0e21ba95ceb30000c4294d8cf23e92376d9d1"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Phase.lean",
+     "sha256": "bb7869a115bb32ba4e58faa3fb50f2d8fe602730ae511aad8f74196693131a7d"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Rd.lean",
+     "sha256": "a65bf2cc0e8fa78774301b35784662b0566b2497a975a55eb04f3cc0d9f0e35b"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/TfShift.lean",
+     "sha256": "ed84f49135c21c73abbbd3f2b0fd26c145a44f8aa319a1f39319d0c2224ddb01"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Translation.lean",
+     "sha256": "d04a424a4000536229bfd2237aaab2f68602844e33750acad0ad376c74d0518d"
+    }
+   ],
+   "state": "SEALED",
+   "prefix_sha256": "0393934631190e6d38cbb039a2c5d8d5ca6a2bc1ef8ad524bb5c11f8496819c2",
+   "suffix_sha256": "0c7ddba2a5d4ea659cdf6b9cc0cd6e6d22c4651feb8d5210a05c485699939df9",
+   "draft_allowlist": {
+    "frozen_paths": [],
+    "audit_paths": []
+   }
+  },
+  {
+   "id": "essExceptionalSet_eq_singleton_v1",
+   "kind": "theorem",
+   "author_approval": {
+    "approved_by": "Shuang Guan",
+    "approved_at": "2026-12-23",
+    "approval_ref": "docs/approvals/2026-12-23-update.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "sha256:b62d729daccbd4a58a713795a115bc911c846c2bb7c8dd5df4cb2de920d62328",
+    "range": "draft of 2026-12-23 (PDF, not in this repository): Proposition 3.10, p. 14"
+   },
+   "contract": {
+    "id": "paper2.prop3.10",
+    "version": "1"
+   },
+   "path": "HRTLean/Frozen/EssUnique.lean",
+   "export": "HRT.essExceptionalSet_eq_singleton",
+   "implementation": {
+    "module": "HRTLean.Provider.EssCounting",
+    "export": "HRT.Provider.essExceptionalSet_eq_singleton"
+   },
+   "split_policy": {
+    "source_group": "paper2.prop3.10",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/approvals/2026-12-23-update.md"
+   },
+   "abi_sha256": "f126259ad61c5ac3e357f0336456c462602aef5e327b71c5bd0989458abefe49",
+   "definition_closure": [
+    {
+     "path": "HRTLean/Frozen/Defs/Character.lean",
+     "sha256": "ae5e799d839a904a2deeb2e38e7c62ade4bef0561bf8b59d0116379f9c892c1d"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/EssExceptionalSet.lean",
+     "sha256": "04de8ac180839ed0ea86bb270997a6cc3bdf65f6cc15e3b21f59240b1aa12169"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/L2.lean",
+     "sha256": "74a99b8d13f0d161051935a6a8519e23f65dd78713c65ce40523965d7b786e75"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Modulation.lean",
+     "sha256": "5be56cf3faa31353ac1c89b8f6a0e21ba95ceb30000c4294d8cf23e92376d9d1"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Phase.lean",
+     "sha256": "bb7869a115bb32ba4e58faa3fb50f2d8fe602730ae511aad8f74196693131a7d"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Rd.lean",
+     "sha256": "a65bf2cc0e8fa78774301b35784662b0566b2497a975a55eb04f3cc0d9f0e35b"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/SympForm.lean",
+     "sha256": "90c15815f4b060522c44f63f5bcdd4de2800988ea8dcf43e3775458d5c7d6947"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/TfShift.lean",
+     "sha256": "ed84f49135c21c73abbbd3f2b0fd26c145a44f8aa319a1f39319d0c2224ddb01"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Translation.lean",
+     "sha256": "d04a424a4000536229bfd2237aaab2f68602844e33750acad0ad376c74d0518d"
+    }
+   ],
+   "state": "SEALED",
+   "prefix_sha256": "7bfce35387779d906975a70799844720d3308741ecb0a34565fda6f087dd4ec4",
+   "suffix_sha256": "0c7ddba2a5d4ea659cdf6b9cc0cd6e6d22c4651feb8d5210a05c485699939df9",
+   "draft_allowlist": {
+    "frozen_paths": [],
+    "audit_paths": []
+   }
+  },
+  {
+   "id": "essExceptionalSet_twelvePoint_v1",
+   "kind": "theorem",
+   "author_approval": {
+    "approved_by": "Shuang Guan",
+    "approved_at": "2026-12-23",
+    "approval_ref": "docs/approvals/2026-12-23-update.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "sha256:b62d729daccbd4a58a713795a115bc911c846c2bb7c8dd5df4cb2de920d62328",
+    "range": "draft of 2026-12-23 (PDF, not in this repository): Section 3, p. 15, after Proposition 3.10"
+   },
+   "contract": {
+    "id": "paper2.sec3#twelve-point",
+    "version": "1"
+   },
+   "path": "HRTLean/Frozen/TwelvePoint.lean",
+   "export": "HRT.essExceptionalSet_twelvePoint",
+   "implementation": {
+    "module": "HRTLean.Provider.CubeRootConfigurations",
+    "export": "HRT.Provider.essExceptionalSet_twelvePoint"
+   },
+   "split_policy": {
+    "source_group": "paper2.sec3#twelve-point",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/approvals/2026-12-23-update.md"
+   },
+   "abi_sha256": "f8e6ba4a0ee5d8d631e2b181aeeb1c5016b1071f6d21891e0930dc736be00c73",
+   "definition_closure": [
+    {
+     "path": "HRTLean/Frozen/Defs/Character.lean",
+     "sha256": "ae5e799d839a904a2deeb2e38e7c62ade4bef0561bf8b59d0116379f9c892c1d"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/EssExceptionalSet.lean",
+     "sha256": "04de8ac180839ed0ea86bb270997a6cc3bdf65f6cc15e3b21f59240b1aa12169"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/L2.lean",
+     "sha256": "74a99b8d13f0d161051935a6a8519e23f65dd78713c65ce40523965d7b786e75"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Modulation.lean",
+     "sha256": "5be56cf3faa31353ac1c89b8f6a0e21ba95ceb30000c4294d8cf23e92376d9d1"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Phase.lean",
+     "sha256": "bb7869a115bb32ba4e58faa3fb50f2d8fe602730ae511aad8f74196693131a7d"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/PhasePt.lean",
+     "sha256": "ede7ea79a706005a172531b52afb06da781869641428c443aa275bbb2d3df7bb"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Rd.lean",
+     "sha256": "a65bf2cc0e8fa78774301b35784662b0566b2497a975a55eb04f3cc0d9f0e35b"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/TfShift.lean",
+     "sha256": "ed84f49135c21c73abbbd3f2b0fd26c145a44f8aa319a1f39319d0c2224ddb01"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Translation.lean",
+     "sha256": "d04a424a4000536229bfd2237aaab2f68602844e33750acad0ad376c74d0518d"
+    }
+   ],
+   "state": "SEALED",
+   "prefix_sha256": "362119d54203b0ce41022ca626de66bc41dbf3b256570f4417a684773a7d34ae",
+   "suffix_sha256": "0c7ddba2a5d4ea659cdf6b9cc0cd6e6d22c4651feb8d5210a05c485699939df9",
+   "draft_allowlist": {
+    "frozen_paths": [],
+    "audit_paths": []
+   }
+  },
+  {
+   "id": "essCountingFn_attained_v1",
+   "kind": "theorem",
+   "author_approval": {
+    "approved_by": "Shuang Guan",
+    "approved_at": "2026-12-23",
+    "approval_ref": "docs/approvals/2026-12-23-update.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "sha256:b62d729daccbd4a58a713795a115bc911c846c2bb7c8dd5df4cb2de920d62328",
+    "range": "draft of 2026-12-23 (PDF, not in this repository): Section 3, p. 15, maximum and upper bound"
+   },
+   "contract": {
+    "id": "paper2.sec3#ess-counting",
+    "version": "1"
+   },
+   "path": "HRTLean/Frozen/EssCounting.lean",
+   "export": "HRT.essCountingFn_attained",
+   "implementation": {
+    "module": "HRTLean.Provider.EssCounting",
+    "export": "HRT.Provider.essCountingFn_attained"
+   },
+   "split_policy": {
+    "source_group": "paper2.sec3#ess-counting",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/approvals/2026-12-23-update.md"
+   },
+   "abi_sha256": "a16e88d80a3299aaf12855e80da1a97dc2a5d693202ba3fbe2b1a99e0b2044c9",
+   "definition_closure": [
+    {
+     "path": "HRTLean/Frozen/Defs/Character.lean",
+     "sha256": "ae5e799d839a904a2deeb2e38e7c62ade4bef0561bf8b59d0116379f9c892c1d"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/CountingFn.lean",
+     "sha256": "4dd5c9ed91dbc248fa4b9db944c7032f1dcb7de0859cae242d0f732c84046b81"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/EssCountingFn.lean",
+     "sha256": "a13c8d1acd3ea411eb446b16fb6874b0c3cd592bfd5e11c8d6f425cee81253e7"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/EssExceptionalSet.lean",
+     "sha256": "04de8ac180839ed0ea86bb270997a6cc3bdf65f6cc15e3b21f59240b1aa12169"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/ExceptionalSet.lean",
+     "sha256": "f236bcec38f0ab4001561fcb0992a787ea0555eca4a1708193662e467f6bf834"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/GaborSpan.lean",
+     "sha256": "3ebe299d6d0ac9fc9ebce5e86f0a49fc4534fb141ac8e7d910c5c88a29508ff8"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/L2.lean",
+     "sha256": "74a99b8d13f0d161051935a6a8519e23f65dd78713c65ce40523965d7b786e75"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Modulation.lean",
+     "sha256": "5be56cf3faa31353ac1c89b8f6a0e21ba95ceb30000c4294d8cf23e92376d9d1"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Phase.lean",
+     "sha256": "bb7869a115bb32ba4e58faa3fb50f2d8fe602730ae511aad8f74196693131a7d"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Rd.lean",
+     "sha256": "a65bf2cc0e8fa78774301b35784662b0566b2497a975a55eb04f3cc0d9f0e35b"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/TfShift.lean",
+     "sha256": "ed84f49135c21c73abbbd3f2b0fd26c145a44f8aa319a1f39319d0c2224ddb01"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Translation.lean",
+     "sha256": "d04a424a4000536229bfd2237aaab2f68602844e33750acad0ad376c74d0518d"
+    }
+   ],
+   "state": "SEALED",
+   "prefix_sha256": "4a04b74c420dbeb9ec947c95ec004ef1ab041541e107a2ba4a0f2a7fe8e669d1",
+   "suffix_sha256": "0c7ddba2a5d4ea659cdf6b9cc0cd6e6d22c4651feb8d5210a05c485699939df9",
+   "draft_allowlist": {
+    "frozen_paths": [],
+    "audit_paths": []
+   }
+  },
+  {
+   "id": "essCountingFn_three_v1",
+   "kind": "theorem",
+   "author_approval": {
+    "approved_by": "Shuang Guan",
+    "approved_at": "2026-12-23",
+    "approval_ref": "docs/approvals/2026-12-23-update.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "sha256:b62d729daccbd4a58a713795a115bc911c846c2bb7c8dd5df4cb2de920d62328",
+    "range": "draft of 2026-12-23 (PDF, not in this repository): Section 3, p. 15, m = 3"
+   },
+   "contract": {
+    "id": "paper2.sec3#ess-counting-three",
+    "version": "1"
+   },
+   "path": "HRTLean/Frozen/EssCountingThree.lean",
+   "export": "HRT.essCountingFn_three",
+   "implementation": {
+    "module": "HRTLean.Provider.EssCounting",
+    "export": "HRT.Provider.essCountingFn_three"
+   },
+   "split_policy": {
+    "source_group": "paper2.sec3#ess-counting-three",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/approvals/2026-12-23-update.md"
+   },
+   "abi_sha256": "16ba3193f499aace61f914f80cf1280dd7f5d975ab4b08c319a00cbcb9e9d397",
+   "definition_closure": [
+    {
+     "path": "HRTLean/Frozen/Defs/Character.lean",
+     "sha256": "ae5e799d839a904a2deeb2e38e7c62ade4bef0561bf8b59d0116379f9c892c1d"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/CountingFn.lean",
+     "sha256": "4dd5c9ed91dbc248fa4b9db944c7032f1dcb7de0859cae242d0f732c84046b81"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/EssCountingFn.lean",
+     "sha256": "a13c8d1acd3ea411eb446b16fb6874b0c3cd592bfd5e11c8d6f425cee81253e7"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/EssExceptionalSet.lean",
+     "sha256": "04de8ac180839ed0ea86bb270997a6cc3bdf65f6cc15e3b21f59240b1aa12169"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/ExceptionalSet.lean",
+     "sha256": "f236bcec38f0ab4001561fcb0992a787ea0555eca4a1708193662e467f6bf834"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/GaborSpan.lean",
+     "sha256": "3ebe299d6d0ac9fc9ebce5e86f0a49fc4534fb141ac8e7d910c5c88a29508ff8"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/L2.lean",
+     "sha256": "74a99b8d13f0d161051935a6a8519e23f65dd78713c65ce40523965d7b786e75"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Modulation.lean",
+     "sha256": "5be56cf3faa31353ac1c89b8f6a0e21ba95ceb30000c4294d8cf23e92376d9d1"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Phase.lean",
+     "sha256": "bb7869a115bb32ba4e58faa3fb50f2d8fe602730ae511aad8f74196693131a7d"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Rd.lean",
+     "sha256": "a65bf2cc0e8fa78774301b35784662b0566b2497a975a55eb04f3cc0d9f0e35b"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/TfShift.lean",
+     "sha256": "ed84f49135c21c73abbbd3f2b0fd26c145a44f8aa319a1f39319d0c2224ddb01"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Translation.lean",
+     "sha256": "d04a424a4000536229bfd2237aaab2f68602844e33750acad0ad376c74d0518d"
+    }
+   ],
+   "state": "SEALED",
+   "prefix_sha256": "77c37328fedfece675c1f1dbf48544f9edeee31072f4796a58b8de76c649bb3d",
+   "suffix_sha256": "0c7ddba2a5d4ea659cdf6b9cc0cd6e6d22c4651feb8d5210a05c485699939df9",
+   "draft_allowlist": {
+    "frozen_paths": [],
+    "audit_paths": []
+   }
+  },
+  {
+   "id": "exceptionalSet_fourPoint_v1",
+   "kind": "theorem",
+   "author_approval": {
+    "approved_by": "Shuang Guan",
+    "approved_at": "2026-12-23",
+    "approval_ref": "docs/approvals/2026-12-23-update.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "sha256:b62d729daccbd4a58a713795a115bc911c846c2bb7c8dd5df4cb2de920d62328",
+    "range": "draft of 2026-12-23 (PDF, not in this repository): Example 6.2, p. 34"
+   },
+   "contract": {
+    "id": "paper2.ex6.2",
+    "version": "1"
+   },
+   "path": "HRTLean/Frozen/FourPoint.lean",
+   "export": "HRT.exceptionalSet_fourPoint",
+   "implementation": {
+    "module": "HRTLean.Provider.CubeRootConfigurations",
+    "export": "HRT.Provider.exceptionalSet_fourPoint"
+   },
+   "split_policy": {
+    "source_group": "paper2.ex6.2",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/approvals/2026-12-23-update.md"
+   },
+   "abi_sha256": "d73df78821144eb0f4bf1a374795e21d937f4cfaae0ada764f7da0b20cd231f4",
+   "definition_closure": [
+    {
+     "path": "HRTLean/Frozen/Defs/Character.lean",
+     "sha256": "ae5e799d839a904a2deeb2e38e7c62ade4bef0561bf8b59d0116379f9c892c1d"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/CountingFn.lean",
+     "sha256": "4dd5c9ed91dbc248fa4b9db944c7032f1dcb7de0859cae242d0f732c84046b81"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/EssExceptionalSet.lean",
+     "sha256": "04de8ac180839ed0ea86bb270997a6cc3bdf65f6cc15e3b21f59240b1aa12169"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/ExceptionalSet.lean",
+     "sha256": "f236bcec38f0ab4001561fcb0992a787ea0555eca4a1708193662e467f6bf834"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/GaborSpan.lean",
+     "sha256": "3ebe299d6d0ac9fc9ebce5e86f0a49fc4534fb141ac8e7d910c5c88a29508ff8"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/L2.lean",
+     "sha256": "74a99b8d13f0d161051935a6a8519e23f65dd78713c65ce40523965d7b786e75"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Modulation.lean",
+     "sha256": "5be56cf3faa31353ac1c89b8f6a0e21ba95ceb30000c4294d8cf23e92376d9d1"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Phase.lean",
+     "sha256": "bb7869a115bb32ba4e58faa3fb50f2d8fe602730ae511aad8f74196693131a7d"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/PhasePt.lean",
+     "sha256": "ede7ea79a706005a172531b52afb06da781869641428c443aa275bbb2d3df7bb"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Rd.lean",
+     "sha256": "a65bf2cc0e8fa78774301b35784662b0566b2497a975a55eb04f3cc0d9f0e35b"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/TfShift.lean",
+     "sha256": "ed84f49135c21c73abbbd3f2b0fd26c145a44f8aa319a1f39319d0c2224ddb01"
+    },
+    {
+     "path": "HRTLean/Frozen/Defs/Translation.lean",
+     "sha256": "d04a424a4000536229bfd2237aaab2f68602844e33750acad0ad376c74d0518d"
+    }
+   ],
+   "state": "SEALED",
+   "prefix_sha256": "625e647611ed6cf6e57ee68a984cb5f0cdec918a8df82fd85f0bb476274d76d8",
+   "suffix_sha256": "0c7ddba2a5d4ea659cdf6b9cc0cd6e6d22c4651feb8d5210a05c485699939df9",
+   "draft_allowlist": {
+    "frozen_paths": [],
+    "audit_paths": []
+   }
   }
  ]
 }
