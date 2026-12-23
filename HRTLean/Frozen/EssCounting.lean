@@ -1,14 +1,16 @@
+-- FROZEN_ANCHOR_PREFIX_BEGIN
 module
 
 public import Mathlib
 public import HRTLean.Frozen.Defs.CountingFn
-public import HRTLean.Proposed.Defs.EssCountingFn
+public import HRTLean.Frozen.Defs.EssCountingFn
 import HRTLean.Provider.EssCounting
 
 /-!
 # The essential counting function: maximum and upper bound
 
-Proposed theorem anchor (December 23 draft of the paper), not frozen yet.
+Frozen theorem anchor (see `manifest/frozen-anchors.json`). Only the proof body
+between the proof markers may change, and only to `by exact <provider export>`.
 -/
 
 public section
@@ -28,10 +30,14 @@ theorem essCountingFn_attained (hd : 1 ≤ d) (f : L2 d) (hf : f ≠ 0) (m : ℕ
       LinearIndepOn ℂ (fun z => tfShift z f) (Λ : Set (Phase d)) ∧
       (essExceptionalSet f Λ).Finite ∧ (essExceptionalSet f Λ).encard = essCountingFn f m) ∧
     essCountingFn f m + m ≤ countingFn f m :=
+-- FROZEN_ANCHOR_PROOF_BEGIN
   by exact HRT.Provider.essCountingFn_attained hd f hf m hm
+-- FROZEN_ANCHOR_PROOF_END
+-- FROZEN_ANCHOR_SUFFIX_BEGIN
 
 end HRT
 
 end
 
 end
+-- FROZEN_ANCHOR_SUFFIX_END

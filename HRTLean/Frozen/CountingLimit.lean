@@ -1,3 +1,4 @@
+-- FROZEN_ANCHOR_PREFIX_BEGIN
 module
 
 public import Mathlib
@@ -7,7 +8,8 @@ import HRTLean.Provider.CountingLimit
 /-!
 # The limit of N_{d,f}(m)/m
 
-Proposed theorem anchor (December 23 draft of the paper), not frozen yet.
+Frozen theorem anchor (see `manifest/frozen-anchors.json`). Only the proof body
+between the proof markers may change, and only to `by exact <provider export>`.
 -/
 
 public section
@@ -32,10 +34,14 @@ theorem tendsto_countingFn_div (hd : 1 ≤ d) (f : L2 d) (hf : f ≠ 0) :
         Tendsto (fun m : ℕ => (countingFn f m : ℝ≥0∞) / m) atTop (𝓝 1)) ∧
     ((∃ Λ : Finset (Phase d), ¬ LinearIndepOn ℂ (fun z => tfShift z f) (Λ : Set (Phase d))) →
       Tendsto (fun m : ℕ => (countingFn f m : ℝ≥0∞) / m) atTop (𝓝 ∞)) :=
+-- FROZEN_ANCHOR_PROOF_BEGIN
   by exact HRT.Provider.tendsto_countingFn_div hd f hf
+-- FROZEN_ANCHOR_PROOF_END
+-- FROZEN_ANCHOR_SUFFIX_BEGIN
 
 end HRT
 
 end
 
 end
+-- FROZEN_ANCHOR_SUFFIX_END

@@ -1,14 +1,16 @@
+-- FROZEN_ANCHOR_PREFIX_BEGIN
 module
 
 public import Mathlib
-public import HRTLean.Proposed.Defs.EssExceptionalSet
-public import HRTLean.Proposed.Defs.PhasePt
+public import HRTLean.Frozen.Defs.EssExceptionalSet
+public import HRTLean.Frozen.Defs.PhasePt
 import HRTLean.Provider.CubeRootConfigurations
 
 /-!
 # The twelve-point configuration (after Proposition 3.10)
 
-Proposed theorem anchor (December 23 draft of the paper), not frozen yet.
+Frozen theorem anchor (see `manifest/frozen-anchors.json`). Only the proof body
+between the proof markers may change, and only to `by exact <provider export>`.
 -/
 
 public section
@@ -31,10 +33,14 @@ theorem essExceptionalSet_twelvePoint (f : L2 1) (hf : f ≠ 0) (Λ : Finset (Ph
           (-1, -3), (-1, -2), (-1, -1), (-1, 0), (-1, 1), (-1, 2)})
     (h0 : 0 ∈ essExceptionalSet f Λ) :
     essExceptionalSet f Λ = {0} :=
+-- FROZEN_ANCHOR_PROOF_BEGIN
   by exact HRT.Provider.essExceptionalSet_twelvePoint f hf Λ hΛ h0
+-- FROZEN_ANCHOR_PROOF_END
+-- FROZEN_ANCHOR_SUFFIX_BEGIN
 
 end HRT
 
 end
 
 end
+-- FROZEN_ANCHOR_SUFFIX_END

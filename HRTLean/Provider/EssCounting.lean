@@ -1,8 +1,8 @@
 module
 
 public import Mathlib
-public import HRTLean.Proposed.Defs.EssCountingFn
-public import HRTLean.Proposed.Defs.PhasePt
+public import HRTLean.Frozen.Defs.EssCountingFn
+public import HRTLean.Frozen.Defs.PhasePt
 public import HRTLean.Frozen.Thm35
 public import HRTLean.Provider.FivePoints
 import HRTLean.Provider.Cor36

@@ -1,13 +1,15 @@
+-- FROZEN_ANCHOR_PREFIX_BEGIN
 module
 
 public import Mathlib
-public import HRTLean.Proposed.Defs.EssExceptionalSet
+public import HRTLean.Frozen.Defs.EssExceptionalSet
 import HRTLean.Provider.EssPoints
 
 /-!
 # Equivalent description of essential exceptional points (Section 1.1)
 
-Proposed theorem anchor (December 23 draft of the paper), not frozen yet.
+Frozen theorem anchor (see `manifest/frozen-anchors.json`). Only the proof body
+between the proof markers may change, and only to `by exact <provider export>`.
 -/
 
 public section
@@ -28,10 +30,14 @@ theorem mem_essExceptionalSet_iff (f : L2 d) (Λ : Finset (Phase d))
       z ∉ Λ ∧ ¬ LinearIndepOn ℂ (fun w => tfShift w f) (insert z (Λ : Set (Phase d))) ∧
         ∀ S : Set (Phase d), S ⊂ insert z (Λ : Set (Phase d)) →
           LinearIndepOn ℂ (fun w => tfShift w f) S :=
+-- FROZEN_ANCHOR_PROOF_BEGIN
   by exact HRT.Provider.mem_essExceptionalSet_iff f Λ hind z
+-- FROZEN_ANCHOR_PROOF_END
+-- FROZEN_ANCHOR_SUFFIX_BEGIN
 
 end HRT
 
 end
 
 end
+-- FROZEN_ANCHOR_SUFFIX_END

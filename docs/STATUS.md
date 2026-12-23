@@ -4,7 +4,7 @@ This page holds the per-result status that used to be in the README: each phase'
 declarations, their state, the author rulings behind them, and the audit records. Paths are
 relative to the repository root. The README gives the overview.
 
-## Status by phase (2026-12-20)
+## Status by phase (2026-12-23)
 
 ### Phase 1 (counting): closed
 
@@ -108,37 +108,37 @@ approval), and every export uses only `propext`, `Classical.choice` and `Quot.so
 independent seal audit of the first eight Phase 4 seals
 (`docs/audits/2026-12-20-phase4-seal-audit.md`) passed; its three low findings are resolved.
 
-### Phase 5 (update of 23 December 2026): proved, waiting for the author's approval
+### Phase 5 (update of 23 December 2026): frozen and complete 2026-12-23
 
 The authors' draft of 23 December 2026 (sha256 `b62d729daccbd4a58a713795a115bc911c846c2bb7c8dd5df4cb2de920d62328`,
 not in this repository) adds the definition of essential exceptional points and the second half of
 Section 3, from Lemma 3.8 on. Its Sections 4 and 5 state the results of the pinned version. All new
-statements are proved, without `sorry` and with the standard axioms only. They are in
-`HRTLean/Proposed` until the author approves their exact wording; then they move to
-`HRTLean/Frozen` like the others.
+statements are proved, without `sorry` and with the standard axioms only. The author
+approved their exact wording on 23 December 2026, and they are frozen and sealed like the others.
 
 | Draft | Lean export | State |
 |---|---|---|
-| E_ess, N^ess, ω, points of ℝ² (definitions) | `HRT.essExceptionalSet`, `HRT.essCountingFn`, `HRT.sympForm`, `HRT.phasePt` | PROPOSED |
-| Section 1.1, equivalent description of E_ess | `HRT.mem_essExceptionalSet_iff` | PROVED, PROPOSED (not frozen) |
-| Linnell's theorem for lattices, cited as [27] | `HRT.linearIndepOn_tfShift_of_lattice` | PROVED, PROPOSED (not frozen) |
-| Shifts at collinear points | `HRT.linearIndepOn_tfShift_of_collinear` | PROVED, PROPOSED (not frozen) |
-| Three distinct shifts, cited as [20] | `HRT.linearIndepOn_tfShift_of_card_le_three` | PROVED, PROPOSED (not frozen) |
-| Lemma 3.8 | `HRT.exists_int_sympForm_eq` | PROVED, PROPOSED (not frozen) |
-| Theorem 3.9, five shifts | `HRT.four_le_finrank_gaborSpan` | PROVED, PROPOSED (not frozen) |
-| Theorem 3.9, value of N_{1,f}(3) | `HRT.countingFn_three` | PROVED, PROPOSED (not frozen) |
-| Theorem 3.9, sup over f (relative to [36, 7]) | `HRT.iSup_countingFn_three` | PROVED, PROPOSED (not frozen) |
-| After Theorem 3.9: spans of three and four shifts | `HRT.exceptionalSet_diff_of_card_eq_three`, `HRT.exceptionalSet_of_four_dependent` | PROVED, PROPOSED (not frozen) |
-| N_{1,f}(2) = 2 and N_{1,f}(m) ≥ m + ⌊m/3⌋ | `HRT.countingFn_two_and_lower_bound` | PROVED, PROPOSED (not frozen) |
-| lim N_{d,f}(m)/m is 1 or ∞ | `HRT.tendsto_countingFn_div` | PROVED, PROPOSED (not frozen) |
-| Proposition 3.10 | `HRT.essExceptionalSet_eq_singleton` | PROVED, PROPOSED (not frozen) |
-| Twelve-point example (relative to [13]) | `HRT.essExceptionalSet_twelvePoint` | PROVED, PROPOSED (not frozen) |
-| Maximum N^ess_{d,f}(m); N^ess_{1,f}(3) | `HRT.essCountingFn_attained`, `HRT.essCountingFn_three` | PROVED, PROPOSED (not frozen) |
-| Example 6.2 (relative to [36]) | `HRT.exceptionalSet_fourPoint` | PROVED, PROPOSED (not frozen) |
+| E_ess, N^ess, ω, points of ℝ² (definitions) | `HRT.essExceptionalSet`, `HRT.essCountingFn`, `HRT.sympForm`, `HRT.phasePt` | SEALED |
+| Section 1.1, equivalent description of E_ess | `HRT.mem_essExceptionalSet_iff` | PROVED (sealed, independent seal audit PASS) |
+| Linnell's theorem for lattices, cited as [27] | `HRT.linearIndepOn_tfShift_of_lattice` | PROVED (sealed, independent seal audit PASS) |
+| Shifts at collinear points | `HRT.linearIndepOn_tfShift_of_collinear` | PROVED (sealed, independent seal audit PASS) |
+| Three distinct shifts, cited as [20] | `HRT.linearIndepOn_tfShift_of_card_le_three` | PROVED (sealed, independent seal audit PASS) |
+| Lemma 3.8 | `HRT.exists_int_sympForm_eq` | PROVED (sealed, independent seal audit PASS) |
+| Theorem 3.9, five shifts | `HRT.four_le_finrank_gaborSpan` | PROVED (sealed, independent seal audit PASS) |
+| Theorem 3.9, value of N_{1,f}(3) | `HRT.countingFn_three` | PROVED (sealed, independent seal audit PASS) |
+| Theorem 3.9, sup over f (relative to [36, 7]) | `HRT.iSup_countingFn_three` | PROVED (sealed, independent seal audit PASS) |
+| After Theorem 3.9: spans of three and four shifts | `HRT.exceptionalSet_diff_of_card_eq_three`, `HRT.exceptionalSet_of_four_dependent` | PROVED (sealed, independent seal audit PASS) |
+| N_{1,f}(2) = 2 and N_{1,f}(m) ≥ m + ⌊m/3⌋ | `HRT.countingFn_two_and_lower_bound` | PROVED (sealed, independent seal audit PASS) |
+| lim N_{d,f}(m)/m is 1 or ∞ | `HRT.tendsto_countingFn_div` | PROVED (sealed, independent seal audit PASS) |
+| Proposition 3.10 | `HRT.essExceptionalSet_eq_singleton` | PROVED (sealed, independent seal audit PASS) |
+| Twelve-point example (relative to [13]) | `HRT.essExceptionalSet_twelvePoint` | PROVED (sealed, independent seal audit PASS) |
+| Maximum N^ess_{d,f}(m); N^ess_{1,f}(3) | `HRT.essCountingFn_attained`, `HRT.essCountingFn_three` | PROVED (sealed, independent seal audit PASS) |
+| Example 6.2 (relative to [36]) | `HRT.exceptionalSet_fourPoint` | PROVED (sealed, independent seal audit PASS) |
 
-Statements, rulings R30–R36 and routes PR-24 to PR-26:
-`docs/approvals/2026-12-23-update-proposal.md`. Independent audits (no FAIL):
-`docs/audits/2026-12-23-update-audit.md`.
+Approval record, rulings R30–R36 (ledger D-27 to D-33) and routes PR-24 to PR-26:
+`docs/approvals/2026-12-23-update.md`. Independent audits: `docs/audits/2026-12-23-update-audit.md`
+(statements and proofs) and `docs/audits/2026-12-23-update-seal-audit.md` (freeze). The dependency
+graph covers the pinned version only and has no nodes for these results.
 
 #### Numbering
 

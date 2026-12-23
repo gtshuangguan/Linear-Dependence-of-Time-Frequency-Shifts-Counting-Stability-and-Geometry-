@@ -1,12 +1,12 @@
 module
 
 public import Mathlib
-public import HRTLean.Proposed.Defs.EssExceptionalSet
+public import HRTLean.Frozen.Defs.EssExceptionalSet
 
 /-!
 # Essential counting function N^ess_{d,f}(m)
 
-Proposed definition anchor (December 23 draft of the paper), not frozen yet.
+Frozen definition anchor (see `manifest/frozen-anchors.json`). Do not edit.
 -/
 
 @[expose] public section

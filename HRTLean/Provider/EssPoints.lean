@@ -2,7 +2,7 @@ module
 
 public import Mathlib
 public import HRTLean.Frozen.Defs.CountingFn
-public import HRTLean.Proposed.Defs.EssExceptionalSet
+public import HRTLean.Frozen.Defs.EssExceptionalSet
 public import HRTLean.Infra.Gabor
 
 /-!

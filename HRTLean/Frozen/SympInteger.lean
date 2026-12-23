@@ -1,14 +1,16 @@
+-- FROZEN_ANCHOR_PREFIX_BEGIN
 module
 
 public import Mathlib
+public import HRTLean.Frozen.Defs.SympForm
 public import HRTLean.Frozen.Defs.TfShift
-public import HRTLean.Proposed.Defs.SympForm
 import HRTLean.Provider.SympInteger
 
 /-!
 # Lemma 3.8
 
-Proposed theorem anchor (December 23 draft of the paper), not frozen yet.
+Frozen theorem anchor (see `manifest/frozen-anchors.json`). Only the proof body
+between the proof markers may change, and only to `by exact <provider export>`.
 -/
 
 public section
@@ -32,10 +34,14 @@ theorem exists_int_sympForm_eq (f : L2 d) (Λ₁ Λ₂ : Finset (Phase d))
     (l₀ m₀ : Phase d) (hl₀ : l₀ ∈ Λ₁) (hm₀ : m₀ ∈ Λ₂)
     (huniq : ∀ l ∈ Λ₁, ∀ m ∈ Λ₂, l + m = l₀ + m₀ → l = l₀ ∧ m = m₀) :
     ∃ n : ℤ, sympForm (z - l₀) (w - m₀) = n :=
+-- FROZEN_ANCHOR_PROOF_BEGIN
   by exact HRT.Provider.exists_int_sympForm_eq f Λ₁ Λ₂ hind z w c e hc he hz hw l₀ m₀ hl₀ hm₀ huniq
+-- FROZEN_ANCHOR_PROOF_END
+-- FROZEN_ANCHOR_SUFFIX_BEGIN
 
 end HRT
 
 end
 
 end
+-- FROZEN_ANCHOR_SUFFIX_END

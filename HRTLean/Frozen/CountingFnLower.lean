@@ -1,3 +1,4 @@
+-- FROZEN_ANCHOR_PREFIX_BEGIN
 module
 
 public import Mathlib
@@ -7,7 +8,8 @@ import HRTLean.Provider.FivePoints
 /-!
 # N_{1,f}(2) and the lower bound for N_{1,f}(m)
 
-Proposed theorem anchor (December 23 draft of the paper), not frozen yet.
+Frozen theorem anchor (see `manifest/frozen-anchors.json`). Only the proof body
+between the proof markers may change, and only to `by exact <provider export>`.
 -/
 
 public section
@@ -25,10 +27,14 @@ theorem countingFn_two_and_lower_bound (f : L2 1) (hf : f ≠ 0) :
     ((∃ Λ : Finset (Phase 1), Λ.card = 4 ∧
         ¬ LinearIndepOn ℂ (fun z => tfShift z f) (Λ : Set (Phase 1))) →
       ∀ m : ℕ, 1 ≤ m → ((m + m / 3 : ℕ) : ℕ∞) ≤ countingFn f m) :=
+-- FROZEN_ANCHOR_PROOF_BEGIN
   by exact HRT.Provider.countingFn_two_and_lower_bound f hf
+-- FROZEN_ANCHOR_PROOF_END
+-- FROZEN_ANCHOR_SUFFIX_BEGIN
 
 end HRT
 
 end
 
 end
+-- FROZEN_ANCHOR_SUFFIX_END

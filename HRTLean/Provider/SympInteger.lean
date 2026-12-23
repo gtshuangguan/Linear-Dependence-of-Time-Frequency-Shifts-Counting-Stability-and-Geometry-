@@ -1,7 +1,7 @@
 module
 
 public import Mathlib
-public import HRTLean.Proposed.Defs.SympForm
+public import HRTLean.Frozen.Defs.SympForm
 public import HRTLean.Provider.CollinearIndependence
 
 /-!

@@ -117,10 +117,9 @@ the paper cites. Here it is proved in Lean (see
 ### The update of 23 December 2026
 
 The draft of 23 December 2026 extends Section 3 of the paper. Its new results are proved in
-Lean, without `sorry` and with the standard axioms only. Their files are in
-[HRTLean/Proposed](HRTLean/Proposed) until the author approves the exact statements. Numbers in
-this section are those of the draft; [docs/STATUS.md](docs/STATUS.md#numbering) translates the
-numbers used in the rest of this page.
+Lean, without `sorry` and with the standard axioms only. The author approved the exact statements
+on that day, and they are frozen like the others. Numbers in this section are those of the draft;
+[docs/STATUS.md](docs/STATUS.md#numbering) translates the numbers used in the rest of this page.
 
 **Lemma 3.8**, `HRT.exists_int_sympForm_eq`. If $\pi(z)f$ and $\pi(w)f$ are combinations of
 shifts over $\Lambda_1$ and $\Lambda_2$ with nonzero coefficients, the shifts over
@@ -229,12 +228,11 @@ proposition is proved as `HRT.Loj.lojasiewiczGradientInequality`.
 
 | Path | Contents |
 |---|---|
-| [HRTLean/Frozen](HRTLean/Frozen) | The public statements: 60 author-approved declarations (the definitions in `Defs`, then the theorems), one per file. Each theorem's proof is a single `by exact` of its provider |
-| [HRTLean/Proposed](HRTLean/Proposed) | The 21 declarations of the update of 23 December 2026, proved and waiting for the author's approval |
+| [HRTLean/Frozen](HRTLean/Frozen) | The public statements: 81 author-approved declarations (the definitions in `Defs`, then the theorems), one per file. Each theorem's proof is a single `by exact` of its provider |
 | [HRTLean/Provider](HRTLean/Provider) | The proofs of the public statements |
 | [HRTLean/Infra](HRTLean/Infra) | The supporting library, by topic (`Moyal`, `ExpSum`, `Gabor`, `GaussGram`, `Packing`, `Lojasiewicz`, …) |
 | [vendor/PaperLib](vendor/PaperLib) | The Łojasiewicz gradient inequality from Google DeepMind's formal-papers (Apache-2.0); [NOTICE.md](vendor/PaperLib/NOTICE.md) lists the porting fixes. Only `HRTLean/Infra/LojasiewiczProof.lean` imports it |
-| [manifest/frozen-anchors.json](manifest/frozen-anchors.json) | For each frozen declaration: source lines, hashes of the frozen text and of the elaborated statement, and the author approval |
+| [manifest/frozen-anchors.json](manifest/frozen-anchors.json) | For each frozen declaration: source lines (pages for the update of 23 December 2026), hashes of the frozen text and of the elaborated statement, and the author approval |
 | [graph](graph) | Dependency graph of the paper's results and its coverage manifest |
 | [docs](docs) | Rulings and deviations, errata, approval records, audits, and [STATUS.md](docs/STATUS.md) with the status of every declaration |
 | [scripts](scripts) | Guards from LeanAutoformalizationSkills, and the ABI and trust-base checks |
@@ -269,9 +267,9 @@ Principal intermediate results, stated in [HRTLean/Frozen](HRTLean/Frozen) and p
 
 There is no standalone challenge file. The statements are protected as follows.
 
-- **Frozen statements.** Each public declaration was drafted from the pinned source, checked
-  against the paper by an independent statement audit, approved by the author, and then frozen.
-  The manifest records a hash of the frozen text, which `check_frozen_anchors.py` checks, and a
+- **Frozen statements.** Each public declaration was drafted from the pinned source (the 21 of the
+  update from the draft of 23 December 2026), checked against the paper by an independent statement
+  audit, approved by the author, and then frozen. The manifest records a hash of the frozen text, which `check_frozen_anchors.py` checks, and a
   hash of each elaborated statement (`abi_sha256`), which `compute_abi.py` recomputes for
   comparison. A proof enters a frozen file only as `by exact HRT.Provider.<name> …`.
 - **Seal audits.** After each proof, an independent refute-first audit checked the statement,
@@ -279,11 +277,12 @@ There is no standalone challenge file. The statements are protected as follows.
 - **Trust base.** `check_trust_base.py` scans `HRTLean/` and `vendor/` for `native_decide`,
   `implemented_by`, `@[extern]`, `unsafe`, `debug.` options and reduction axioms; walks the
   constant closure of every frozen declaration and fails on any axiom other than the standard
-  three; and with `--replay` rechecks in Lean's kernel, with `leanchecker`, each of the 279
+  three; and with `--replay` rechecks in Lean's kernel, with `leanchecker`, each of the 310
   modules outside Lean core and Mathlib that supplies a constant (from HRTLean, PaperLib and
   TauCeti).
-- **Dependency graph.** [graph/DEPGRAPH.md](graph/DEPGRAPH.md) maps the paper's results to their
-  dependencies and to the Lean declarations; it passed an independent topology review
+- **Dependency graph.** [graph/DEPGRAPH.md](graph/DEPGRAPH.md) maps the results of the pinned
+  version to their dependencies and to the Lean declarations (the new results of the 23 December
+  draft are not in it); it passed an independent topology review
   ([record](docs/audits/2026-12-20-graph-topology-review.md)).
 
 ## Building and checking
