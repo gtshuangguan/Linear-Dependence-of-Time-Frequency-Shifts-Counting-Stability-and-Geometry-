@@ -10,6 +10,14 @@ PASS_WITH_NOTES, no FAIL. The reports are reproduced below, after the resolution
 - Statement audit, uncovered assertions 1, 2 and 5: added after the audit. `exceptionalSet_fourPoint`
   now also states dim V = 3 and E_ess(g,Λ) = {0}, and `tendsto_countingFn_div` also states
   N_{d,f}(m) = m for m ≥ 1 in the independent case. Both only add conclusions.
+- Recheck of these two amended statements by a third reviewer (Claude Sonnet 5.6):
+  `tendsto_countingFn_div` PASS; `exceptionalSet_fourPoint` PASS_WITH_NOTES (conditional on
+  0 ∈ E(g,V), as disclosed). Axioms of both: `propext`, `Classical.choice`, `Quot.sound`.
+- Kernel replay after the last change: `lake env leanchecker` on each of the 31 new modules, all
+  with exit code 0.
+- Full `lake build` of the library with the new modules (20172 jobs, including TauCeti and the
+  vendored PaperLib): success. Every public theorem, old and new, uses only `propext`,
+  `Classical.choice` and `Quot.sound`.
 - Uncovered assertion 3, (3.6): it is `HRT.tfShift_comm` in `HRTLean/Infra/TFShift.lean`, a
   recollection from Section 2 used in the proofs. Assertion 4 is a remark without a formal statement.
 - Eleven-point set I: taken from [13, Eq. (8.2)], see R35 in the proposal.
